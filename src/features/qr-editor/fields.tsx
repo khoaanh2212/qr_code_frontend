@@ -6,7 +6,7 @@ import { isSocialNetwork, socialProblem, socialUrl } from "@/lib/qr/social";
 import { isToggle, type QrData, type QrField, type QrType } from "@/lib/qr/types";
 
 type T = Messages["generator"];
-type FieldText = { label: string; help: string };
+type FieldText = { label: string; help: string; placeholder?: string };
 
 /** Own-property lookup: names come from the API and must not reach Object.prototype. */
 export function lookup<V>(table: object, key: string): V | undefined {
@@ -37,7 +37,7 @@ export function initialData(type: QrType): QrData {
 }
 
 const control =
-  "w-full rounded-md border border-control bg-surface px-3 py-2 text-base text-foreground placeholder:text-muted aria-[invalid=true]:border-danger";
+  "w-full rounded-md border border-control bg-surface px-3 py-2 text-base text-foreground placeholder:text-control aria-[invalid=true]:border-danger";
 
 export function ContentFields({
   t,
@@ -46,12 +46,15 @@ export function ContentFields({
   errors,
   onChange,
   onBlur,
+  placeholders,
 }: {
   t: T;
   qrType: QrType;
   data: QrData;
   /** Error message per field name. */
   errors: Record<string, string>;
+  /** Examples that replace a field's own (the rotating website example). */
+  placeholders?: Record<string, string>;
   onChange: (name: string, value: string) => void;
   onBlur: (name: string) => void;
 }) {
@@ -68,6 +71,7 @@ export function ContentFields({
         const error = errors[field.name];
         const describedBy = [text.help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
         const value = data[field.name] ?? "";
+        const placeholder = placeholders?.[field.name] ?? examplePlaceholder(t, qrType, field, network);
         const wide = field.multiline || qrType.fields.length === 1 || field.name === "url" || field.name === "website";
 
         if (isToggle(field)) {
@@ -95,6 +99,7 @@ export function ContentFields({
           "aria-invalid": error ? true : undefined,
           "aria-describedby": describedBy,
           onBlur: () => onBlur(field.name),
+          placeholder: field.options ? undefined : placeholder,
           className: control,
         };
 
@@ -154,6 +159,15 @@ export function ContentFields({
       })}
     </div>
   );
+}
+
+/**
+ * The example shown in an empty field, like the reference generator's. A social username keeps
+ * the plain field's example, except WhatsApp's, which is a phone number.
+ */
+function examplePlaceholder(t: T, qrType: QrType, field: QrField, network: string | null): string | undefined {
+  if (network === "whatsapp" && field.name === "username") return t.fields.phone.phone.placeholder;
+  return fieldText(t, qrType.type, field).placeholder;
 }
 
 /** A social username's label and help depend on the network (WhatsApp takes a phone number). */

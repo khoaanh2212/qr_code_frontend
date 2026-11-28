@@ -53,6 +53,80 @@ async function settle() {
   });
 }
 
+describe("QrEditor layout after qr-code-generator.com's home", () => {
+  it("puts content and design in cards that collapse, and says the code is made automatically", async () => {
+    render(<QrEditor t={t} locale="en" />);
+    await screen.findByLabelText(/Website address/);
+    const content = screen.getByRole("button", { name: t.sections.content });
+    const design = screen.getByRole("button", { name: t.sections.design });
+    expect(content.getAttribute("aria-expanded")).toBe("true");
+    expect(design.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByText(t.autoHint)).toBeTruthy();
+    const url = screen.getByLabelText(/Website address/);
+    fireEvent.change(url, { target: { value: "https://example.com" } });
+    fireEvent.click(content);
+    expect(content.getAttribute("aria-expanded")).toBe("false");
+    const body = document.getElementById(content.getAttribute("aria-controls") ?? "");
+    expect(body?.hidden).toBe(true);
+    fireEvent.click(content);
+    expect(body?.hidden).toBe(false);
+    expect((screen.getByLabelText(/Website address/) as HTMLInputElement).value).toBe("https://example.com");
+  });
+
+  it("keeps the design options' state across a collapse", async () => {
+    render(<QrEditor t={t} locale="en" />);
+    await screen.findByLabelText(/Website address/);
+    fireEvent.click(screen.getByRole("tab", { name: t.designTabs.shape }));
+    fireEvent.click(screen.getByRole("checkbox", { name: t.design.perEye }));
+    const design = screen.getByRole("button", { name: t.sections.design });
+    fireEvent.click(design);
+    fireEvent.click(design);
+    expect(screen.getByRole("tab", { name: t.designTabs.shape }).getAttribute("aria-selected")).toBe("true");
+    expect((screen.getByRole("checkbox", { name: t.design.perEye }) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("stops the website examples while typing, and starts over from the first once the field is empty", async () => {
+    render(<QrEditor t={t} locale="en" />);
+    const url = await screen.findByLabelText(/Website address/);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3100);
+    });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[1]);
+    fireEvent.change(url, { target: { value: "h" } });
+    fireEvent.change(url, { target: { value: "" } });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+    url.focus();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(6200);
+    });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+  });
+
+  it("shows an example in every field, and cycles the website examples while the field is empty", async () => {
+    render(<QrEditor t={t} locale="en" />);
+    const url = await screen.findByLabelText(/Website address/);
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3100);
+    });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[1]);
+    fireEvent.click(await wifiType());
+    expect(screen.getByLabelText(new RegExp(t.fields.wifi.ssid.label.replace(/[()]/g, "\\$&"))).getAttribute("placeholder")).toBe(
+      t.fields.wifi.ssid.placeholder,
+    );
+  });
+
+  it("keeps one website example when the visitor prefers reduced motion", async () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), addEventListener() {}, removeEventListener() {} }));
+    render(<QrEditor t={t} locale="en" />);
+    const url = await screen.findByLabelText(/Website address/);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(9000);
+    });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+  });
+});
+
 describe("QrEditor", () => {
   it("builds the form from the catalog and previews through a cacheable GET", async () => {
     render(<QrEditor t={t} locale="en" />);

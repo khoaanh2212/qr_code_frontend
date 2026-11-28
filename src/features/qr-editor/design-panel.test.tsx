@@ -19,16 +19,16 @@ afterEach(cleanup);
 // The design options sit in tabs, one group at a time, so the generator stays about one screen
 // tall and the home page has room for the content below it.
 describe("DesignPanel tabs", () => {
-  it("shows one group of options at a time, colors first", () => {
+  it("shows one group of options at a time, frame first (after qr-code-generator.com)", () => {
     render(<Harness />);
     const list = screen.getByRole("tablist", { name: tabs.label });
     const names = [...list.querySelectorAll('[role="tab"]')].map((el) => el.textContent);
-    expect(names).toEqual([tabs.colors, tabs.shape, tabs.frame, tabs.logo, tabs.more]);
-    expect(screen.getByRole("tab", { name: tabs.colors }).getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByRole("tabpanel", { name: tabs.colors })).toBeTruthy();
+    expect(names).toEqual([tabs.frame, tabs.logo, tabs.colors, tabs.shape, tabs.more]);
+    expect(screen.getByRole("tab", { name: tabs.frame }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tabpanel", { name: tabs.frame })).toBeTruthy();
     // Other groups are not drawn until their tab is chosen.
     expect(screen.queryByRole("group", { name: t.design.module })).toBeNull();
-    expect(screen.queryByRole("group", { name: t.design.frame })).toBeNull();
+    expect(screen.queryByRole("group", { name: t.design.fill })).toBeNull();
     expect(screen.queryByLabelText(t.design.ecc)).toBeNull();
   });
 
@@ -40,17 +40,17 @@ describe("DesignPanel tabs", () => {
 
     const shape = screen.getByRole("tab", { name: tabs.shape });
     fireEvent.keyDown(shape, { key: "ArrowRight" });
-    const frame = screen.getByRole("tab", { name: tabs.frame });
-    expect(frame.getAttribute("aria-selected")).toBe("true");
-    expect(document.activeElement).toBe(frame);
-    expect(screen.getByRole("group", { name: t.design.frame })).toBeTruthy();
-
-    fireEvent.keyDown(frame, { key: "End" });
+    const more = screen.getByRole("tab", { name: tabs.more });
+    expect(more.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(more);
     expect(screen.getByLabelText(t.design.ecc)).toBeTruthy();
-    fireEvent.keyDown(screen.getByRole("tab", { name: tabs.more }), { key: "ArrowRight" });
-    expect(screen.getByRole("tab", { name: tabs.colors }).getAttribute("aria-selected")).toBe("true");
-    fireEvent.keyDown(screen.getByRole("tab", { name: tabs.colors }), { key: "ArrowLeft" });
+
+    fireEvent.keyDown(more, { key: "Home" });
+    expect(screen.getByRole("group", { name: t.design.frame })).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("tab", { name: tabs.frame }), { key: "ArrowLeft" });
     expect(screen.getByRole("tab", { name: tabs.more }).getAttribute("aria-selected")).toBe("true");
+    fireEvent.keyDown(screen.getByRole("tab", { name: tabs.more }), { key: "ArrowRight" });
+    expect(screen.getByRole("tab", { name: tabs.frame }).getAttribute("aria-selected")).toBe("true");
 
     const tabIndexes = screen.getAllByRole("tab").map((el) => el.getAttribute("tabindex"));
     expect(tabIndexes.filter((x) => x === "0")).toHaveLength(1);
@@ -83,10 +83,10 @@ describe("DesignPanel tabs", () => {
 
   it("leaves arrow keys with a modifier to the browser", () => {
     render(<Harness />);
-    const colors = screen.getByRole("tab", { name: tabs.colors });
-    fireEvent.keyDown(colors, { key: "ArrowRight", altKey: true });
-    fireEvent.keyDown(colors, { key: "ArrowRight", metaKey: true });
-    expect(colors.getAttribute("aria-selected")).toBe("true");
+    const frame = screen.getByRole("tab", { name: tabs.frame });
+    fireEvent.keyDown(frame, { key: "ArrowRight", altKey: true });
+    fireEvent.keyDown(frame, { key: "ArrowRight", metaKey: true });
+    expect(frame.getAttribute("aria-selected")).toBe("true");
   });
 
   it("keeps 'each eye separately' ticked across tab switches", () => {
