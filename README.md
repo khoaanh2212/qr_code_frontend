@@ -438,4 +438,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     Where the API refuses for a limit (`code_limit_reached`, `template_limit_reached`,
     `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`); the
     pricing page takes its place in item 63 (payOS, backend PLAN item 62).
+31. Pricing page, part one (backend PLAN item 63, `src/features/pricing`): `/pricing` in the six
+    languages after qr-code-generator.com's pricing (three paid cards, the middle one most
+    popular, a monthly/yearly switch on the starter card, then the free plan), linked from the
+    marketing header (footer on narrow screens) and the plan and usage page. Plans and VND
+    prices come from `GET /v1/plans`: the server renders them into the page (revalidated every
+    five minutes) and the browser loads them when the build had no API. Buying opens with
+    payOS (backend item 62): until then every card leads to sign-up.
 

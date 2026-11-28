@@ -2,6 +2,7 @@
 
 import { RotateCw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
+import { PlanLink } from "@/features/account/plan-link";
 import { usePersonalWorkspace, redirectToLogin } from "@/features/auth/require-session";
 import { format, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -151,6 +152,7 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
         })}
       </ul>
       <p className="text-sm text-muted">{t.soon}</p>
+      <PlanLink label={t.seePricing} path="/pricing" />
     </section>
   );
 }
