@@ -64,6 +64,24 @@ describe("Plan and usage (backend PLAN item 61)", () => {
   });
 });
 
+describe("Plan tiers (backend PLAN item 60, decided 2026-11-29)", () => {
+  it("names the paid plans and shows unlimited scans as text, without a meter", async () => {
+    const d = detail({ scans_this_month: 120 });
+    d.workspace.plan = "advanced";
+    d.workspace.limits.scans_per_month = null;
+    vi.spyOn(sessionApi, "request").mockResolvedValue(d);
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    expect(await screen.findByText(format(t.current, { plan: t.names.advanced }))).toBeTruthy();
+    expect(screen.getByText(format(t.of, { used: "120", limit: t.unlimited }))).toBeTruthy();
+    expect(screen.queryByRole("meter", { name: t.meters.scans })).toBeNull();
+    expect(screen.getByRole("meter", { name: t.meters.codes })).toBeTruthy();
+  });
+
+  it("has a name for every plan the API seeds", () => {
+    expect(Object.keys(t.names).sort()).toEqual(["advanced", "free", "professional", "starter"]);
+  });
+});
+
 describe("formatBytes", () => {
   it.each([
     [0, "en", "0 MB"],

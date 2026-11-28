@@ -539,7 +539,7 @@ export const pt = {
     plan: {
       title: "Plano e uso",
       current: "Seu plano: {plan}",
-      names: { free: "Grátis", pro: "Pro", business: "Empresa" },
+      names: { free: "Grátis", starter: "Inicial", advanced: "Avançado", professional: "Profissional" },
       meters: {
         codes: "Códigos dinâmicos",
         scans: "Leituras neste mês",
@@ -547,6 +547,7 @@ export const pt = {
         templates: "Modelos de design",
         members: "Membros",
       },
+      unlimited: "Ilimitado",
       of: "{used} de {limit}",
       full: "Limite atingido. Você não pode adicionar mais até remover algo ou mudar para um plano maior.",
       scansNote: "Contado desde o dia 1 do mês (UTC), com alguns minutos de atraso. Seus códigos continuam funcionando além disso.",

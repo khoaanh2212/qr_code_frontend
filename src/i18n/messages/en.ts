@@ -586,7 +586,7 @@ export const en = {
     plan: {
       title: "Plan and usage",
       current: "Your plan: {plan}",
-      names: { free: "Free", pro: "Pro", business: "Business" },
+      names: { free: "Free", starter: "Starter", advanced: "Advanced", professional: "Professional" },
       meters: {
         codes: "Dynamic codes",
         scans: "Scans this month",
@@ -594,6 +594,7 @@ export const en = {
         templates: "Design templates",
         members: "Members",
       },
+      unlimited: "Unlimited",
       of: "{used} of {limit}",
       full: "Limit reached. You can’t add more until you remove some or move to a larger plan.",
       scansNote: "Counted since the 1st of the month (UTC), a few minutes behind. Your codes keep working past it.",

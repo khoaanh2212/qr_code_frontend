@@ -39,7 +39,8 @@ export interface Workspace {
 /** What a plan allows a workspace (backend PLAN item 60). */
 export interface PlanLimits {
   codes: number;
-  scans_per_month: number;
+  /** null: unlimited. */
+  scans_per_month: number | null;
   members: number;
   storage_bytes: number;
   templates: number;
