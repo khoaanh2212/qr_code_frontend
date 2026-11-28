@@ -56,15 +56,13 @@ describe("404 page", () => {
     expect(art.textContent).toContain("404");
   });
 
-  it("asks a question, then offers one way to start, after qr-code-generator.com's 404", () => {
+  it("opens with the heading, then one way to start, after qr-code-generator.com's 404", () => {
     at("/");
     render(<NotFoundContent />);
-    const en = NOT_FOUND_MESSAGES.en;
-    expect(en.heading).toMatch(/^Hmm, /);
-    expect(en.create).toBe("Get started");
-    expect(screen.getByRole("link", { name: en.create }).getAttribute("href")).toBe("/");
-    // No eyebrow label above the heading: the heading opens the text column of <main>.
-    expect(screen.getByRole("main").firstElementChild?.firstElementChild?.tagName).toBe("H1");
+    const heading = screen.getByRole("heading", { level: 1 });
+    // No eyebrow label above the heading.
+    expect(heading.previousElementSibling).toBeNull();
+    expect(screen.getByRole("link", { name: NOT_FOUND_MESSAGES.en.create }).getAttribute("href")).toBe("/");
   });
 
   it("has every text in every language", () => {

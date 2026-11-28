@@ -85,13 +85,16 @@ export function NotFoundContent() {
  * should be). DESIGN.md never shows a code that cannot scan, so the 404 is the code's absence.
  * Structure in Rule, what would respond in Control Edge; no teal, which is for actions.
  */
+/** Top edges of the two closed drawers (each 72 tall, 12 apart). */
+const CLOSED_DRAWERS_Y = [28, 112] as const;
+
 function OpenDrawer({ t }: { t: NotFoundMessages }) {
   return (
     <svg role="img" aria-label={t.art} viewBox="0 0 360 380" className="mx-auto w-full max-w-[16rem] text-foreground sm:max-w-[24rem] lg:mr-0">
       {/* The cabinet. */}
       <rect x="56" y="12" width="248" height="300" rx="4" className="fill-surface stroke-border" strokeWidth="1.5" />
       {/* Two closed drawers, each with an index card holder and a pull. */}
-      {[28, 112].map((y) => (
+      {CLOSED_DRAWERS_Y.map((y) => (
         <g key={y}>
           <rect x="72" y={y} width="216" height="72" rx="3" className="fill-white stroke-control" strokeWidth="1.5" />
           <rect x="152" y={y + 12} width="56" height="22" rx="2" fill="none" className="stroke-border" strokeWidth="1.5" />
