@@ -35,6 +35,10 @@ export default async function MarketingLayout({ children }: LayoutProps<"/[lang]
             <Logo />
           </Link>
           <div className="flex shrink-0 items-center gap-2 text-sm whitespace-nowrap sm:gap-4">
+            {/* On narrow screens the footer carries it: the header row keeps the logo in view. */}
+            <Link href={localizePath(locale, "/pricing")} className="hidden min-h-11 items-center px-1 sm:inline-flex">
+              {t.nav.pricing}
+            </Link>
             <LanguageSwitcher locale={locale} label={t.nav.language} />
             <Link href={localizePath(locale, "/login")} className="inline-flex min-h-11 items-center px-1">
               {t.nav.login}
@@ -51,6 +55,9 @@ export default async function MarketingLayout({ children }: LayoutProps<"/[lang]
       <footer className="flex flex-col gap-3 border-t border-border px-4 pt-6 pb-28 text-center text-sm text-muted lg:pb-6">
         <TypeFooterLinks locale={locale} t={t.typePages} />
         <p>{t.footer.staticForever}</p>
+        <Link href={localizePath(locale, "/pricing")} className="inline-flex min-h-11 items-center justify-center underline-offset-4 hover:text-foreground hover:underline">
+          {t.nav.pricing}
+        </Link>
         <LegalFooter t={t.legal} locale={locale} />
         <p>
           <Link href={localizePath(locale, "/report")} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline">

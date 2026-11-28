@@ -57,6 +57,14 @@ export interface WorkspaceUsage {
   scans_this_month: number;
 }
 
+/** A plan as GET /v1/plans sells it (backend PLAN items 62, 63); prices in whole VND, null when not sold for that period. */
+export interface PlanOffer {
+  plan: string;
+  price_month_vnd: number | null;
+  price_year_vnd: number | null;
+  limits: PlanLimits;
+}
+
 /** GET /v1/workspaces/{wid}: the workspace with its plan's limits and its usage. */
 export interface WorkspaceDetail extends Workspace {
   limits: PlanLimits;
