@@ -1,9 +1,9 @@
 "use client";
 
-import { RotateCw } from "lucide-react";
+import { ChevronUp, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { memo, useCallback, useId, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { saveHandoff } from "@/features/codes/handoff";
 import { Switch } from "@/components/ui/switch";
 import { applyTemplate, templateFromDesign } from "@/features/templates/convert";
@@ -245,6 +245,10 @@ function Editor({
     [],
   );
 
+  // The website field cycles through examples while it is empty, like the reference generator.
+  const urlExample = useRotatingExample(t.urlExamples, qrType.type === "url" && !data.url, "qr-url-url");
+  const placeholders = useMemo(() => (qrType.type === "url" ? { url: urlExample } : undefined), [qrType.type, urlExample]);
+
   const setField = (name: string, value: string) =>
     setDataByType((prev) => ({
       ...prev,
@@ -252,9 +256,9 @@ function Editor({
     }));
 
   return (
-    // One bounded card (type row, then content and design beside the preview), so the page keeps
-    // room below the generator for the rest of its content.
-    <div className="grid gap-6 rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
+    // After qr-code-generator.com's home: the type row, then a Content card and a Design card
+    // (each collapses) beside the preview. Siblings, not cards inside a card.
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
       <div className="min-w-0 lg:col-span-2">
         <TypePickerMemo t={t} types={types} pages={pageTabs} value={openPage ? typeName : qrType.type} onChange={pickType} />
       </div>
@@ -262,36 +266,33 @@ function Editor({
         <PagePromo t={t} type={openPage.name} name={openPage.label} help={openPage.help} locale={locale} />
       ) : (
       <>
-      <div className="flex min-w-0 flex-col gap-8">
-        <section aria-labelledby={headingIds.content} className="flex flex-col gap-4">
-          <h2 id={headingIds.content} className="flex items-center gap-2.5 text-lg font-semibold">
-            <StepNumber n={1} />
-            {t.sections.content}
-          </h2>
-          <ContentFields
-            t={t}
-            qrType={qrType}
-            data={data}
-            errors={fieldErrors}
-            onChange={setField}
-            onBlur={(name) => {
-              if (URL_FIELDS.has(name)) {
-                const value = data[name] ?? "";
-                const normalized = normalizeUrlInput(value);
-                if (normalized !== value) setField(name, normalized);
-              }
-              setTouched((prev) => ({ ...prev, [`${qrType.type}.${name}`]: true }));
-            }}
-          />
-          {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
-        </section>
-      </div>
+      <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
+        <ContentFields
+          t={t}
+          qrType={qrType}
+          data={data}
+          errors={fieldErrors}
+          placeholders={placeholders}
+          onChange={setField}
+          onBlur={(name) => {
+            if (URL_FIELDS.has(name)) {
+              const value = data[name] ?? "";
+              const normalized = normalizeUrlInput(value);
+              if (normalized !== value) setField(name, normalized);
+            }
+            setTouched((prev) => ({ ...prev, [`${qrType.type}.${name}`]: true }));
+          }}
+        />
+        <p className="-mt-1 text-xs text-muted">{t.autoHint}</p>
+        {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
+      </Collapsible>
 
-      <section aria-labelledby={headingIds.design} className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-3">
-        <h2 id={headingIds.design} className="flex items-center gap-2.5 text-lg font-semibold">
-          <StepNumber n={2} />
-          {t.sections.design}
-        </h2>
+      <Collapsible
+        id={headingIds.design}
+        title={t.sections.design}
+        className="min-w-0 lg:col-start-1 lg:row-start-3"
+        forceOpen={Boolean(designError) || !contrastOk}
+      >
         {templates && (
           <GeneratorTemplates
             t={templates}
@@ -308,7 +309,7 @@ function Editor({
           error={designError}
           captionAction={captionAction}
         />
-      </section>
+      </Collapsible>
 
       <aside
         id={PREVIEW_ID}
@@ -345,16 +346,73 @@ function Editor({
   );
 }
 
-/** The step's number beside its heading; the heading itself says what the step is. */
-function StepNumber({ n }: { n: number }) {
+/**
+ * A titled card whose body collapses, like the reference generator's Content and Design cards.
+ * The title is the toggle (a button inside the heading), open at first.
+ */
+function Collapsible({
+  id,
+  title,
+  className,
+  forceOpen,
+  children,
+}: {
+  id: string;
+  title: string;
+  className?: string;
+  /** Open whatever the visitor chose: something inside needs attention (an error). */
+  forceOpen?: boolean;
+  children: ReactNode;
+}) {
+  const [chosen, setOpen] = useState(true);
+  const open = chosen || Boolean(forceOpen);
+  const bodyId = `${id}-body`;
   return (
-    <span
-      aria-hidden="true"
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground font-mono text-sm text-background"
-    >
-      {n}
-    </span>
+    <section aria-labelledby={id} className={`rounded-lg border border-border bg-surface ${className ?? ""}`}>
+      <h2 id={id} className="text-lg font-semibold">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => setOpen(!open)}
+          className="flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-4 py-3 text-left sm:px-5"
+        >
+          {title}
+          <ChevronUp
+            aria-hidden="true"
+            className={`size-5 shrink-0 text-muted transition-transform duration-200 motion-reduce:transition-none ${open ? "" : "rotate-180"}`}
+          />
+        </button>
+      </h2>
+      {/* Hidden, not unmounted: the design tabs, "each eye separately" and the templates list
+          keep their state across a collapse. */}
+      <div id={bodyId} hidden={!open} className="flex flex-col gap-4 border-t border-border px-4 py-5 sm:px-5">
+        {children}
+      </div>
+    </section>
   );
+}
+
+/**
+ * One of the examples, moving to the next every 3 s while `active` (the field is empty), like
+ * the reference's website field; back to the first when it stops. It holds still while the field
+ * `fieldId` has focus (WCAG 2.2.2: no moving text where someone is typing) and under
+ * prefers-reduced-motion.
+ */
+function useRotatingExample(examples: readonly string[], active: boolean, fieldId: string): string {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (!active || examples.length < 2) return;
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (document.activeElement?.id !== fieldId) setI((n) => (n + 1) % examples.length);
+    }, 3000);
+    return () => {
+      window.clearInterval(id);
+      setI(0);
+    };
+  }, [active, examples.length, fieldId]);
+  return examples[i % examples.length] ?? "";
 }
 
 /** What "New code" starts from: the destination (a website, or a social profile's link) and the look. */

@@ -11,7 +11,8 @@ import { StylePicker } from "./style-picker";
 
 type T = Messages["generator"];
 
-const TABS = ["colors", "shape", "frame", "logo", "more"] as const;
+// Frame first, then logo, like the reference generator (qr-code-generator.com).
+const TABS = ["frame", "logo", "colors", "shape", "more"] as const;
 type Tab = (typeof TABS)[number];
 
 /** The tab that holds each design field, so a field the server refused is shown, not hidden. */
@@ -55,7 +56,7 @@ export function DesignPanel({
   captionAction?: ReactNode;
 }) {
   const ids = { ecc: useId(), margin: useId(), logo: useId(), logoHelp: useId(), logoError: useId(), tabs: useId() };
-  const [tab, setTab] = useState<Tab>(() => (error && TAB_OF_FIELD[error.field]) || "colors");
+  const [tab, setTab] = useState<Tab>(() => (error && TAB_OF_FIELD[error.field]) || "frame");
   // A refused field opens its tab once. The error goes away while each new preview loads and
   // comes back if the field is still refused; that must not pull the user back to the tab.
   const [openedFor, setOpenedFor] = useState(error?.field);

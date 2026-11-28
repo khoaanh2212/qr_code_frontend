@@ -106,7 +106,9 @@ export function PreviewPanel({
               className={`size-full object-contain transition-opacity duration-200 ${preview.pending ? "opacity-50" : "opacity-100"}`}
             />
           ) : (
-            <QrCode aria-hidden="true" className="size-20 text-stone-300" strokeWidth={1.25} />
+            // A ghost of the code to come (never a fake code: DESIGN.md), filling the proof like the
+            // reference's faded sample.
+            <QrCode aria-hidden="true" className="size-3/4 text-stone-200" strokeWidth={0.9} />
           )}
         </div>
       </div>
