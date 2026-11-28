@@ -137,7 +137,7 @@ export function SelectionBar({ t, state, count, summary, onToggleAll, onClear, o
       : "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-20 max-lg:max-h-[45dvh] max-lg:overflow-y-auto max-lg:border-t max-lg:border-b-0 max-lg:bg-surface max-lg:px-4 max-lg:pt-2 max-lg:pb-[max(0.5rem,env(safe-area-inset-bottom))]";
   return (
     <div className="min-h-12">
-      <div className={`flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border pb-2 ${pinned}`}>
+      <div data-fixed-bar-small={pinned ? "" : undefined} className={`flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border pb-2 ${pinned}`}>
         <Checkbox label={l.selectAll} hideLabel checked={state === "all"} indeterminate={state === "some"} onChange={onToggleAll} />
         {state === "none" ? (
           <p className="text-sm text-muted">{summary}</p>

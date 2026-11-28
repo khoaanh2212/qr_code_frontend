@@ -49,4 +49,10 @@ describe("GoogleSignIn", () => {
     const { container } = render(<GoogleSignIn t={en.auth} locale="en" enabled={false} />);
     expect(container.textContent).toBe("");
   });
+
+  it("says that continuing with Google accepts the terms and the privacy policy", () => {
+    render(<GoogleSignIn t={en.auth} locale="vi" enabled />);
+    expect(screen.getByRole("link", { name: en.auth.termsLink }).getAttribute("href")).toBe("/vi/terms");
+    expect(screen.getByRole("link", { name: en.auth.privacyLink }).getAttribute("href")).toBe("/vi/privacy");
+  });
 });

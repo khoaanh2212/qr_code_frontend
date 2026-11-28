@@ -9,6 +9,7 @@ import { LoginForm } from "./login-form";
 import { RegisterForm } from "./register-form";
 import { ResetForm } from "./reset-form";
 import { VerifyEmail } from "./verify-email";
+import { TERMS_VERSION } from "@/lib/legal";
 
 const t = en.auth;
 const noCaptcha = { siteKey: null, nonce: null, devToken: "dev-token" };
@@ -93,6 +94,12 @@ describe("LoginForm", () => {
 });
 
 describe("RegisterForm", () => {
+  it("says that creating an account accepts the terms and the privacy policy, with links", () => {
+    render(<RegisterForm t={t} locale="vi" captcha={noCaptcha} />);
+    expect(screen.getByRole("link", { name: t.termsLink }).getAttribute("href")).toBe("/vi/terms");
+    expect(screen.getByRole("link", { name: t.privacyLink }).getAttribute("href")).toBe("/vi/privacy");
+  });
+
   it("checks the password length like the API, then shows the check-email screen", async () => {
     render(<RegisterForm t={t} locale="en" captcha={noCaptcha} />);
     type(/^Email/, "new@example.com");
@@ -105,7 +112,7 @@ describe("RegisterForm", () => {
     await submit(t.registerSubmit);
     expect(request).toHaveBeenCalledWith("/v1/auth/register", {
       method: "POST",
-      body: { email: "new@example.com", password: "long-enough-password", captcha_token: "dev-token" },
+      body: { email: "new@example.com", password: "long-enough-password", captcha_token: "dev-token", terms_version: TERMS_VERSION },
     });
     expect(screen.getByText(t.checkEmailTitle)).toBeTruthy();
     expect(screen.getByText(/new@example\.com/)).toBeTruthy();

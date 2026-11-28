@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { LOCALES } from "@/i18n/config";
+import { en } from "@/i18n/messages/en";
+import { loadLegal } from "@/i18n/messages/legal";
+import { CookieNotice } from "./cookie-notice";
+import { LegalDocument } from "./legal-document";
+import { LegalFooter } from "./legal-footer";
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+describe("legal pages", () => {
+  it("draw every section with its anchor, the cookies section included", async () => {
+    const legal = await loadLegal("en");
+    render(<LegalDocument doc={legal.privacy} updated={en.legal.updated} />);
+    expect(screen.getByRole("heading", { name: legal.privacy.title, level: 1 })).toBeTruthy();
+    for (const s of legal.privacy.sections) {
+      expect(screen.getByRole("heading", { name: s.heading, level: 2 }).closest("section")?.id).toBe(s.id);
+    }
+    expect(legal.privacy.sections.some((s) => s.id === "cookies")).toBe(true);
+  });
+
+  it("has the same sections in every language", async () => {
+    const ids = (await loadLegal("en")).privacy.sections.map((s) => s.id);
+    const termsIds = (await loadLegal("en")).terms.sections.map((s) => s.id);
+    for (const locale of LOCALES) {
+      const legal = await loadLegal(locale);
+      expect(legal.privacy.sections.map((s) => s.id), locale).toEqual(ids);
+      expect(legal.terms.sections.map((s) => s.id), locale).toEqual(termsIds);
+    }
+  });
+});
+
+describe("LegalFooter", () => {
+  it("links the policy and the terms and names QR Code's trademark owner", () => {
+    render(<LegalFooter t={en.legal} locale="vi" />);
+    expect(screen.getByRole("link", { name: en.legal.privacyTitle }).getAttribute("href")).toBe("/vi/privacy");
+    expect(screen.getByRole("link", { name: en.legal.termsTitle }).getAttribute("href")).toBe("/vi/terms");
+    expect(screen.getByText(en.legal.trademark)).toBeTruthy();
+  });
+});
+
+describe("CookieNotice", () => {
+  it("tells a first visitor which cookies the site sets, and stays away once understood", async () => {
+    const { unmount } = render(<CookieNotice t={en.legal.cookies} locale="vi" />);
+    const notice = await screen.findByRole("region", { name: en.legal.cookies.title });
+    expect(notice.textContent).toContain(en.legal.cookies.text);
+    expect(screen.getByRole("link", { name: en.legal.cookies.more }).getAttribute("href")).toBe("/vi/privacy#cookies");
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: en.legal.cookies.accept })));
+    expect(screen.queryByRole("region", { name: en.legal.cookies.title })).toBeNull();
+    unmount();
+    render(<CookieNotice t={en.legal.cookies} locale="vi" />);
+    await act(async () => {});
+    expect(screen.queryByRole("region", { name: en.legal.cookies.title })).toBeNull();
+  });
+});
+
+describe("translations", () => {
+  it("keep every slot a sentence fills with a link or a date", async () => {
+    const { loadMessages } = await import("@/i18n/messages");
+    for (const locale of LOCALES) {
+      const m = await loadMessages(locale);
+      expect(m.auth.consentRegister, locale).toMatch(/\{terms\}.*\{privacy\}|\{privacy\}.*\{terms\}/);
+      expect(m.auth.consentGoogle, locale).toMatch(/\{terms\}.*\{privacy\}|\{privacy\}.*\{terms\}/);
+      expect(m.legal.updated, locale).toContain("{date}");
+      const legal = await loadLegal(locale);
+      expect(legal.privacy.sections.flatMap((s) => s.paragraphs).filter((p) => p.includes("{email}")), locale).toHaveLength(1);
+    }
+  });
+
+  it("leave a slot nobody fills as written, and ignore inherited names", async () => {
+    const { richText } = await import("./rich-text");
+    render(<p data-testid="t">{richText("a {constructor} b {x}", {})}</p>);
+    expect(screen.getByTestId("t").textContent).toBe("a {constructor} b {x}");
+  });
+});

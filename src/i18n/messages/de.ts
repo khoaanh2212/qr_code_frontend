@@ -8,6 +8,18 @@ export const de = {
     account: "Konto",
     language: "Sprache",
   },
+  legal: {
+    privacyTitle: "Datenschutzerklärung",
+    termsTitle: "Nutzungsbedingungen",
+    trademark: "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED.",
+    updated: "Zuletzt aktualisiert: {date}",
+    cookies: {
+      title: "Cookies",
+      text: "Diese Website nutzt nur Cookies, die sie zum Funktionieren braucht: um dich angemeldet zu halten und Formulare zu schützen. Keine Werbe- oder Tracking-Cookies.",
+      more: "Mehr erfahren",
+      accept: "Verstanden",
+    },
+  },
   footer: {
     staticForever: "Statische QR-Codes gehören dir und funktionieren für immer.",
     reportAbuse: "ProofQR-Link melden",
@@ -200,6 +212,10 @@ export const de = {
     },
   },
   auth: {
+    consentRegister: "Mit dem Erstellen eines Kontos akzeptierst du die {terms} und die {privacy}.",
+    consentGoogle: "Wenn du mit Google fortfährst, akzeptierst du die {terms} und die {privacy}.",
+    termsLink: "Nutzungsbedingungen",
+    privacyLink: "Datenschutzerklärung",
     loginTitle: "Anmelden",
     registerTitle: "Konto erstellen",
     forgotPasswordTitle: "Passwort vergessen",

@@ -8,6 +8,18 @@ export const vi = {
     account: "Tài khoản",
     language: "Ngôn ngữ",
   },
+  legal: {
+    privacyTitle: "Chính sách quyền riêng tư",
+    termsTitle: "Điều khoản dịch vụ",
+    trademark: "QR Code là nhãn hiệu đã đăng ký của DENSO WAVE INCORPORATED.",
+    updated: "Cập nhật lần cuối: {date}",
+    cookies: {
+      title: "Cookie",
+      text: "Trang này chỉ dùng những cookie cần thiết để hoạt động: giữ bạn đăng nhập và bảo vệ biểu mẫu. Không có cookie quảng cáo hay theo dõi.",
+      more: "Tìm hiểu thêm",
+      accept: "Đã hiểu",
+    },
+  },
   footer: {
     staticForever: "Mã QR tĩnh là của bạn và hoạt động mãi mãi.",
     reportAbuse: "Báo cáo liên kết ProofQR",
@@ -200,6 +212,10 @@ export const vi = {
     },
   },
   auth: {
+    consentRegister: "Khi tạo tài khoản, bạn đồng ý với {terms} và {privacy}.",
+    consentGoogle: "Khi tiếp tục với Google, bạn đồng ý với {terms} và {privacy}.",
+    termsLink: "Điều khoản dịch vụ",
+    privacyLink: "Chính sách quyền riêng tư",
     loginTitle: "Đăng nhập",
     registerTitle: "Tạo tài khoản",
     forgotPasswordTitle: "Quên mật khẩu",
