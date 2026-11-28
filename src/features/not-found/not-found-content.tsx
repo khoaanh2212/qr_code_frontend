@@ -13,8 +13,9 @@ const noSubscription = () => () => {};
 const urlLocale = (): Locale => splitLocale(window.location.pathname).locale;
 
 /**
- * The 404 page: the site's header, what happened and the two ways on (the free generator, the
- * signed-in codes) beside an empty print proof, then the footer. It has no route, so the server
+ * The 404 page, laid out after qr-code-generator.com's: the site's header, a plain question and
+ * the way on (the free generator, then the signed-in codes) beside an open file drawer that holds
+ * an empty proof, then the footer. It has no route, so the server
  * renders English; in the browser the text switches to the language of the URL ("/vi/nope" ->
  * Vietnamese) and <html lang> and the title follow.
  */
@@ -48,14 +49,15 @@ export function NotFoundContent() {
         </nav>
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 content-center items-center gap-12 px-4 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-20">
-        <div className="flex max-w-xl flex-col gap-5">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 content-center items-center gap-12 px-4 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-20">
+        <div className="flex max-w-xl flex-col gap-4">
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{t.heading}</h1>
           <p className="text-lg text-pretty text-muted">{t.lead}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {/* Outlined, like the reference: on a page that went wrong, the way on is calm. */}
             <a
               href={path("/")}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-control bg-surface px-5 font-semibold transition-colors duration-150 hover:bg-foreground/5"
             >
               {t.create}
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -65,7 +67,7 @@ export function NotFoundContent() {
             </a>
           </div>
         </div>
-        <EmptyProof t={t} />
+        <OpenDrawer t={t} />
       </main>
 
       <footer className="border-t border-border px-4 py-6 text-center text-sm text-muted">
@@ -78,24 +80,42 @@ export function NotFoundContent() {
 }
 
 /**
- * An empty print proof: white paper in its crop marks, a dashed place where the code should
- * stand, and a scanner's line that found nothing. DESIGN.md never shows a
- * code that cannot scan, so the 404 is the code's absence, not a broken code.
+ * A file cabinet of print proofs: two drawers closed, the third pulled open with its label
+ * reading 404 and an empty proof standing in it (crop marks, a dashed place where the code
+ * should be). DESIGN.md never shows a code that cannot scan, so the 404 is the code's absence.
+ * Structure in Rule, what would respond in Control Edge; no teal, which is for actions.
  */
-function EmptyProof({ t }: { t: NotFoundMessages }) {
+function OpenDrawer({ t }: { t: NotFoundMessages }) {
   return (
-    <svg role="img" aria-label={t.art} viewBox="0 0 320 320" className="mx-auto w-full max-w-[16rem] text-foreground sm:max-w-[22rem] lg:mr-0">
-      {/* The sheet: paper white, outlined like every structure (Rule). */}
-      <rect x="20" y="20" width="280" height="280" rx="2" className="fill-white stroke-border" strokeWidth="1.5" />
-      {/* Crop marks at the sheet's corners. */}
-      <path d="M4 44V4h40 M276 4h40v40 M316 276v40h-40 M44 316H4v-40" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" />
-      {/* Where the code should stand. */}
-      <rect x="72" y="72" width="176" height="176" rx="2" fill="none" className="stroke-control" strokeWidth="2" strokeDasharray="8 8" />
-      <text x="160" y="176" textAnchor="middle" className="fill-muted" fontSize="48" fontWeight="600" letterSpacing="-1">
+    <svg role="img" aria-label={t.art} viewBox="0 0 360 380" className="mx-auto w-full max-w-[16rem] text-foreground sm:max-w-[24rem] lg:mr-0">
+      {/* The cabinet. */}
+      <rect x="56" y="12" width="248" height="300" rx="4" className="fill-surface stroke-border" strokeWidth="1.5" />
+      {/* Two closed drawers, each with an index card holder and a pull. */}
+      {[28, 112].map((y) => (
+        <g key={y}>
+          <rect x="72" y={y} width="216" height="72" rx="3" className="fill-white stroke-control" strokeWidth="1.5" />
+          <rect x="152" y={y + 12} width="56" height="22" rx="2" fill="none" className="stroke-border" strokeWidth="1.5" />
+          <path d={`M160 ${y + 20}h40 M160 ${y + 27}h26`} className="stroke-border" strokeWidth="2" strokeLinecap="round" />
+          <rect x="150" y={y + 46} width="60" height="8" rx="4" className="fill-control" />
+        </g>
+      ))}
+      {/* The open drawer's empty slot in the cabinet. */}
+      <rect x="72" y="196" width="216" height="100" rx="3" className="fill-border/40" />
+      {/* The drawer's sides, pulled out toward the viewer. */}
+      <path d="M72 296 L52 330 M288 296 L308 330" className="stroke-control" strokeWidth="1.5" />
+      {/* The proof standing in the drawer: paper, crop marks, the empty place of the code. */}
+      <g>
+        <rect x="116" y="212" width="128" height="104" rx="2" className="fill-white stroke-border" strokeWidth="1.5" />
+        <path d="M108 226v-22h22 M230 204h22v22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
+        <rect x="152" y="226" width="56" height="56" rx="2" fill="none" className="stroke-control" strokeWidth="1.5" strokeDasharray="5 5" />
+      </g>
+      {/* The drawer front, over the proof's foot, with its label: 404. */}
+      <rect x="44" y="300" width="272" height="66" rx="3" className="fill-white stroke-control" strokeWidth="1.5" />
+      <rect x="136" y="306" width="88" height="34" rx="2" className="fill-surface stroke-border" strokeWidth="1.5" />
+      <text x="180" y="331" textAnchor="middle" className="fill-foreground" fontSize="24" fontWeight="600" letterSpacing="0.5">
         404
       </text>
-      {/* The scanner's pass across the empty place, finding nothing (neutral: teal is for actions). */}
-      <line x1="56" y1="208" x2="264" y2="208" className="stroke-control" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="150" y="350" width="60" height="8" rx="4" className="fill-control" />
     </svg>
   );
 }
