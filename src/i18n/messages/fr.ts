@@ -539,7 +539,7 @@ export const fr = {
     plan: {
       title: "Offre et utilisation",
       current: "Votre offre : {plan}",
-      names: { free: "Gratuite", pro: "Pro", business: "Entreprise" },
+      names: { free: "Gratuite", starter: "Essentiel", advanced: "Avancée", professional: "Professionnelle" },
       meters: {
         codes: "Codes dynamiques",
         scans: "Scans ce mois-ci",
@@ -547,6 +547,7 @@ export const fr = {
         templates: "Modèles de design",
         members: "Membres",
       },
+      unlimited: "Illimité",
       of: "{used} sur {limit}",
       full: "Limite atteinte. Vous ne pouvez plus rien ajouter tant que vous n’en supprimez pas ou ne passez pas à une offre supérieure.",
       scansNote: "Compté depuis le 1er du mois (UTC), avec quelques minutes de retard. Vos codes continuent de fonctionner au-delà.",

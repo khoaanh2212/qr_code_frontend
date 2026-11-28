@@ -12,7 +12,8 @@ type T = Messages["account"]["plan"];
 type Meter = {
   key: keyof T["meters"];
   used: number;
-  limit: number;
+  /** null: unlimited. */
+  limit: number | null;
   show: (n: number) => string;
   note?: string;
   /** Shown, not enforced by the API: never says "limit reached". */
@@ -103,7 +104,8 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
           const id = `${uid}-${r.key}`;
           // Only the limits the API enforces (codes, storage, templates) say "limit reached": scans
           // never stop codes, and members are bounded once invites exist (backend PLAN item 66).
-          const full = !r.soft && r.limit > 0 && r.used >= r.limit;
+          const limit = r.limit;
+          const full = !r.soft && limit !== null && limit > 0 && r.used >= limit;
           return (
             <li key={r.key} className="flex flex-col gap-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -111,26 +113,26 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
                   {t.meters[r.key]}
                 </span>
                 <span className="font-mono text-sm text-muted tabular-nums">
-                  {format(t.of, { used: r.show(r.used), limit: r.show(r.limit) })}
+                  {format(t.of, { used: r.show(r.used), limit: limit === null ? t.unlimited : r.show(limit) })}
                 </span>
               </div>
               {/* A drawn meter: the native one takes the browser's own green. Usage is state, so the
                   fill is Signal Teal; an enforced limit reached turns it to the danger colour. A
                   limit of 0 has nothing to measure: the text above says it. */}
-              {r.limit > 0 && (
+              {limit !== null && limit > 0 && (
                 <div
                   role="meter"
                   aria-labelledby={id}
                   aria-describedby={[full && `${id}-full`, r.note && `${id}-note`].filter(Boolean).join(" ") || undefined}
                   aria-valuemin={0}
-                  aria-valuemax={r.limit}
-                  aria-valuenow={Math.min(r.used, r.limit)}
-                  aria-valuetext={format(t.of, { used: r.show(r.used), limit: r.show(r.limit) })}
+                  aria-valuemax={limit}
+                  aria-valuenow={Math.min(r.used, limit)}
+                  aria-valuetext={format(t.of, { used: r.show(r.used), limit: r.show(limit) })}
                   className="h-2 w-full overflow-hidden rounded-full bg-border"
                 >
                   <div
                     className={`h-full rounded-full ${full ? "bg-danger" : "bg-accent"}`}
-                    style={{ width: `${Math.min(100, (r.used / r.limit) * 100)}%` }}
+                    style={{ width: `${Math.min(100, (r.used / limit) * 100)}%` }}
                   />
                 </div>
               )}

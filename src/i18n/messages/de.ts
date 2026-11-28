@@ -539,7 +539,7 @@ export const de = {
     plan: {
       title: "Tarif und Nutzung",
       current: "Dein Tarif: {plan}",
-      names: { free: "Kostenlos", pro: "Pro", business: "Business" },
+      names: { free: "Kostenlos", starter: "Starter", advanced: "Erweitert", professional: "Profi" },
       meters: {
         codes: "Dynamische Codes",
         scans: "Scans in diesem Monat",
@@ -547,6 +547,7 @@ export const de = {
         templates: "Designvorlagen",
         members: "Mitglieder",
       },
+      unlimited: "Unbegrenzt",
       of: "{used} von {limit}",
       full: "Grenze erreicht. Du kannst erst wieder etwas hinzufügen, wenn du etwas löschst oder in einen größeren Tarif wechselst.",
       scansNote: "Gezählt ab dem 1. des Monats (UTC), einige Minuten verzögert. Deine Codes funktionieren auch darüber hinaus.",

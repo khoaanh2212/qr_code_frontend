@@ -539,7 +539,7 @@ export const vi = {
     plan: {
       title: "Gói và mức sử dụng",
       current: "Gói của bạn: {plan}",
-      names: { free: "Miễn phí", pro: "Pro", business: "Doanh nghiệp" },
+      names: { free: "Miễn phí", starter: "Khởi đầu", advanced: "Nâng cao", professional: "Chuyên nghiệp" },
       meters: {
         codes: "Mã QR động",
         scans: "Lượt quét tháng này",
@@ -547,6 +547,7 @@ export const vi = {
         templates: "Mẫu thiết kế",
         members: "Thành viên",
       },
+      unlimited: "Không giới hạn",
       of: "{used} / {limit}",
       full: "Đã đạt giới hạn. Bạn không thể thêm nữa cho tới khi xoá bớt hoặc chuyển sang gói lớn hơn.",
       scansNote: "Tính từ ngày 1 của tháng (giờ UTC), chậm vài phút. Mã của bạn vẫn hoạt động khi vượt mức này.",
