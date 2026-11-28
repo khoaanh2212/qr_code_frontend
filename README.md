@@ -421,3 +421,14 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     as its preset. A video page's player
     stays blank in the live preview (the sandboxed frame runs no script, nor do frames inside it);
     the type's sample and the page itself play it.
+29. Legal pages, consent and cookie notice (backend PLAN item 59b, `src/features/legal`):
+    `/privacy` and `/terms` in the six languages (text in `src/i18n/messages/legal`, loaded by
+    those pages only; drafts until a lawyer reviews them), in the sitemap; both footers link them
+    and carry "QR Code is a registered trademark of DENSO WAVE INCORPORATED.". Sign-up says that
+    creating an account (and "Continue with Google") accepts both, and sends `terms_version`
+    (`TERMS_VERSION` in `src/lib/legal.ts`): it must equal the API's `TERMS_VERSION`, or the
+    API refuses sign-ups, so change both and the text in the same deploy. A first-visit cookie
+    notice (after qr-code-generator.com's) says every cookie is strictly necessary, links to
+    `/privacy#cookies` and is remembered in this browser. `PRIVACY_EMAIL` is a placeholder until
+    the domain is registered.
+

@@ -11,6 +11,8 @@ import { FormAlert, Notice, ReturnToLink } from "@/components/form/form-bits";
 import { authFailure, emailError, newPasswordError, type AuthMessages } from "./form-rules";
 import { rememberEmail, useRememberedEmail } from "./remembered-email";
 import { ResendForm } from "./resend-form";
+import { TermsConsent } from "@/features/legal/terms-consent";
+import { TERMS_VERSION } from "@/lib/legal";
 
 type Errors = { email?: string; password?: string; display_name?: string };
 
@@ -43,7 +45,8 @@ export function RegisterForm({ t, locale, captcha }: { t: AuthMessages; locale: 
 
     setBusy(true);
     try {
-      const body: Record<string, string> = { email: email.trim(), password, captcha_token: token };
+      // Creating the account accepts the terms shown with the form (backend PLAN item 59).
+      const body: Record<string, string> = { email: email.trim(), password, captcha_token: token, terms_version: TERMS_VERSION };
       if (name.trim()) body.display_name = name.trim();
       await register(body);
       setSentTo(email.trim());
@@ -155,6 +158,7 @@ export function RegisterForm({ t, locale, captcha }: { t: AuthMessages; locale: 
           resetSignal={reset}
         />
         <FormAlert message={alert} />
+        <TermsConsent template={t.consentRegister} t={t} locale={locale} />
         <Button type="submit" disabled={busy}>
           {busy ? t.working : t.registerSubmit}
         </Button>

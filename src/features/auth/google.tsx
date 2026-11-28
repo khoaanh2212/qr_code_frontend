@@ -6,6 +6,7 @@ import type { Messages } from "@/i18n/messages";
 import { config } from "@/lib/config";
 import { safeReturnTo } from "@/lib/navigation/return-to";
 import { FormAlert } from "@/components/form/form-bits";
+import { TermsConsent } from "@/features/legal/terms-consent";
 
 /** The API's Google login error, set on /login by its callback (backend PLAN, "Google login"). */
 export const GOOGLE_LOGIN_FAILED = "google_login_failed";
@@ -44,6 +45,8 @@ export function GoogleSignIn({ t, locale, enabled = config.googleLogin }: { t: M
         <GoogleMark />
         {t.googleContinue}
       </a>
+      {/* Continuing may create an account: it accepts the terms too (backend PLAN item 59). */}
+      <TermsConsent template={t.consentGoogle} t={t} locale={locale} />
       <div className="flex items-center gap-3 text-sm text-muted" aria-hidden="true">
         <span className="h-px flex-1 bg-border" />
         {t.orDivider}
