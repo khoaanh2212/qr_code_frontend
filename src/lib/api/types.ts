@@ -36,6 +36,32 @@ export interface Workspace {
   created_at: string;
 }
 
+/** What a plan allows a workspace (backend PLAN item 60). */
+export interface PlanLimits {
+  codes: number;
+  scans_per_month: number;
+  members: number;
+  storage_bytes: number;
+  templates: number;
+  scan_retention_months: number;
+  api_requests_per_month: number;
+}
+
+/** What a workspace uses of its plan; scans since the 1st (UTC), from the daily rollup. */
+export interface WorkspaceUsage {
+  codes: number;
+  storage_bytes: number;
+  templates: number;
+  members: number;
+  scans_this_month: number;
+}
+
+/** GET /v1/workspaces/{wid}: the workspace with its plan's limits and its usage. */
+export interface WorkspaceDetail extends Workspace {
+  limits: PlanLimits;
+  usage: WorkspaceUsage;
+}
+
 export interface MeResponse {
   user: User;
   /** Sent by GET /v1/me only. */

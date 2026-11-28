@@ -2,6 +2,7 @@
 
 import { BookmarkPlus } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { PlanLink } from "@/features/account/plan-link";
 import { Button } from "@/components/ui/button";
 import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
@@ -11,10 +12,15 @@ import { createTemplate, listTemplates } from "./api";
 type T = Messages["templates"];
 
 /** What a failed template request means for the person saving it. */
+/** The plan's template limit (backend PLAN item 60): the bar offers the plan page with it. */
+export function isTemplateLimit(err: unknown): boolean {
+  return err instanceof ApiError && err.code === "template_limit_reached";
+}
+
 export function templateError(err: unknown, t: T): string {
   if (err instanceof ApiError) {
     if (err.code === "template_name_taken") return t.errors.nameTaken;
-    if (err.code === "template_limit_reached") return t.errors.limit;
+    if (isTemplateLimit(err)) return t.errors.limit;
     if (err.code === "validation_error" && err.field === "name") return t.errors.nameRequired;
   }
   return t.errors.generic;
@@ -45,7 +51,7 @@ export function TemplateBar({
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
-  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [status, setStatus] = useState<{ ok: boolean; text: string; limit?: boolean } | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const saveRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
@@ -91,7 +97,7 @@ export function TemplateBar({
       setStatus({ ok: true, text: t.saved });
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) return unauth.current?.();
-      setStatus({ ok: false, text: templateError(err, t) });
+      setStatus({ ok: false, text: templateError(err, t), limit: isTemplateLimit(err) });
     } finally {
       setBusy(false);
     }
@@ -170,6 +176,7 @@ export function TemplateBar({
       <p role="alert" className="text-sm font-medium text-danger empty:hidden">
         {status && !status.ok ? status.text : loadFailed ? t.errors.generic : ""}
       </p>
+      {status?.limit && <PlanLink label={t.errors.limitLink} />}
     </div>
   );
 }

@@ -85,6 +85,21 @@ describe("TemplateBar", () => {
     fireEvent.change(screen.getByRole("textbox", { name: t.name }), { target: { value: "Café" } });
     await act(async () => void fireEvent.click(screen.getByRole("button", { name: t.saveConfirm })));
     expect(screen.getByText(t.errors.nameTaken)).toBeTruthy();
+    expect(screen.queryByRole("link", { name: t.errors.limitLink })).toBeNull();
+  });
+
+  it("offers the plan page when the plan's template limit is reached (backend PLAN item 61)", async () => {
+    request.mockImplementation(async (_path, opts) => {
+      if (opts?.method === "POST") throw new ApiError(403, "template_limit_reached", "full");
+      return { templates: [] };
+    });
+    render(<TemplateBar t={t} workspaceId="w1" currentDesign={() => ({})} onApply={vi.fn()} />);
+    expect(await screen.findByRole("option", { name: t.none })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: t.save }));
+    fireEvent.change(screen.getByRole("textbox", { name: t.name }), { target: { value: "Café" } });
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: t.saveConfirm })));
+    expect(screen.getByText(t.errors.limit)).toBeTruthy();
+    expect(screen.getByRole("link", { name: t.errors.limitLink }).getAttribute("href")).toBe("/vi/app/account/plan");
   });
 });
 

@@ -159,6 +159,8 @@ describe("PageFields", () => {
     expect(screen.getByText(t.upload.errors.size.pdf)).toBeTruthy();
     await pick(t.upload.choose.pdf, new File(["%PDF"], "a.pdf", { type: "application/pdf" }));
     await waitFor(() => expect(screen.getByText(t.upload.errors.quota)).toBeTruthy());
+    // Over the plan's storage: the way to the plan and usage page (backend PLAN item 61).
+    expect(screen.getByRole("link", { name: t.upload.errors.quotaLink })).toBeTruthy();
     expect(seen.draft.pdf_upload_id).toBe("");
   });
 

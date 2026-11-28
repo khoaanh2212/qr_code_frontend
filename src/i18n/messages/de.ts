@@ -534,6 +534,26 @@ export const de = {
       profile: "Profil",
       security: "Sicherheit",
       devices: "Geräte",
+      plan: "Tarif & Nutzung",
+    },
+    plan: {
+      title: "Tarif und Nutzung",
+      current: "Dein Tarif: {plan}",
+      names: { free: "Kostenlos", pro: "Pro", business: "Business" },
+      meters: {
+        codes: "Dynamische Codes",
+        scans: "Scans in diesem Monat",
+        storage: "Dateispeicher",
+        templates: "Designvorlagen",
+        members: "Mitglieder",
+      },
+      of: "{used} von {limit}",
+      full: "Grenze erreicht. Du kannst erst wieder etwas hinzufügen, wenn du etwas löschst oder in einen größeren Tarif wechselst.",
+      scansNote: "Gezählt ab dem 1. des Monats (UTC), einige Minuten verzögert. Deine Codes funktionieren auch darüber hinaus.",
+      soon: "Größere Tarife mit höheren Grenzen kommen bald.",
+      loadError: "Wir konnten deinen Tarif und deine Nutzung nicht laden.",
+      retry: "Erneut versuchen",
+      loading: "Dein Tarif wird geladen…",
     },
     infoTitle: "Kontoinformationen",
     email: "E-Mail",
@@ -687,6 +707,7 @@ export const de = {
     deleted: "Vorlage gelöscht.",
     preview: "Vorschau von {name}",
     errors: {
+      limitLink: "Tarif und Nutzung ansehen",
       nameRequired: "Gib der Vorlage einen Namen.",
       nameTaken: "Eine andere Vorlage hat bereits diesen Namen.",
       limit: "Du hast das Maximum von 50 Vorlagen erreicht. Lösche zuerst eine.",
@@ -702,6 +723,7 @@ export const de = {
     uploaded: "Logo hochgeladen.",
     help: "PNG, JPEG, GIF oder SVG, bis 1 MB und 1024 × 1024 px. Wird in den Dateien deines Arbeitsbereichs gespeichert.",
     errors: {
+      quotaLink: "Tarif und Nutzung ansehen",
       missing: "Dieses Logo lässt sich nicht mehr anzeigen. Entferne es oder lade ein anderes hoch.",
       type: "Wähle ein PNG-, JPEG- oder GIF-Bild oder ein einfaches SVG.",
       size: "Das Logo darf höchstens 1 MB groß sein.",
@@ -1009,6 +1031,7 @@ export const de = {
       },
     },
     errors: {
+      limitLink: "Tarif und Nutzung ansehen",
       targetUrl: "Gib eine öffentliche Webadresse ein, die mit https:// beginnt.",
       socialUsername: "Dieser Benutzername passt nicht zu den Regeln des Netzwerks (siehe Hinweis).",
       socialText: "Bis zu 500 Zeichen, ohne Steuerzeichen und kurz genug für den Link.",
@@ -1165,6 +1188,7 @@ export const de = {
         audio: "MP3",
       },
       errors: {
+        quotaLink: "Tarif und Nutzung ansehen",
         type: {
           image: "Wähle ein PNG-, JPEG- oder WebP-Bild.",
           pdf: "Wähle eine PDF-Datei.",

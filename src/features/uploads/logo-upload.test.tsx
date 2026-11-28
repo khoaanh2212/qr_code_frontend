@@ -9,6 +9,8 @@ import { config } from "@/lib/config";
 import type { QrLogo } from "@/lib/qr/types";
 import { LogoUpload, type LogoValue } from "./logo-upload";
 
+vi.mock("next/navigation", () => ({ usePathname: () => "/de/app/codes/new" }));
+
 const t = en.uploads;
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
 const upload = (over: Partial<{ width: number; height: number }> = {}) => ({
@@ -69,6 +71,8 @@ describe("LogoUpload", () => {
     post.mockRejectedValueOnce(new ApiError(403, "storage_quota_exceeded", "full"));
     choose(png);
     expect(await screen.findByText(t.errors.quota)).toBeTruthy();
+    // Over the plan's storage: a way to the plan and usage page (backend PLAN item 61).
+    expect(screen.getByRole("link", { name: t.errors.quotaLink }).getAttribute("href")).toBe("/de/app/account/plan");
   });
 
   it("refuses an image too large to be a logo", async () => {

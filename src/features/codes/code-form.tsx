@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { PlanLink } from "@/features/account/plan-link";
 import { FormAlert, TextLink } from "@/components/form/form-bits";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
@@ -117,7 +118,7 @@ export function CodeForm({
   const [token, setToken] = useState<string | null>(null);
   const [reset, setReset] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<{ field?: CodeField; message: string } | null>(null);
+  const [error, setError] = useState<{ field?: CodeField; message: string; limit?: boolean } | null>(null);
   const targetRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
@@ -510,6 +511,7 @@ export function CodeForm({
         />
       </div>
       <FormAlert message={alert} />
+      {alert && error?.limit && <PlanLink label={t.errors.limitLink} />}
 
       <div data-fixed-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-end gap-3">

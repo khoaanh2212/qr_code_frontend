@@ -534,6 +534,26 @@ export const fr = {
       profile: "Profil",
       security: "Sécurité",
       devices: "Appareils",
+      plan: "Offre et usage",
+    },
+    plan: {
+      title: "Offre et utilisation",
+      current: "Votre offre : {plan}",
+      names: { free: "Gratuite", pro: "Pro", business: "Entreprise" },
+      meters: {
+        codes: "Codes dynamiques",
+        scans: "Scans ce mois-ci",
+        storage: "Stockage de fichiers",
+        templates: "Modèles de design",
+        members: "Membres",
+      },
+      of: "{used} sur {limit}",
+      full: "Limite atteinte. Vous ne pouvez plus rien ajouter tant que vous n’en supprimez pas ou ne passez pas à une offre supérieure.",
+      scansNote: "Compté depuis le 1er du mois (UTC), avec quelques minutes de retard. Vos codes continuent de fonctionner au-delà.",
+      soon: "Des offres plus grandes avec des limites plus hautes arrivent bientôt.",
+      loadError: "Impossible de charger votre offre et votre utilisation.",
+      retry: "Réessayer",
+      loading: "Chargement de votre offre…",
     },
     infoTitle: "Informations du compte",
     email: "E-mail",
@@ -687,6 +707,7 @@ export const fr = {
     deleted: "Modèle supprimé.",
     preview: "Aperçu de {name}",
     errors: {
+      limitLink: "Voir votre offre et votre utilisation",
       nameRequired: "Donnez un nom au modèle.",
       nameTaken: "Un autre modèle porte déjà ce nom.",
       limit: "Vous avez atteint le maximum de 50 modèles. Supprimez-en un d’abord.",
@@ -702,6 +723,7 @@ export const fr = {
     uploaded: "Logo importé.",
     help: "PNG, JPEG, GIF ou SVG, jusqu’à 1 Mo et 1024 × 1024 px. Conservé dans les fichiers de votre espace de travail.",
     errors: {
+      quotaLink: "Voir votre offre et votre utilisation",
       missing: "Ce logo ne peut plus être affiché. Retirez-le ou importez-en un autre.",
       type: "Choisissez une image PNG, JPEG, GIF ou un SVG simple.",
       size: "Le logo doit faire 1 Mo au plus.",
@@ -1009,6 +1031,7 @@ export const fr = {
       },
     },
     errors: {
+      limitLink: "Voir votre offre et votre utilisation",
       targetUrl: "Saisissez une adresse web publique qui commence par https://.",
       socialUsername: "Ce nom d’utilisateur ne respecte pas les règles du réseau (voir l’indication).",
       socialText: "500 caractères au plus, sans caractères de contrôle, et assez court pour tenir dans le lien.",
@@ -1165,6 +1188,7 @@ export const fr = {
         audio: "MP3",
       },
       errors: {
+        quotaLink: "Voir votre offre et votre utilisation",
         type: {
           image: "Choisissez une image PNG, JPEG ou WebP.",
           pdf: "Choisissez un fichier PDF.",

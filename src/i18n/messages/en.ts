@@ -581,6 +581,26 @@ export const en = {
       profile: "Profile",
       security: "Security",
       devices: "Devices",
+      plan: "Plan & usage",
+    },
+    plan: {
+      title: "Plan and usage",
+      current: "Your plan: {plan}",
+      names: { free: "Free", pro: "Pro", business: "Business" },
+      meters: {
+        codes: "Dynamic codes",
+        scans: "Scans this month",
+        storage: "File storage",
+        templates: "Design templates",
+        members: "Members",
+      },
+      of: "{used} of {limit}",
+      full: "Limit reached. You can’t add more until you remove some or move to a larger plan.",
+      scansNote: "Counted since the 1st of the month (UTC), a few minutes behind. Your codes keep working past it.",
+      soon: "Larger plans with higher limits are coming soon.",
+      loadError: "We could not load your plan and usage.",
+      retry: "Try again",
+      loading: "Loading your plan…",
     },
     infoTitle: "Account information",
     email: "Email",
@@ -735,6 +755,7 @@ export const en = {
     deleted: "Template deleted.",
     preview: "Preview of {name}",
     errors: {
+      limitLink: "See your plan and usage",
       nameRequired: "Give the template a name.",
       nameTaken: "Another template already has this name.",
       limit: "You have reached the maximum of 50 templates. Delete one first.",
@@ -750,6 +771,7 @@ export const en = {
     uploaded: "Logo uploaded.",
     help: "PNG, JPEG, GIF or SVG, up to 1 MB and 1024 × 1024 px. Kept in your workspace's files.",
     errors: {
+      quotaLink: "See your plan and usage",
       missing: "This logo cannot be shown any more. Remove it or upload another.",
       type: "Choose a PNG, JPEG, GIF or simple SVG image.",
       size: "The logo must be 1 MB or smaller.",
@@ -1068,6 +1090,7 @@ export const en = {
       },
     },
     errors: {
+      limitLink: "See your plan and usage",
       targetUrl: "Enter a public web address that starts with https://.",
       socialUsername: "This username does not fit the network’s rules (see the hint).",
       socialText: "Up to 500 characters, without control characters, and short enough to fit in the link.",
@@ -1224,6 +1247,7 @@ export const en = {
         audio: "MP3",
       },
       errors: {
+        quotaLink: "See your plan and usage",
         type: {
           image: "Choose a PNG, JPEG or WebP image.",
           pdf: "Choose a PDF file.",

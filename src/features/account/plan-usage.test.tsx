@@ -1,0 +1,79 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { format } from "@/i18n/config";
+import { en } from "@/i18n/messages/en";
+import { ApiError, sessionApi } from "@/lib/api";
+import type { WorkspaceDetail } from "@/lib/api/types";
+import { formatBytes, PlanUsageView } from "./plan-usage";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/vi/app/account/plan" }));
+
+const t = en.account.plan;
+
+function detail(over: Partial<WorkspaceDetail["usage"]> = {}): { workspace: WorkspaceDetail } {
+  return {
+    workspace: {
+      id: "w1", name: "", plan: "free", personal: true, role: "owner", created_at: "2026-11-01T00:00:00Z",
+      limits: { codes: 1000, scans_per_month: 10000, members: 1, storage_bytes: 1073741824, templates: 50, scan_retention_months: 13, api_requests_per_month: 0 },
+      usage: { codes: 3, storage_bytes: 2097152, templates: 50, members: 1, scans_this_month: 120, ...over },
+    },
+  };
+}
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("Plan and usage (backend PLAN item 61)", () => {
+  it("names the plan and shows each limit as a meter with what is used", async () => {
+    const get = vi.spyOn(sessionApi, "request").mockResolvedValue(detail());
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    expect(await screen.findByText(format(t.current, { plan: t.names.free }))).toBeTruthy();
+    expect(get.mock.calls[0][0]).toBe("/v1/workspaces/w1");
+    const codes = screen.getByRole("meter", { name: t.meters.codes });
+    expect(codes.getAttribute("aria-valuenow")).toBe("3");
+    expect(codes.getAttribute("aria-valuemax")).toBe("1000");
+    expect(screen.getByText(format(t.of, { used: "3", limit: "1,000" }))).toBeTruthy();
+    expect(screen.getByText(format(t.of, { used: "2 MB", limit: "1 GB" }))).toBeTruthy();
+    expect(screen.getByRole("meter", { name: t.meters.scans })).toBeTruthy();
+  });
+
+  it("says when a limit is reached", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(detail({ templates: 50 }));
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    await screen.findByRole("meter", { name: t.meters.templates });
+    expect(screen.getAllByText(t.full)).toHaveLength(1);
+  });
+
+  it("offers a retry when the usage cannot be loaded", async () => {
+    const get = vi.spyOn(sessionApi, "request").mockRejectedValueOnce(new ApiError(500, "internal", "x")).mockResolvedValue(detail());
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    fireEvent.click(await screen.findByRole("button", { name: t.retry }));
+    expect(await screen.findByRole("meter", { name: t.meters.codes })).toBeTruthy();
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it("never says 'limit reached' for limits the API does not enforce (scans, members)", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(detail({ templates: 1, scans_this_month: 50000, members: 1 }));
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    const scans = await screen.findByRole("meter", { name: t.meters.scans });
+    expect(scans.getAttribute("aria-valuenow")).toBe("10000"); // clamped to the limit
+    expect(screen.queryByText(t.full)).toBeNull();
+  });
+});
+
+describe("formatBytes", () => {
+  it.each([
+    [0, "en", "0 MB"],
+    [300 * 1024, "en", "300 kB"],
+    [40, "en", "0.1 kB"],
+    [2 * 1024 ** 2, "en", "2 MB"],
+    [1.5 * 1024 ** 2, "de", "1,5 MB"],
+    [1024 ** 3, "en", "1 GB"],
+    [1.5 * 1024 ** 3, "en", "1.5 GB"],
+  ] as const)("%d bytes in %s is %s", (n, locale, want) => {
+    expect(formatBytes(n, locale)).toBe(want);
+  });
+});

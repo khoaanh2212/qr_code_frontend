@@ -116,6 +116,7 @@ exports[`API error mappers > map every code the same way (en) 1`] = `
     },
     "code": "code_limit_reached",
     "codes": {
+      "limit": true,
       "message": "You have reached the maximum number of codes.",
     },
     "field": undefined,
@@ -404,6 +405,7 @@ exports[`API error mappers > map every code the same way (vi) 1`] = `
     },
     "code": "code_limit_reached",
     "codes": {
+      "limit": true,
       "message": "Bạn đã đạt số lượng mã tối đa.",
     },
     "field": undefined,
