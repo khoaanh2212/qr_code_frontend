@@ -534,6 +534,26 @@ export const vi = {
       profile: "Hồ sơ",
       security: "Bảo mật",
       devices: "Thiết bị",
+      plan: "Gói & mức dùng",
+    },
+    plan: {
+      title: "Gói và mức sử dụng",
+      current: "Gói của bạn: {plan}",
+      names: { free: "Miễn phí", pro: "Pro", business: "Doanh nghiệp" },
+      meters: {
+        codes: "Mã QR động",
+        scans: "Lượt quét tháng này",
+        storage: "Dung lượng tệp",
+        templates: "Mẫu thiết kế",
+        members: "Thành viên",
+      },
+      of: "{used} / {limit}",
+      full: "Đã đạt giới hạn. Bạn không thể thêm nữa cho tới khi xoá bớt hoặc chuyển sang gói lớn hơn.",
+      scansNote: "Tính từ ngày 1 của tháng (giờ UTC), chậm vài phút. Mã của bạn vẫn hoạt động khi vượt mức này.",
+      soon: "Các gói lớn hơn với giới hạn cao hơn sắp ra mắt.",
+      loadError: "Không tải được gói và mức sử dụng của bạn.",
+      retry: "Thử lại",
+      loading: "Đang tải gói của bạn…",
     },
     infoTitle: "Thông tin tài khoản",
     email: "Email",
@@ -687,6 +707,7 @@ export const vi = {
     deleted: "Đã xoá mẫu.",
     preview: "Xem trước {name}",
     errors: {
+      limitLink: "Xem gói và mức sử dụng",
       nameRequired: "Hãy đặt tên cho mẫu.",
       nameTaken: "Đã có mẫu khác dùng tên này.",
       limit: "Bạn đã đạt tối đa 50 mẫu. Hãy xoá bớt một mẫu trước.",
@@ -702,6 +723,7 @@ export const vi = {
     uploaded: "Đã tải logo lên.",
     help: "PNG, JPEG, GIF hoặc SVG, tối đa 1 MB và 1024 × 1024 px. Lưu trong tệp của không gian làm việc.",
     errors: {
+      quotaLink: "Xem gói và mức sử dụng",
       missing: "Không hiển thị được logo này nữa. Hãy gỡ hoặc tải logo khác.",
       type: "Hãy chọn ảnh PNG, JPEG, GIF hoặc SVG đơn giản.",
       size: "Logo phải từ 1 MB trở xuống.",
@@ -1009,6 +1031,7 @@ export const vi = {
       },
     },
     errors: {
+      limitLink: "Xem gói và mức sử dụng",
       targetUrl: "Nhập địa chỉ web công khai bắt đầu bằng https://.",
       socialUsername: "Tên người dùng này không đúng quy tắc của mạng (xem gợi ý).",
       socialText: "Tối đa 500 ký tự, không có ký tự điều khiển, và đủ ngắn để nằm trong link.",
@@ -1165,6 +1188,7 @@ export const vi = {
         audio: "MP3",
       },
       errors: {
+        quotaLink: "Xem gói và mức sử dụng",
         type: {
           image: "Hãy chọn ảnh PNG, JPEG hoặc WebP.",
           pdf: "Hãy chọn một tệp PDF.",

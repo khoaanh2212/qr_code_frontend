@@ -2,6 +2,7 @@
 
 import { ImagePlus, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { PlanLink } from "@/features/account/plan-link";
 import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
 import type { Upload } from "@/lib/api/types";
@@ -223,6 +224,7 @@ export function LogoUpload({
           {t.errors[problem]}
         </p>
       )}
+      {problem === "quota" && <PlanLink label={t.errors.quotaLink} />}
       <p role="status" className="sr-only">
         {announce}
       </p>

@@ -534,6 +534,26 @@ export const es = {
       profile: "Perfil",
       security: "Seguridad",
       devices: "Dispositivos",
+      plan: "Plan y uso",
+    },
+    plan: {
+      title: "Plan y uso",
+      current: "Tu plan: {plan}",
+      names: { free: "Gratis", pro: "Pro", business: "Empresa" },
+      meters: {
+        codes: "Códigos dinámicos",
+        scans: "Escaneos este mes",
+        storage: "Almacenamiento de archivos",
+        templates: "Plantillas de diseño",
+        members: "Miembros",
+      },
+      of: "{used} de {limit}",
+      full: "Has llegado al límite. No puedes añadir más hasta que elimines algo o pases a un plan mayor.",
+      scansNote: "Se cuenta desde el día 1 del mes (UTC), con unos minutos de retraso. Tus códigos siguen funcionando aunque lo superes.",
+      soon: "Pronto habrá planes mayores con límites más altos.",
+      loadError: "No pudimos cargar tu plan y tu uso.",
+      retry: "Reintentar",
+      loading: "Cargando tu plan…",
     },
     infoTitle: "Información de la cuenta",
     email: "Correo electrónico",
@@ -687,6 +707,7 @@ export const es = {
     deleted: "Plantilla eliminada.",
     preview: "Vista previa de {name}",
     errors: {
+      limitLink: "Ver tu plan y uso",
       nameRequired: "Ponle un nombre a la plantilla.",
       nameTaken: "Otra plantilla ya tiene este nombre.",
       limit: "Has alcanzado el máximo de 50 plantillas. Elimina una primero.",
@@ -702,6 +723,7 @@ export const es = {
     uploaded: "Logotipo subido.",
     help: "PNG, JPEG, GIF o SVG, hasta 1 MB y 1024 × 1024 px. Se guarda en los archivos de tu espacio de trabajo.",
     errors: {
+      quotaLink: "Ver tu plan y uso",
       missing: "Este logotipo ya no se puede mostrar. Quítalo o sube otro.",
       type: "Elige una imagen PNG, JPEG, GIF o un SVG sencillo.",
       size: "El logotipo debe ocupar 1 MB o menos.",
@@ -1009,6 +1031,7 @@ export const es = {
       },
     },
     errors: {
+      limitLink: "Ver tu plan y uso",
       targetUrl: "Escribe una dirección web pública que empiece por https://.",
       socialUsername: "Este usuario no cumple las reglas de la red (mira la indicación).",
       socialText: "Hasta 500 caracteres, sin caracteres de control y lo bastante corto para caber en el enlace.",
@@ -1165,6 +1188,7 @@ export const es = {
         audio: "MP3",
       },
       errors: {
+        quotaLink: "Ver tu plan y uso",
         type: {
           image: "Elige una imagen PNG, JPEG o WebP.",
           pdf: "Elige un archivo PDF.",

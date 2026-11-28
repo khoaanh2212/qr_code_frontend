@@ -8,7 +8,11 @@ import { SLUG_LIMITS } from "./slug-rules";
 export type CodeField = "target_url" | "name" | "colors" | "frame_text" | "short_code" | "social.username" | "social.text";
 
 /** What to show for a failed code request: a field message or a form alert. */
-export function codeFailure(err: unknown, t: Messages["codes"], auth: AuthMessages): { field?: CodeField; message: string } {
+export function codeFailure(
+  err: unknown,
+  t: Messages["codes"],
+  auth: AuthMessages,
+): { field?: CodeField; message: string; limit?: boolean } {
   if (!(err instanceof ApiError)) return { message: t.errors.generic };
   switch (err.code) {
     case "validation_error":
@@ -27,7 +31,8 @@ export function codeFailure(err: unknown, t: Messages["codes"], auth: AuthMessag
     case "email_not_verified":
       return { message: t.errors.verifyFirst };
     case "code_limit_reached":
-      return { message: t.errors.limit };
+      // The plan's code limit (backend PLAN item 60): the form offers the plan page with it.
+      return { message: t.errors.limit, limit: true };
     case "short_code_taken":
       return { field: "short_code", message: t.errors.slugTaken };
     case "short_code_change_limit":

@@ -2,6 +2,7 @@
 
 import { FileText, ImagePlus, Music, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { PlanLink } from "@/features/account/plan-link";
 import { getUpload, uploadFile } from "@/features/uploads/api";
 import { isFilesUrl } from "@/features/uploads/logo-upload";
 import type { Messages } from "@/i18n/messages";
@@ -200,6 +201,7 @@ export function PageUpload({
           {t.upload.help[kind]}
         </p>
       )}
+      {problem === "quota" && <PlanLink label={t.upload.errors.quotaLink} />}
     </div>
   );
 }

@@ -17,6 +17,7 @@ const push = vi.fn();
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push }),
   useParams: () => ({ id: "c1" }),
+  usePathname: () => "/vi/app/codes/new",
 }));
 
 const t = en.codes;
@@ -281,6 +282,23 @@ describe("CodeForm", () => {
     expect((screen.getByRole("textbox", { name: new RegExp(t.foreground) }) as HTMLInputElement).value.toLowerCase()).toBe("#0f766e");
     await click(w.resetDesign);
     expect((screen.getByRole("textbox", { name: new RegExp(t.foreground) }) as HTMLInputElement).value.toLowerCase()).toBe("#000000");
+  });
+
+  it("offers the plan page when the plan's code limit is reached (backend PLAN item 61)", async () => {
+    request.mockImplementation(async (path, opts) => {
+      if (path === "/v1/me") return me;
+      if (path === "/v1/workspaces/w1/templates") return { templates: [] };
+      if (opts?.method === "POST") throw new ApiError(403, "code_limit_reached", "full");
+      throw new Error(`unexpected ${path}`);
+    });
+    renderForm();
+    await targetField();
+    type(new RegExp(t.target), "https://example.com");
+    await click(w.next);
+    settle();
+    await click(t.create);
+    expect(screen.getAllByRole("alert").some((a) => a.textContent === t.errors.limit)).toBe(true);
+    expect(screen.getByRole("link", { name: t.errors.limitLink }).getAttribute("href")).toBe("/vi/app/account/plan");
   });
 
   it("shows the API's reason for refusing on the step it concerns", async () => {

@@ -431,4 +431,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     notice (after qr-code-generator.com's) says every cookie is strictly necessary, links to
     `/privacy#cookies` and is remembered in this browser. `PRIVACY_EMAIL` is a placeholder until
     the domain is registered.
+30. ~~Plan and usage~~ Done (backend PLAN item 61, `src/features/account/plan-usage.tsx`): an
+    account tab "Plan & usage" (`/app/account/plan`) with the workspace's plan and one meter per
+    limit from `GET /v1/workspaces/{wid}` (codes, scans this month, file storage, templates,
+    members); only the limits the API enforces (codes, storage, templates) say "limit reached".
+    Where the API refuses for a limit (`code_limit_reached`, `template_limit_reached`,
+    `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`); the
+    pricing page takes its place in item 63 (payOS, backend PLAN item 62).
 

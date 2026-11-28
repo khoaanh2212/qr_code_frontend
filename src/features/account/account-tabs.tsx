@@ -9,6 +9,7 @@ const TABS = [
   { key: "profile", path: "/app/account" },
   { key: "security", path: "/app/account/security" },
   { key: "devices", path: "/app/account/devices" },
+  { key: "plan", path: "/app/account/plan" },
 ] as const;
 
 /** The account's sub-pages as a row of links; the current one carries aria-current. */
