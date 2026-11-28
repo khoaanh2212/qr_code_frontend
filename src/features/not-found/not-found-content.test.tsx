@@ -48,12 +48,21 @@ describe("404 page", () => {
     expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: de.report }).getAttribute("href")).toBe("/de/report");
   });
 
-  it("draws an empty print proof, not a broken code (DESIGN.md: never a code that cannot scan)", () => {
+  it("draws an open file drawer holding an empty proof, not a broken code (DESIGN.md: never a code that cannot scan)", () => {
     at("/en/x");
     render(<NotFoundContent />);
     const art = screen.getByRole("img", { name: NOT_FOUND_MESSAGES.en.art });
     expect(art.tagName.toLowerCase()).toBe("svg");
     expect(art.textContent).toContain("404");
+  });
+
+  it("opens with the heading, then one way to start, after qr-code-generator.com's 404", () => {
+    at("/");
+    render(<NotFoundContent />);
+    const heading = screen.getByRole("heading", { level: 1 });
+    // No eyebrow label above the heading.
+    expect(heading.previousElementSibling).toBeNull();
+    expect(screen.getByRole("link", { name: NOT_FOUND_MESSAGES.en.create }).getAttribute("href")).toBe("/");
   });
 
   it("has every text in every language", () => {
