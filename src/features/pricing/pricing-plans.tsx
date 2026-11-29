@@ -21,7 +21,8 @@ const POPULAR: Paid = "advanced";
  * three paid cards, the middle one marked most popular, the starter card with its own
  * monthly/yearly switch (the others are sold by the year only), then the free plan. Prices and
  * limits come from the public GET /v1/plans, read in the browser: the marketing page stays a
- * prerendered file. Buying opens with payOS (item 62); until then every card leads to sign-up.
+ * prerendered file. Each card leads to the plan page with that plan and period chosen, where payOS takes the
+ * payment (item 62).
  */
 /** A plan list as GET /v1/plans sends it: anything else is an error, not a crash. */
 function isPlanList(v: unknown): v is PlanOffer[] {
@@ -100,7 +101,7 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
           ) : null;
         })}
       </div>
-      <p className="text-sm text-pretty text-muted">{t.paymentSoon}</p>
+      <p className="text-sm text-pretty text-muted">{t.paymentNote}</p>
       {free && (
         <section aria-labelledby={freeId} className="flex flex-col gap-2 border-t border-border pt-8">
           <h2 id={freeId} className="text-lg font-semibold">
@@ -200,7 +201,8 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
       )}
 
       <Link
-        href={localizePath(locale, "/register")}
+        // Signed out, the plan page sends the visitor to log in (or sign up) and back here.
+        href={`${localizePath(locale, "/app/account/plan")}?buy=${name}&period=${period}`}
         // Three cards, one action: the plan's name tells the links apart.
         aria-describedby={ids.title}
         className={`inline-flex min-h-12 items-center justify-center rounded-md px-4 font-semibold transition-opacity duration-150 ${

@@ -65,10 +65,37 @@ export interface PlanOffer {
   limits: PlanLimits;
 }
 
-/** GET /v1/workspaces/{wid}: the workspace with its plan's limits and its usage. */
+/** A workspace's prepaid plan (backend PLAN item 62): it runs until paid_until (RFC 3339). */
+export interface Subscription {
+  plan: string;
+  paid_until: string;
+}
+
+/** GET /v1/workspaces/{wid}: the workspace with its plan's limits, its usage and its paid plan, if any. */
 export interface WorkspaceDetail extends Workspace {
   limits: PlanLimits;
   usage: WorkspaceUsage;
+  subscription?: Subscription | null;
+}
+
+export type OrderStatus = "pending" | "paid" | "cancelled" | "failed" | "needs_review";
+
+/** A plan bought through payOS (backend PLAN item 62): one payment link, payable until expires_at. */
+export interface Order {
+  id: string;
+  order_code: number;
+  plan: string;
+  period: "month" | "year";
+  amount_vnd: number;
+  /** An OrderStatus; a newer API may send others. */
+  status: OrderStatus | (string & {});
+  checkout_url?: string;
+  /** The VietQR payload to draw. */
+  qr_code?: string;
+  created_at: string;
+  /** Sent by newer APIs; older ones leave it out (an order is payable for 30 minutes). */
+  expires_at?: string;
+  paid_at: string | null;
 }
 
 export interface MeResponse {
