@@ -49,14 +49,17 @@ describe("Pricing (backend PLAN item 63)", () => {
     expect(within(card(t.names.advanced)).getByText(t.yearOnly)).toBeTruthy();
   });
 
-  it("leads to sign-up while payment is not open, and offers the free plan", async () => {
+  it("leads each card to the plan page with its plan and period chosen, and offers the free plan", async () => {
     vi.spyOn(publicApi, "request").mockResolvedValue({ plans });
     render(<PricingPlans t={t} locale="vi" />);
     await screen.findByRole("article", { name: t.names.starter });
     const ctas = screen.getAllByRole("link", { name: t.cta });
     expect(ctas).toHaveLength(3);
-    expect(ctas[0].getAttribute("href")).toBe("/vi/register");
-    expect(screen.getAllByText(t.paymentSoon)).toHaveLength(1);
+    expect(ctas[0].getAttribute("href")).toBe("/vi/app/account/plan?buy=starter&period=year");
+    expect(ctas[1].getAttribute("href")).toBe("/vi/app/account/plan?buy=advanced&period=year");
+    fireEvent.click(screen.getByRole("radio", { name: t.monthly }));
+    expect(screen.getAllByRole("link", { name: t.cta })[0].getAttribute("href")).toBe("/vi/app/account/plan?buy=starter&period=month");
+    expect(screen.getAllByText(t.paymentNote)).toHaveLength(1);
     expect(screen.getByText(format(t.free.text, { codes: "1" }))).toBeTruthy();
   });
 

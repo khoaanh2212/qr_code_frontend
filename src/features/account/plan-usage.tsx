@@ -1,7 +1,8 @@
 "use client";
 
 import { RotateCw } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
+import { Checkout } from "@/features/account/checkout";
 import { PlanLink } from "@/features/account/plan-link";
 import { usePersonalWorkspace, redirectToLogin } from "@/features/auth/require-session";
 import { format, type Locale } from "@/i18n/config";
@@ -10,6 +11,7 @@ import { ApiError, sessionApi } from "@/lib/api";
 import type { WorkspaceDetail } from "@/lib/api/types";
 
 type T = Messages["account"]["plan"];
+type Billing = Messages["account"]["billing"];
 type Meter = {
   key: keyof T["meters"];
   used: number;
@@ -23,18 +25,18 @@ type Meter = {
 type State = { kind: "loading" } | { kind: "ready"; workspace: WorkspaceDetail } | { kind: "error" };
 
 /** The plan and usage of the caller's personal workspace. */
-export function PlanUsage({ t, locale }: { t: T; locale: Locale }) {
+export function PlanUsage({ t, billing, locale }: { t: T; billing?: Billing; locale: Locale }) {
   const workspace = usePersonalWorkspace();
   if (!workspace) return null;
   // Keyed: another workspace starts from loading, never from the previous one's meters.
-  return <PlanUsageView key={workspace.id} t={t} locale={locale} workspaceId={workspace.id} />;
+  return <PlanUsageView key={workspace.id} t={t} billing={billing} locale={locale} workspaceId={workspace.id} />;
 }
 
 /**
  * The plan's name and one meter per limit (backend PLAN items 60, 61): codes, scans this month,
  * file storage, templates, members. A full meter says what that means; scans never stop codes.
  */
-export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale; workspaceId: string }) {
+export function PlanUsageView({ t, billing, locale, workspaceId }: { t: T; billing?: Billing; locale: Locale; workspaceId: string }) {
   const uid = useId();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -49,10 +51,13 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
       .catch((error: unknown) => {
         if (abort.signal.aborted) return;
         if (error instanceof ApiError && error.status === 401) return redirectToLogin();
-        setState({ kind: "error" });
+        // A refresh that fails (after a payment) keeps what is on screen.
+        setState((s) => (s.kind === "ready" ? s : { kind: "error" }));
       });
     return () => abort.abort();
   }, [workspaceId, attempt]);
+  // After a payment: the new plan and limits, read again without the loading state.
+  const refresh = useCallback(() => setAttempt((n) => n + 1), []);
 
   if (state.kind === "loading") {
     return (
@@ -80,7 +85,7 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
     );
   }
 
-  const { plan, limits, usage } = state.workspace;
+  const { plan, limits, usage, subscription } = state.workspace;
   const count = (n: number) => new Intl.NumberFormat(locale).format(n);
   const bytes = (n: number) => formatBytes(n, locale);
   const rows: Meter[] = [
@@ -151,8 +156,18 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
           );
         })}
       </ul>
-      <p className="text-sm text-muted">{t.soon}</p>
       <PlanLink label={t.seePricing} path="/pricing" />
+      {billing && (
+        <Checkout
+          t={billing}
+          names={t.names}
+          locale={locale}
+          workspaceId={workspaceId}
+          currentPlan={plan}
+          subscription={subscription}
+          onPaid={refresh}
+        />
+      )}
     </section>
   );
 }
