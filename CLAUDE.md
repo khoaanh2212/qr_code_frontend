@@ -81,6 +81,34 @@ not headless: no `mcp__playwright__*` and no ad-hoc headless scripts.
 - Open a **new tab** (never take over one of the user's tabs), click through the feature's real
   flows in at least one non-English locale, screenshot each state, read computed styles and
   console errors with the tab's `javascript_tool` / `read_console_messages`.
+- **Responsive check without resizing Chrome** (user's rule, 2026-11-30, the frame trick from
+  `qrtiger_home_v2`): the window is the desktop view; for phone and tablet widths inject
+  same-origin iframes of the current page into the tab instead of scaling the window (Chrome cannot
+  go below ~600px). Framing is allowed only by a development build (`frame-ancestors 'self'`,
+  `X-Frame-Options: SAMEORIGIN` when `NODE_ENV=development`; production keeps `'none'` / `DENY`), so
+  run this part on `pnpm dev`, and the shipped-build check above at desktop width:
+
+  ```js
+  (() => {
+    document.getElementById('smoke-frames')?.remove()
+    const box = document.createElement('div')
+    box.id = 'smoke-frames'
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;gap:16px;align-items:flex-start;overflow:auto;padding:16px;background:#d6d3d1'
+    for (const w of [390, 768]) {
+      const f = document.createElement('iframe')
+      f.src = location.href
+      f.title = `${w}px`
+      f.style.cssText = `flex:none;width:${w}px;height:calc(100vh - 32px);border:0;background:#fff`
+      box.append(f)
+    }
+    document.body.append(box)
+  })()
+  ```
+
+  Each frame is same-origin, so drive it from the tab: `document.querySelectorAll('#smoke-frames
+  iframe')[0].contentDocument` to click, scroll (`….querySelector('footer').scrollIntoView()`) and
+  read computed styles; check `documentElement.scrollWidth` equals the frame width (no sideways
+  scroll). Screenshot, then `document.getElementById('smoke-frames').remove()`.
 - **Leave the tab open when done** so the user can look at it.
 - Use throwaway accounts on the local stack only (`*@example.com`); never type real credentials,
   and never act on third-party sites while testing.

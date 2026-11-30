@@ -47,6 +47,18 @@ describe("surfaceFor", () => {
 });
 
 describe("buildCsp", () => {
+  it("lets a development build frame its own pages (responsive smoke tests), never a production one", () => {
+    for (const surface of ["private", "marketing"] as const) {
+      const opts = { surface, nonce: "bm9uY2UtMTIz", apiOrigin: api };
+      const dev = directives(buildCsp({ ...opts, dev: true }));
+      expect(dev.get("frame-ancestors"), surface).toEqual(["'self'"]);
+      expect(dev.get("frame-src")?.[0], surface).toBe("'self'");
+      const prod = directives(buildCsp({ ...opts, dev: false }));
+      expect(prod.get("frame-ancestors"), surface).toEqual(["'none'"]);
+      expect(prod.get("frame-src"), surface).not.toContain("'self'");
+    }
+  });
+
   it("private pages allow only nonced scripts", () => {
     const d = directives(
       buildCsp({ surface: "private", nonce: "bm9uY2UtMTIz", apiOrigin: api, dev: false }),
