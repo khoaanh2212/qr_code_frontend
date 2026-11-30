@@ -95,3 +95,23 @@ describe("formatBytes", () => {
     expect(formatBytes(n, locale)).toBe(want);
   });
 });
+
+describe("API requests on the plan page", () => {
+  it("shows the month's API requests when the plan includes them (backend PLAN item 67)", async () => {
+    const d = detail();
+    d.workspace.limits.api_requests_per_month = 3000;
+    d.workspace.usage.api_requests_this_month = 120;
+    vi.spyOn(sessionApi, "request").mockResolvedValue(d);
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    const api = await screen.findByRole("meter", { name: t.meters.api });
+    expect(api.getAttribute("aria-valuenow")).toBe("120");
+    expect(api.getAttribute("aria-valuemax")).toBe("3000");
+  });
+
+  it("leaves the API meter out when the plan has no API access", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(detail());
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    await screen.findByRole("meter", { name: t.meters.codes });
+    expect(screen.queryByText(t.meters.api)).toBeNull();
+  });
+});

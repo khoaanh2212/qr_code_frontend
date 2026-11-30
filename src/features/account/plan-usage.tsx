@@ -94,6 +94,10 @@ export function PlanUsageView({ t, billing, locale, workspaceId }: { t: T; billi
     { key: "storage", used: usage.storage_bytes, limit: limits.storage_bytes, show: bytes },
     { key: "templates", used: usage.templates, limit: limits.templates, show: count },
     { key: "members", used: usage.members, limit: limits.members, show: count, soft: true },
+    // Requests made with API keys (backend PLAN item 67), only on plans that include the API.
+    ...(limits.api_requests_per_month > 0
+      ? [{ key: "api" as const, used: usage.api_requests_this_month ?? 0, limit: limits.api_requests_per_month, show: count }]
+      : []),
   ];
   const planName = Object.hasOwn(t.names, plan) ? t.names[plan as keyof T["names"]] : plan;
 
