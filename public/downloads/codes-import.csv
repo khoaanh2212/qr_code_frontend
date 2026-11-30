@@ -1,0 +1,3 @@
+name,target_url,fg,bg,module,eye,frame,frame_text
+Table 1 menu,https://example.com/menu?table=1,#0f766e,#ffffff,rounded,rounded,label-bottom,SCAN ME
+Shop window,https://example.com/shop,#111827,#ffffff,dots,circle,none,

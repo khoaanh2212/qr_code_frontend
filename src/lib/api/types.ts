@@ -261,6 +261,25 @@ export interface CodeEnvelope {
   code: DynamicCode;
 }
 
+/** 201 of `POST .../codes/imports` (backend PLAN item 43c): one import, every code it created. */
+export interface CodeImportResult {
+  import: { id: string; row_count: number; created_at: string };
+  codes: DynamicCode[];
+}
+
+/** One refused cell of an import (422 `import_invalid`); `row` counts the header as row 1. */
+export interface ImportRowProblem {
+  row: number;
+  field: string;
+  message: string;
+}
+
+/** The body of a 422 `import_invalid`: at most 100 problems, `truncated` when there were more. */
+export interface ImportInvalid {
+  rows: ImportRowProblem[];
+  truncated: boolean;
+}
+
 /** A code as GET /v1/workspaces/{wid}/codes lists it: with its all-time scans. */
 export interface ListedCode extends DynamicCode {
   scans_total: number;

@@ -57,7 +57,8 @@ ENV NODE_ENV=production \
     PORT=3000
 COPY --from=build --chown=nonroot:nonroot /app/.next/standalone ./
 COPY --from=build --chown=nonroot:nonroot /app/.next/static ./.next/static
-# public/ is empty (icons are metadata routes under src/app); copy it here once it holds files.
+# Static files (icons are metadata routes under src/app); the standalone server serves ./public.
+COPY --from=build --chown=nonroot:nonroot /app/public ./public
 USER nonroot
 EXPOSE 3000
 # No shell or wget in distroless: probe with Node itself.

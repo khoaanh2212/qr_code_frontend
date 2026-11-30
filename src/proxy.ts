@@ -68,7 +68,8 @@ export const config = {
   matcher: [
     // Every request except static assets, including prefetches: a request carrying a prefetch
     // header must not get a private page without its CSP and no-store.
-    // Root metadata files (icon, apple-icon) live outside app/[lang] and must not be rewritten.
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon|robots.txt|sitemap.xml).*)",
+    // Root metadata files (icon, apple-icon) and public/downloads (static files such as the CSV
+    // import template) live outside app/[lang] and must not be rewritten.
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon|robots.txt|sitemap.xml|downloads/).*)",
   ],
 };
