@@ -169,6 +169,23 @@ describe("CodesList card shortcuts", () => {
     expect(link.textContent).toBe(t.newCode);
   });
 
+  it("offers the CSV import to roles that create codes, even before the first code", async () => {
+    serve({ [LIST]: { codes: [], next_cursor: null } });
+    show();
+    const link = await screen.findByRole("link", { name: t.imports.entry });
+    expect(link.getAttribute("href")).toBe("/app/codes/import");
+  });
+
+  it("keeps the CSV import away from viewers", async () => {
+    serve({ [LIST]: { codes: [code({})], next_cursor: null } });
+    const served = request.getMockImplementation()!;
+    const viewer = { ...me, workspaces: [{ ...me.workspaces[0]!, role: "viewer" }] };
+    request.mockImplementation(async (path, opts) => (path === "/v1/me" ? viewer : served(path, opts)));
+    show();
+    await screen.findByRole("article", { name: "Menu" });
+    expect(screen.queryByRole("link", { name: t.imports.entry })).toBeNull();
+  });
+
   it("shows the list on a phone whatever layout was chosen on a wider screen", async () => {
     localStorage.setItem("proofqr.codes.view", "grid");
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("max-width: 639px"), addEventListener() {}, removeEventListener() {} }));

@@ -18,6 +18,8 @@ export class ApiError extends Error {
     readonly field?: string,
     /** Seconds to wait, from `Retry-After` on 429 and 503. */
     readonly retryAfter?: number,
+    /** The whole parsed error body, for errors that carry more than `error` (an import's rows). */
+    readonly data?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -108,7 +110,7 @@ export class ApiClient {
     const message = typeof e?.message === "string" ? e.message : "Request failed.";
     const field = typeof e?.field === "string" ? e.field : undefined;
     const retry = Number.parseInt(res.headers.get("Retry-After") ?? "", 10);
-    throw new ApiError(res.status, code, message, field, Number.isFinite(retry) && retry >= 0 ? retry : undefined);
+    throw new ApiError(res.status, code, message, field, Number.isFinite(retry) && retry >= 0 ? retry : undefined, data);
   }
 
   /** For endpoints that answer 204 No Content. */

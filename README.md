@@ -462,3 +462,15 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     with who created them and when they were last used, and revoked after a confirmation. A
     plan without API requests links to the pricing page; the plan page shows the month's API
     requests. The step-up panel is shared with two-step verification (`step-up.tsx`).
+34. ~~CSV import~~ Done (backend PLAN item 43c, `src/features/codes/import`): "Import from CSV" next
+    to "New dynamic code" (hidden from viewers) opens `/app/codes/import`: a template to download
+    (`public/downloads/codes-import.csv`, served outside the locale routes, see the proxy's
+    matcher), the columns with what each holds and which are required, the limits (1 to 1,000
+    rows, 2 MB), a file picker and Turnstile. The file is checked before upload (present, `.csv`,
+    at most 2 MB) and sent as `FormData` (`file`, `captcha_token`). All or nothing: on success the
+    page says how many codes were created and downloads their short links (CSV) and their images
+    (PNG or SVG in a ZIP) with the session, like the other file downloads (`requestBlob` +
+    `saveBlob`); on `import_invalid` it lists the refused rows (row, column and the API's English
+    message, the first 100 with a note when cut). A refused file shows a translated alert with the
+    API's reason below it; `code_limit_reached` adds the plan link. Every failure takes a new
+    captcha token.

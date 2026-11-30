@@ -6,6 +6,7 @@ import type {
   Campaign,
   CodeDesign,
   CodeEnvelope,
+  CodeImportResult,
   CodesPage,
   CodeSort,
   CodeStats,
@@ -102,6 +103,21 @@ export async function deleteCode(workspaceId: string, id: string): Promise<void>
 export async function codeImage(workspaceId: string, id: string, format: QrFormat, size = 1024): Promise<Blob> {
   const q = new URLSearchParams({ format, size: String(size) });
   return sessionApi.requestBlob(`${one(workspaceId, id)}/image?${q}`);
+}
+
+/** Creates a code per row of a CSV file (backend PLAN item 43c), all or none. */
+export async function importCodes(workspaceId: string, file: File, captchaToken: string): Promise<CodeImportResult> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("captcha_token", captchaToken);
+  return sessionApi.request<CodeImportResult>(`${base(workspaceId)}/imports`, { method: "POST", body: form });
+}
+
+/** An import's codes with their short links as CSV, or their images (PNG or SVG) as a ZIP. */
+export async function importDownload(workspaceId: string, importId: string, what: "csv" | "png" | "svg"): Promise<Blob> {
+  const path = `${base(workspaceId)}/imports/${encodeURIComponent(importId)}`;
+  if (what === "csv") return sessionApi.requestBlob(`${path}/codes.csv`, {}, "text/csv");
+  return sessionApi.requestBlob(`${path}/images.zip?format=${what}`, {}, "application/zip");
 }
 
 /** What one statistics download holds: a period, the grouping of its series and the table. */

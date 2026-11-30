@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, CircleX, FolderOpen, Info, Plus, QrCode, SearchX, Shapes } from "lucide-react";
+import { CircleCheck, CircleX, FileUp, FolderOpen, Info, Plus, QrCode, SearchX, Shapes } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -242,6 +242,16 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
               <Shapes aria-hidden="true" className="size-4" />
               <span className="max-sm:sr-only">{templatesLabel}</span>
             </Link>
+            {canEdit && (
+              <Link
+                href={localizePath(locale, "/app/codes/import")}
+                title={t.imports.entry}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-control bg-surface text-sm font-medium hover:bg-foreground/5 max-sm:w-11 sm:px-3"
+              >
+                <FileUp aria-hidden="true" className="size-4" />
+                <span className="max-sm:sr-only">{t.imports.entry}</span>
+              </Link>
+            )}
             {hasCodes && (
               <Link
                 href={newHref}
