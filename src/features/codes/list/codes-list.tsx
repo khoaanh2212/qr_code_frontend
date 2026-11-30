@@ -11,7 +11,7 @@ import { Drawer } from "@/components/ui/drawer";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { usePersonalWorkspace } from "@/features/auth/require-session";
+import { useWorkspace } from "@/features/auth/require-session";
 import { format, localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { plural } from "@/i18n/plural";
@@ -41,7 +41,7 @@ const NO_CODES: readonly ListedCode[] = [];
 const SEARCH_DELAY_MS = 300;
 
 /**
- * The dashboard: the personal workspace's dynamic codes, with search, status and folder filters,
+ * The dashboard: the current workspace's dynamic codes, with search, status and folder filters,
  * order, list/grid layout, per-code actions and bulk pause, resume, move and delete.
  *
  * Composition only. The API searches, filters and orders (`useCodes` with `listParams`, backend
@@ -59,7 +59,7 @@ const SEARCH_DELAY_MS = 300;
 export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: AuthMessages; templatesLabel: string; locale: Locale }) {
   const l = t.list;
   const f = t.folders;
-  const workspace = usePersonalWorkspace();
+  const workspace = useWorkspace();
   const ws = workspace?.id;
   const folders = useFolders(ws);
   const [query, setQuery] = useState<CodeQuery>(DEFAULT_QUERY);
@@ -280,7 +280,7 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
           ))}
         </div>
 
-        {/* Every account has a personal workspace; without one there is nothing to load. */}
+        {/* Every account has a workspace of its own; without one there is nothing to load. */}
         {workspace && state.kind === "loading" && <LoadingList t={t} view={view} />}
         {(!workspace || state.kind === "error") && (
           <div className="flex flex-col items-start gap-2">

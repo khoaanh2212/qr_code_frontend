@@ -22,6 +22,8 @@ describe("surfaceFor", () => {
     ["/forgot-password", "private"],
     ["/reset-password", "private"],
     ["/verify-email", "private"],
+    ["/invite", "private"],
+    ["/vi/invite", "private"],
     ["/report", "private"],
     ["/vi/report", "private"],
     ["/login/", "private"],
@@ -129,6 +131,7 @@ describe("captcha frames", () => {
     ["/pt/app/codes/new", true],
     ["/app/codes", false],
     ["/registered", false],
+    ["/invite", false],
   ])("%s hosts the captcha: %s", (path, want) => {
     expect(hostsCaptcha(path)).toBe(want);
   });

@@ -3,7 +3,9 @@ import { PRIVATE_PREFIXES } from "@/lib/security/csp";
 
 const MAX_LENGTH = 2048;
 const BASE = "https://return-to.invalid";
-const AUTH_PAGES = PRIVATE_PREFIXES.filter((p) => p !== "/app");
+// Private pages a login leads to rather than loops through: the app, and an invitation link.
+const DESTINATIONS: readonly string[] = ["/app", "/invite"];
+const AUTH_PAGES = PRIVATE_PREFIXES.filter((p) => !DESTINATIONS.includes(p));
 
 /**
  * Returns `raw` when it is a path on this site, otherwise `fallback`. Used for `return_to`

@@ -70,9 +70,9 @@ export function ButtonLink({ href, children }: { href: string; children: ReactNo
   );
 }
 
-export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+export function TextLink({ href, onClick, children }: { href: string; onClick?: () => void; children: ReactNode }) {
   return (
-    <Link href={href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
+    <Link href={href} onClick={onClick} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
       {children}
     </Link>
   );

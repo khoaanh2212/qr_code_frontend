@@ -8,6 +8,9 @@ describe("safeReturnTo", () => {
     ["/wifi-qr-code", "/wifi-qr-code"],
     ["/vi/app", "/vi/app"],
     ["/de/app/codes/1", "/de/app/codes/1"],
+    // An invitation is where the login leads back to (backend PLAN item 66b), not a login page.
+    ["/invite", "/invite"],
+    ["/vi/invite", "/vi/invite"],
   ])("keeps the in-site path %s", (raw, want) => {
     expect(safeReturnTo(raw)).toBe(want);
   });

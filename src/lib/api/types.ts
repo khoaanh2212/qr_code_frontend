@@ -32,8 +32,18 @@ export interface Workspace {
   name: string;
   plan: string;
   personal: boolean;
-  role: "owner" | "admin" | "editor" | "viewer";
+  role: WorkspaceRole;
   created_at: string;
+  /** A personal workspace's owner (backend PLAN item 66b); null otherwise. Older APIs leave it out. */
+  owner?: WorkspaceOwner | null;
+}
+
+export type WorkspaceRole = "owner" | "admin" | "editor" | "viewer";
+
+/** Who owns a personal workspace, as its members see them. */
+export interface WorkspaceOwner {
+  email: string;
+  display_name: string;
 }
 
 /** What a plan allows a workspace (backend PLAN item 60). */
