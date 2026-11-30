@@ -72,6 +72,8 @@ export const en = {
   footer: {
     staticForever: "Static QR codes are yours and keep working forever.",
     reportAbuse: "Report a ProofQR link",
+    product: "Product",
+    legal: "Legal",
   },
   home: {
     title: "Free QR code generator",

@@ -67,6 +67,8 @@ export const vi = {
   footer: {
     staticForever: "Mã QR tĩnh là của bạn và hoạt động mãi mãi.",
     reportAbuse: "Báo cáo liên kết ProofQR",
+    product: "Sản phẩm",
+    legal: "Pháp lý",
   },
   home: {
     title: "Tạo mã QR miễn phí",
