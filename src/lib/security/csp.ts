@@ -23,6 +23,7 @@ export const PRIVATE_PREFIXES = [
   "/forgot-password",
   "/reset-password",
   "/verify-email",
+  "/invite",
   "/report",
 ] as const;
 

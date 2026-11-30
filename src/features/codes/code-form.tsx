@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 import { Captcha, type CaptchaConfig } from "@/features/auth/captcha";
 import type { AuthMessages } from "@/features/auth/form-rules";
-import { redirectToLogin, usePersonalWorkspace } from "@/features/auth/require-session";
+import { redirectToLogin, useWorkspace } from "@/features/auth/require-session";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
@@ -88,7 +88,7 @@ export function CodeForm({
 }) {
   const w = t.wizard;
   const router = useRouter();
-  const workspace = usePersonalWorkspace();
+  const workspace = useWorkspace();
   // The public generator ("Track scans", page tabs) hands over its destination and look. The form
   // renders only on the client (after the session check), so reading storage here is safe.
   const [handoff] = useState(readHandoff);

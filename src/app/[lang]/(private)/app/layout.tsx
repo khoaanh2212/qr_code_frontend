@@ -5,7 +5,8 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { AccountLink } from "@/features/app-shell/account-link";
 import { AppFrame } from "@/features/app-shell/app-frame";
 import { LogoutButton } from "@/features/auth/logout-button";
-import { RequireSession } from "@/features/auth/require-session";
+import { WorkspaceSwitcher } from "@/features/app-shell/workspace-switcher";
+import { RequireSession, SessionProvider } from "@/features/auth/require-session";
 import { localizePath } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/server";
 import { pageTitle, SITE_NAME } from "@/lib/site";
@@ -20,22 +21,27 @@ export default async function AppLayout({ children }: LayoutProps<"/[lang]/app">
   const locale = await getLocale();
   const t = await getMessages();
   return (
-    <AppFrame
-      masthead={
-        <>
-          {/* The brand leads to the dashboard, which the link's label names for screen readers. */}
-          <Link href={localizePath(locale, "/app")} aria-label={`${SITE_NAME} – ${t.nav.dashboard}`} className="inline-flex min-h-11 items-center">
-            <Logo />
-          </Link>
-          <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
-            <AccountLink label={t.nav.account} locale={locale} />
-            <LanguageSwitcher locale={locale} label={t.nav.language} />
-            <LogoutButton t={t.auth} locale={locale} />
-          </div>
-        </>
-      }
-    >
-      <RequireSession messages={t.session}>{children}</RequireSession>
-    </AppFrame>
+    <SessionProvider>
+      <AppFrame
+        masthead={
+          <>
+            <div className="flex min-w-0 items-center gap-3">
+              {/* The brand leads to the dashboard, which the link's label names for screen readers. */}
+              <Link href={localizePath(locale, "/app")} aria-label={`${SITE_NAME} – ${t.nav.dashboard}`} className="inline-flex min-h-11 shrink-0 items-center">
+                <Logo />
+              </Link>
+              <WorkspaceSwitcher t={t.session} />
+            </div>
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
+              <AccountLink label={t.nav.account} locale={locale} />
+              <LanguageSwitcher locale={locale} label={t.nav.language} />
+              <LogoutButton t={t.auth} locale={locale} />
+            </div>
+          </>
+        }
+      >
+        <RequireSession messages={t.session}>{children}</RequireSession>
+      </AppFrame>
+    </SessionProvider>
   );
 }

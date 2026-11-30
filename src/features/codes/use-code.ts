@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { redirectToLogin, usePersonalWorkspace } from "@/features/auth/require-session";
+import { redirectToLogin, useWorkspace } from "@/features/auth/require-session";
 import { ApiError } from "@/lib/api";
 import type { DynamicCode } from "@/lib/api/types";
 import { getCode } from "./api";
@@ -9,11 +9,11 @@ import { getCode } from "./api";
 export type CodeLoad = { kind: "loading" } | { kind: "ready"; code: DynamicCode } | { kind: "missing" } | { kind: "error" };
 
 /**
- * One code of the personal workspace, for the pages of a code (insights, content, design).
+ * One code of the current workspace, for the pages of a code (insights, content, design).
  * `setCode` takes what an edit returned, so the page shows it without loading again.
  */
 export function useCode(id: string): { load: CodeLoad; setCode: (code: DynamicCode) => void; workspaceId?: string; canEdit: boolean } {
-  const workspace = usePersonalWorkspace();
+  const workspace = useWorkspace();
   const ws = workspace?.id;
   const [load, setLoad] = useState<CodeLoad>({ kind: "loading" });
 

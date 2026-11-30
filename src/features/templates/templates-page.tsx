@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert, TextLink } from "@/components/form/form-bits";
-import { redirectToLogin, usePersonalWorkspace } from "@/features/auth/require-session";
+import { redirectToLogin, useWorkspace } from "@/features/auth/require-session";
 import { render } from "@/features/qr-editor/use-render";
 import { format, localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -19,7 +19,7 @@ type T = Messages["templates"];
 
 /** The workspace's templates: a preview of each, rename and delete. */
 export function TemplatesPage({ t, back, locale }: { t: T; back: string; locale: Locale }) {
-  const workspace = usePersonalWorkspace();
+  const workspace = useWorkspace();
   const [templates, setTemplates] = useState<DesignTemplate[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [status, setStatus] = useState<string>();

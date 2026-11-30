@@ -4,7 +4,7 @@ import { RotateCw } from "lucide-react";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Checkout } from "@/features/account/checkout";
 import { PlanLink } from "@/features/account/plan-link";
-import { usePersonalWorkspace, redirectToLogin } from "@/features/auth/require-session";
+import { useWorkspace, redirectToLogin } from "@/features/auth/require-session";
 import { format, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError, sessionApi } from "@/lib/api";
@@ -24,9 +24,9 @@ type Meter = {
 };
 type State = { kind: "loading" } | { kind: "ready"; workspace: WorkspaceDetail } | { kind: "error" };
 
-/** The plan and usage of the caller's personal workspace. */
+/** The plan and usage of the workspace the app works in (the switcher's choice). */
 export function PlanUsage({ t, billing, locale }: { t: T; billing?: Billing; locale: Locale }) {
-  const workspace = usePersonalWorkspace();
+  const workspace = useWorkspace();
   if (!workspace) return null;
   // Keyed: another workspace starts from loading, never from the previous one's meters.
   return <PlanUsageView key={workspace.id} t={t} billing={billing} locale={locale} workspaceId={workspace.id} />;

@@ -166,12 +166,12 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
    `/app/account/security?delete=confirm`). Linking Google from the account page is not offered:
    a different Google address would log in to another account.
 6. ~~Dynamic codes~~ Done (backend items 35-37, `src/features/codes`): the dashboard at `/app`
-   lists the personal workspace's codes; `/app/codes/new` creates one (Turnstile), prefilled when
+   lists the current workspace's codes; `/app/codes/new` creates one (Turnstile), prefilled when
    the generator's "Track scans" switch (website and social types) hands over the destination and colors through
    sessionStorage; `/app/codes/{id}` shows the code image and short link (copy, PNG/SVG download),
    edits destination and name, pauses and resumes, shows 30 days of scans as a bar chart (with a
    table view) plus top countries and devices, and deletes after a confirmation. Locked codes are
-   read-only. Team workspaces and custom date ranges come later.
+   read-only. Custom date ranges come later; team workspaces came with item 32.
 7. ~~QR styles~~ Done (backend item 42, `src/features/qr-editor/style-picker.tsx`): pattern,
    eye shape and frame with a caption, as radio cards with small drawings, in the generator's
    design panel, the new-code form, and a "Design" section on a code's page. Only options that
@@ -446,3 +446,12 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     five minutes) and the browser loads them when the build had no API. Buying opens with
     payOS (backend item 62): until then every card leads to sign-up.
 
+32. ~~Teams~~ Done (backend PLAN item 66b, `src/features/team`, `src/features/app-shell/workspace-switcher.tsx`):
+    an account that belongs to more than one workspace picks the one it works in from a select in
+    the app's masthead (remembered per browser; the API authorizes every request). Codes,
+    templates, plan and team all follow that choice; switching on a code's page goes back to the
+    list. `/app/account/team` lists the members (owners and admins change the role of members
+    below them and remove them, everyone but the owner can leave), invites by email with a role,
+    and lists open invitations to revoke. The email's link `/invite#token=…` shows who invites
+    whom where and joins the workspace; a signed-out visitor goes through login first, the token
+    waiting in this tab's sessionStorage (never in a URL), cleared on use, "Not now" and logout.
