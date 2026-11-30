@@ -4,6 +4,7 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, sessionApi } from "@/lib/api";
 import { en } from "@/i18n/messages/en";
+import { SIGNED_IN_KEY } from "@/lib/session-hint";
 import { RequireSession, useUser } from "./require-session";
 
 function Name() {
@@ -22,6 +23,7 @@ const user = {
 let replace: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
+  localStorage.setItem("proofqr:signed-in", "1");
   replace = vi.fn();
   vi.stubGlobal("location", { pathname: "/app/codes", search: "?tab=stats", replace });
 });
@@ -47,6 +49,8 @@ describe("RequireSession", () => {
     vi.spyOn(sessionApi, "request").mockResolvedValue({ user });
     renderGuard();
     expect(await screen.findByText("hello a@example.com")).toBeTruthy();
+    // The public pages' header reads it to offer the dashboard instead of log in.
+    expect(localStorage.getItem(SIGNED_IN_KEY)).toBe("1");
   });
 
   it("sends logged-out visitors to login with an encoded return_to", async () => {
@@ -54,6 +58,7 @@ describe("RequireSession", () => {
     renderGuard();
     await vi.waitFor(() => expect(replace).toHaveBeenCalled());
     expect(replace).toHaveBeenCalledWith("/login?return_to=%2Fapp%2Fcodes%3Ftab%3Dstats");
+    expect(localStorage.getItem(SIGNED_IN_KEY)).toBeNull();
     expect(screen.queryByText(/hello/)).toBeNull();
   });
 

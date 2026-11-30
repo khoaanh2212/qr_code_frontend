@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthNav } from "@/components/auth-nav";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { baseMetadata, RootDocument } from "@/components/root-document";
@@ -40,12 +41,7 @@ export default async function MarketingLayout({ children }: LayoutProps<"/[lang]
               {t.nav.pricing}
             </Link>
             <LanguageSwitcher locale={locale} label={t.nav.language} />
-            <Link href={localizePath(locale, "/login")} className="inline-flex min-h-11 items-center px-1">
-              {t.nav.login}
-            </Link>
-            <Link href={localizePath(locale, "/register")} className="inline-flex min-h-11 items-center px-1">
-              {t.nav.signup}
-            </Link>
+            <AuthNav locale={locale} login={t.nav.login} signup={t.nav.signup} dashboard={t.nav.dashboard} />
           </div>
         </nav>
       </header>

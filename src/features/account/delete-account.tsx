@@ -13,6 +13,7 @@ import { ApiError } from "@/lib/api";
 import { deleteAccount } from "./api";
 
 import { Section } from "./section";
+import { clearSignedIn } from "@/lib/session-hint";
 
 // Deleting the account: with the password, or confirmed with Google when there is none.
 
@@ -78,6 +79,7 @@ function DeleteWithGoogle({ t, auth, locale }: { t: T; auth: AuthT; locale: Loca
     setAlert(undefined);
     try {
       await deleteAccount({});
+      clearSignedIn();
       window.location.assign(localizePath(locale, "/"));
     } catch (err) {
       setBusy(false);
@@ -170,6 +172,7 @@ function DeleteWithPassword({ t, auth, locale }: { t: T; auth: AuthT; locale: Lo
     setBusy(true);
     try {
       await deleteAccount({ password });
+      clearSignedIn();
       window.location.assign(localizePath(locale, "/"));
     } catch (err) {
       setBusy(false);

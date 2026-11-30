@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useState } from "react";
 import { localizePath, type Locale } from "@/i18n/config";
 import { ApiError } from "@/lib/api";
+import { clearSignedIn } from "@/lib/session-hint";
 import { logout } from "./api";
 import { authFailure, type AuthMessages } from "./form-rules";
 import { forgetPendingInvite } from "./pending-invite";
@@ -41,6 +42,7 @@ export function LogoutButton({ t, locale }: { t: AuthMessages; locale: Locale })
         }
         // An invitation kept for the next login belongs to this person, not the next one here.
         forgetPendingInvite();
+        clearSignedIn();
         window.location.assign(localizePath(locale, "/"));
       }}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-sm hover:bg-foreground/5 disabled:opacity-60"

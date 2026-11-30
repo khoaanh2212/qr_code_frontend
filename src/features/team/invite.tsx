@@ -12,6 +12,7 @@ import { rememberWorkspace } from "@/features/auth/workspaces";
 import { format, localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
+import { clearSignedIn } from "@/lib/session-hint";
 import { formatDate } from "@/lib/format/time";
 import { acceptInvite, previewInvite, type InvitePreview } from "./api";
 
@@ -104,6 +105,7 @@ export function InviteFlow({
       // busy stays on: the page is left either way.
       // Logged out already, or the session is gone: the login page follows either way.
     }
+    clearSignedIn();
     // The token stays in this tab, so the right account comes back to the invitation. A full
     // load, like the logout button's: nothing of the old session may stay in memory.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination

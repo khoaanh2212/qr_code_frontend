@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { SIGNED_IN_KEY } from "@/lib/session-hint";
 import { ApiClient, ApiError } from "./client";
 
 function fakeFetch(response: Response | Error) {
@@ -141,5 +142,25 @@ describe("ApiClient", () => {
     const f = fakeFetch(json(503, { error: { code: "busy", message: "busy" } }));
     const client = new ApiClient({ baseUrl: "https://api.example.com", credentials: "omit", fetch: f });
     await expect(client.requestBlob("/v1/qr/render")).rejects.toMatchObject({ status: 503, code: "busy" });
+  });
+
+  it("a 401 on the session client clears the signed-in hint of the public pages", async () => {
+    const store = new Map<string, string>([[SIGNED_IN_KEY, "1"]]);
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    });
+    try {
+      const unauthorized = () => json(401, { error: { code: "unauthenticated", message: "no" } });
+      const pub = new ApiClient({ baseUrl: "https://api.example.com", credentials: "omit", fetch: fakeFetch(unauthorized()) });
+      await expect(pub.request("/v1/qr/types")).rejects.toBeInstanceOf(ApiError);
+      expect(store.get(SIGNED_IN_KEY)).toBe("1");
+      const session = new ApiClient({ baseUrl: "https://api.example.com", credentials: "include", fetch: fakeFetch(unauthorized()) });
+      await expect(session.request("/v1/workspaces/w1/codes")).rejects.toBeInstanceOf(ApiError);
+      expect(store.has(SIGNED_IN_KEY)).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
