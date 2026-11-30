@@ -86,6 +86,14 @@ not headless: no `mcp__playwright__*` and no ad-hoc headless scripts.
   and never act on third-party sites while testing.
 - Report what was checked, with the screenshots, before committing.
 
+## Ponytail mode (mandatory)
+
+- Every prompt runs with the `ponytail` skill at level `full`. Invoke `ponytail:ponytail` with
+  the Skill tool at the start of each session (and whenever it is not active), and keep it on.
+- Ponytail shapes how code is written (the smallest complete change). It never replaces the ECC
+  pipeline, reviews or verification below.
+- Only the user turns it off ("stop ponytail" / "normal mode").
+
 ## ECC skills (mandatory)
 
 Load the matching skill before starting work of that kind.
