@@ -113,13 +113,15 @@ export function buildCsp({ surface, captcha = false, nonce, apiOrigin, filesOrig
     // Public pages frame only the API's sample pages (fixed content, sandboxed; the generator's
     // page tabs show them). Private pages frame the page editor's samples and previews' video
     // players, and Cloudflare Turnstile where it checks.
+    // Development only: the site's own pages too, so a smoke test can load them in iframes at
+    // phone and tablet widths (CLAUDE.md "Smoke tests").
     surface === "private"
-      ? ["frame-src", api, ...PAGE_PLAYERS, ...(captcha ? [TURNSTILE_ORIGIN] : [])]
-      : ["frame-src", `${api}/v1/page-types/`],
+      ? ["frame-src", ...(dev ? ["'self'"] : []), api, ...PAGE_PLAYERS, ...(captcha ? [TURNSTILE_ORIGIN] : [])]
+      : ["frame-src", ...(dev ? ["'self'"] : []), `${api}/v1/page-types/`],
     ["object-src", "'none'"],
     ["base-uri", "'none'"],
     ["form-action", "'self'"],
-    ["frame-ancestors", "'none'"],
+    ["frame-ancestors", dev ? "'self'" : "'none'"],
   ];
   // Only when the API itself is on https: a local production build talks to http://localhost.
   if (api.startsWith("https:")) directives.push(["upgrade-insecure-requests"]);
