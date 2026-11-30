@@ -1,3 +1,5 @@
+import { clearSignedIn } from "@/lib/session-hint";
+
 /**
  * Thin fetch wrapper for the Go API. Two instances exist (see ./index.ts):
  * - `publicApi` never sends cookies; marketing pages use only this one.
@@ -92,6 +94,8 @@ export class ApiClient {
       throw new ApiError(0, "network_error", "The server could not be reached.");
     }
     if (res.ok) return res;
+    // The session is gone: the public pages' header offers "Log in" again, whichever page saw it.
+    if (res.status === 401 && this.credentials === "include") clearSignedIn();
 
     let data: unknown;
     try {

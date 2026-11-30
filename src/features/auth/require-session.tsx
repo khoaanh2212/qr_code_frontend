@@ -5,6 +5,7 @@ import { localizePath, splitLocale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError, sessionApi } from "@/lib/api";
 import type { MeResponse, User, Workspace } from "@/lib/api/types";
+import { clearSignedIn, markSignedIn } from "@/lib/session-hint";
 import { pickWorkspace, readRememberedWorkspace, rememberWorkspace } from "./workspaces";
 
 interface Session {
@@ -74,6 +75,8 @@ export function useSetUser(): (user: User) => void {
 
 /** Full page load to the login page in the current language. */
 export function redirectToLogin(): void {
+  // The session is gone: the public pages' header offers "Log in" again.
+  clearSignedIn();
   // The "Google is connected" marker belongs to the login that set it, not to the next one.
   const params = new URLSearchParams(window.location.search);
   params.delete("google");
@@ -100,6 +103,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       .then(({ user, workspaces }) => {
         // `?? []`: an API that sends null for an empty list must not break the app.
         const list = workspaces ?? [];
+        markSignedIn();
         setState({ kind: "ready", user, workspaces: list, currentId: pickWorkspace(list, readRememberedWorkspace())?.id });
       })
       .catch((err: unknown) => {
