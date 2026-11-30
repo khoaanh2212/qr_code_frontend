@@ -65,6 +65,20 @@ export interface WorkspaceUsage {
   templates: number;
   members: number;
   scans_this_month: number;
+  /** Requests made with API keys this month (backend PLAN item 67); older APIs leave it out. */
+  api_requests_this_month?: number;
+}
+
+/** A workspace's API key as its owner and admins see it (backend PLAN item 67): never its secret. */
+export interface ApiKey {
+  id: string;
+  name: string;
+  role: "editor" | "viewer";
+  /** The 8 characters after "pqr_", to tell keys apart. */
+  prefix: string;
+  created_by_email?: string;
+  created_at: string;
+  last_used_at: string | null;
 }
 
 /** A plan as GET /v1/plans sells it (backend PLAN items 62, 63); prices in whole VND, null when not sold for that period. */

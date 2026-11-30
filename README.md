@@ -455,3 +455,10 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     and lists open invitations to revoke. The email's link `/invite#token=…` shows who invites
     whom where and joins the workspace; a signed-out visitor goes through login first, the token
     waiting in this tab's sessionStorage (never in a URL), cleared on use, "Not now" and logout.
+33. ~~API keys~~ Done (backend PLAN item 67b, `src/features/account/api-keys.tsx`): `/app/account/api`
+    lets the owner and admins of the current workspace create keys (name, read-and-write or
+    read-only), after a password (or Google) confirmation when the API asks for one; the secret
+    is shown once with a copy button and a `curl` example, then only its prefix. Keys are listed
+    with who created them and when they were last used, and revoked after a confirmation. A
+    plan without API requests links to the pricing page; the plan page shows the month's API
+    requests. The step-up panel is shared with two-step verification (`step-up.tsx`).
