@@ -2,7 +2,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { en } from "@/i18n/messages/en";
-import { TypeFooterLinks, TypeLinks } from "./type-links";
+import { SiteFooter } from "@/components/site-footer";
+import { TypeLinks } from "./type-links";
 
 afterEach(cleanup);
 
@@ -21,12 +22,12 @@ describe("TypeLinks", () => {
   });
 });
 
-describe("TypeLinks with TypeFooterLinks on one page", () => {
+describe("TypeLinks with the site footer on one page", () => {
   it("exposes a single navigation landmark for the type links", () => {
     render(
       <>
         <TypeLinks locale="en" t={en.typePages} current="sms" />
-        <TypeFooterLinks locale="en" t={en.typePages} />
+        <SiteFooter locale="en" t={en} />
       </>,
     );
     expect(screen.getAllByRole("navigation")).toHaveLength(1);
@@ -34,9 +35,9 @@ describe("TypeLinks with TypeFooterLinks on one page", () => {
   });
 });
 
-describe("TypeFooterLinks", () => {
+describe("SiteFooter type links", () => {
   it("lists every type page under its own labelled navigation", () => {
-    render(<TypeFooterLinks locale="de" t={en.typePages} />);
+    render(<SiteFooter locale="de" t={en} />);
     const nav = screen.getByRole("navigation", { name: en.typePages.allTypes });
     const links = within(nav).getAllByRole("link");
     expect(links.map((a) => a.getAttribute("href"))).toEqual([

@@ -67,6 +67,8 @@ export const fr = {
   footer: {
     staticForever: "Les QR codes statiques vous appartiennent et fonctionnent pour toujours.",
     reportAbuse: "Signaler un lien ProofQR",
+    product: "Produit",
+    legal: "Informations légales",
   },
   home: {
     title: "Générateur de QR codes gratuit",

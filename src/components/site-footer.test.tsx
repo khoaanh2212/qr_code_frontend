@@ -1,0 +1,32 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { en } from "@/i18n/messages/en";
+import { vi } from "@/i18n/messages/vi";
+import { SiteFooter } from "./site-footer";
+
+afterEach(cleanup);
+
+describe("SiteFooter", () => {
+  it("groups the links under titled columns, localized to the page's language", () => {
+    render(<SiteFooter locale="vi" t={vi} />);
+    const footer = screen.getByRole("contentinfo");
+    for (const heading of [vi.typePages.allTypes, vi.footer.product, vi.footer.legal]) {
+      expect(within(footer).getByRole("heading", { name: heading, level: 2 })).toBeTruthy();
+    }
+    const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
+    expect(href(vi.nav.pricing)).toBe("/vi/pricing");
+    expect(href(vi.footer.reportAbuse)).toBe("/vi/report");
+    expect(href(vi.legal.privacyTitle)).toBe("/vi/privacy");
+    expect(href(vi.legal.termsTitle)).toBe("/vi/terms");
+    expect(href(vi.typePages.pages.wifi.linkLabel)).toBe("/vi/wifi-qr-code");
+  });
+
+  it("keeps every type link, the promise and the trademark notice", () => {
+    render(<SiteFooter locale="en" t={en} />);
+    const types = screen.getByRole("navigation", { name: en.typePages.allTypes });
+    expect(within(types).getAllByRole("link")).toHaveLength(7);
+    expect(screen.getByText(en.footer.staticForever)).toBeTruthy();
+    expect(screen.getByText(en.legal.trademark)).toBeTruthy();
+  });
+});
