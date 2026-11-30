@@ -3,6 +3,9 @@ import { ForgotForm } from "@/features/auth/forgot-form";
 import { getCaptchaConfig } from "@/features/auth/server";
 import { getLocale, getMessages } from "@/i18n/server";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getMessages()).auth.forgotPasswordTitle };
 }

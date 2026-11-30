@@ -3,6 +3,9 @@ import { RedirectIfSignedIn } from "@/features/auth/redirect-if-signed-in";
 import { VerifyLogin } from "@/features/auth/verify-login";
 import { getLocale, getMessages } from "@/i18n/server";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getMessages()).auth.verify.title };
 }

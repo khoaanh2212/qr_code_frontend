@@ -4,6 +4,9 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { localizePath } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/server";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 /** Auth pages: the masthead, then one narrow column holding a single task. */
 export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();

@@ -11,6 +11,9 @@ import { localizePath } from "@/i18n/config";
 import { getLocale, getMessages } from "@/i18n/server";
 import { pageTitle, SITE_NAME } from "@/lib/site";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
   return { title: pageTitle(t.nav.dashboard) };

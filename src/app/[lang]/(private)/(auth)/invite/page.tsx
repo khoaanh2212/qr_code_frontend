@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { InviteFlow } from "@/features/team/invite";
 import { getLocale, getMessages } from "@/i18n/server";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getMessages()).invite.title };
 }

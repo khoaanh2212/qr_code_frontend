@@ -4,6 +4,9 @@ import { ReportForm } from "@/features/report/report-form";
 import { parseShortCode } from "@/features/report/short-code";
 import { getLocale, getMessages } from "@/i18n/server";
 
+// Rendered per request like every private page: no instant-navigation validation.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getMessages()).report.title };
 }
