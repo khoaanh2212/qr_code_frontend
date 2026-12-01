@@ -388,6 +388,7 @@ export const es = {
       sms: "SMS",
       phone: "Teléfono",
       social: "Red social",
+      gs1: "Producto (GS1)",
     },
     fields: {
       url: {
@@ -429,6 +430,12 @@ export const es = {
       },
       phone: {
         phone: { label: "Número de teléfono", help: "De 3 a 15 dígitos, opcionalmente con + al inicio.", placeholder: "+34 612 345 678" },
+      },
+      gs1: {
+        gtin: { label: "GTIN (número del código de barras)", help: "8, 12, 13 o 14 dígitos, con el dígito de control.", placeholder: "4006381333931" },
+        batch: { label: "Lote", help: "Opcional, hasta 20 caracteres.", placeholder: "L2027-03" },
+        serial: { label: "Número de serie", help: "Opcional, hasta 20 caracteres.", placeholder: "000123" },
+        expiry: { label: "Fecha de caducidad", help: "Opcional, en formato AAAA-MM-DD.", placeholder: "2027-03-31" },
       },
     },
     options: {

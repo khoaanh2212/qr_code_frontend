@@ -394,6 +394,7 @@ export const en = {
       sms: "SMS",
       phone: "Phone",
       social: "Social profile",
+      gs1: "Product (GS1)",
     },
     fields: {
       url: {
@@ -435,6 +436,12 @@ export const en = {
       },
       phone: {
         phone: { label: "Phone number", help: "3 to 15 digits, optionally starting with +.", placeholder: "+1 555 010 2030" },
+      },
+      gs1: {
+        gtin: { label: "GTIN (barcode number)", help: "8, 12, 13 or 14 digits, check digit included.", placeholder: "4006381333931" },
+        batch: { label: "Batch or lot", help: "Optional, up to 20 characters.", placeholder: "L2027-03" },
+        serial: { label: "Serial number", help: "Optional, up to 20 characters.", placeholder: "000123" },
+        expiry: { label: "Expiry date", help: "Optional, written YYYY-MM-DD.", placeholder: "2027-03-31" },
       },
     },
     options: {

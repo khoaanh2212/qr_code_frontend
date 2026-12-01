@@ -3,6 +3,7 @@
 import {
   AppWindow,
   AtSign,
+  Barcode,
   Contact,
   FileText,
   IdCard,
@@ -32,6 +33,7 @@ const ICONS: Record<string, LucideIcon> = {
   sms: MessageSquare,
   phone: Phone,
   social: AtSign,
+  gs1: Barcode,
 };
 
 /** Icons of the hosted page tabs (backend PLAN item 27d). */
