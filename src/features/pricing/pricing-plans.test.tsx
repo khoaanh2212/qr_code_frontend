@@ -24,6 +24,9 @@ afterEach(() => {
 });
 
 const card = (name: string) => screen.getByRole("article", { name });
+// The headline price: "≈ " (hidden from assistive tech) then the amount, split over two elements.
+const headline = (amount: RegExp) => (_: string, el: Element | null) =>
+  el?.tagName === "SPAN" && el.className.includes("text-4xl") && amount.test(el.textContent ?? "");
 
 describe("Pricing (backend PLAN item 63)", () => {
   it("shows the three paid plans from the API, yearly first, with their limits", async () => {
@@ -32,7 +35,9 @@ describe("Pricing (backend PLAN item 63)", () => {
     const starter = await screen.findByRole("article", { name: t.names.starter });
     expect(get.mock.calls[0][0]).toBe("/v1/plans");
     expect(screen.getAllByRole("article")).toHaveLength(3);
-    expect(within(starter).getByText("₫1,199,000")).toBeTruthy();
+    // The month's share leads, the yearly charge follows.
+    expect(within(starter).getByText(headline(/≈\s₫99,917$/u))).toBeTruthy();
+    expect(within(starter).getByText(format(t.billedYearly, { amount: "₫1,199,000" }))).toBeTruthy();
     const advanced = card(t.names.advanced);
     expect(within(advanced).getByText(t.popular)).toBeTruthy();
     expect(within(advanced).getAllByText("50")).toHaveLength(2); // codes and templates
@@ -75,19 +80,20 @@ describe("Pricing (backend PLAN item 63)", () => {
     const get = vi.spyOn(publicApi, "request");
     render(<PricingPlans t={t} locale="vi" initialPlans={plans} />);
     // Vietnamese: dots between thousands, the đồng sign after a no-break space.
-    expect(within(card(t.names.starter)).getByText(/^1\.199\.000\s₫$/u)).toBeTruthy();
+    expect(within(card(t.names.starter)).getByText(headline(/≈\s99\.917\s₫$/u))).toBeTruthy();
     expect(get).not.toHaveBeenCalled();
   });
 
-  it("says what the yearly price is a month, and what yearly saves", () => {
+  it("leads with the yearly price's month share, and says what yearly saves", () => {
     render(<PricingPlans t={t} locale="en" initialPlans={plans} />);
     const starter = card(t.names.starter);
-    expect(within(starter).getByText(format(t.aboutMonth, { amount: "₫99,917" }))).toBeTruthy();
+    expect(within(starter).getByText(headline(/≈\s₫99,917$/u))).toBeTruthy();
+    expect(within(card(t.names.advanced)).getByText(format(t.billedYearly, { amount: "₫2,999,000" }))).toBeTruthy();
     fireEvent.click(within(starter).getByRole("radio", { name: t.monthly }));
     // 1 − 1,199,000 / (12 × 199,000) is 49.79%: rounded down.
     expect(within(starter).getByText(format(t.save, { percent: "49" }))).toBeTruthy();
     fireEvent.click(within(starter).getByRole("radio", { name: t.yearly }));
-    expect(within(starter).getByText("₫1,199,000")).toBeTruthy();
+    expect(within(starter).getByText(format(t.billedYearly, { amount: "₫1,199,000" }))).toBeTruthy();
   });
 
   it("skips a plan sold for no period, and a list without the free plan", () => {

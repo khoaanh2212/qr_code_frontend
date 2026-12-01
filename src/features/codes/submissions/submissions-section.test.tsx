@@ -12,11 +12,10 @@ const BASE = "/v1/workspaces/w1/codes/c1/submissions";
 
 const sub = (id: number, rating: number, comment = ""): Submission => ({ id, rating, comment, created_at: new Date().toISOString() });
 
-let request: MockInstance<typeof sessionApi.request>;
 let requestVoid: MockInstance<typeof sessionApi.requestVoid>;
 
 function api(pages: Record<string, SubmissionsPage>) {
-  request = vi.spyOn(sessionApi, "request").mockImplementation(async (path) => {
+  vi.spyOn(sessionApi, "request").mockImplementation(async (path) => {
     const page = pages[String(path)];
     if (!page) throw new Error(`unexpected ${String(path)}`);
     return page;

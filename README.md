@@ -509,3 +509,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     answer for good after a confirmation; the summary is recomputed from the exact counts. Comments
     are visitors' text and are only ever rendered as text. With it come the public pages
     `/feedback-qr-code` and `/rating-qr-code` (`HOSTED_PAGES`), in the six languages.
+40. ~~Pricing page after qr-code-generator.com~~ Done (user's decision, 2026-12-01; DESIGN.md "The
+    Pricing Exception"): plan cards with a tinted header block (name in capitals, tagline, the
+    starter's yearly/monthly switch), the month's share of the price leading with the amount billed
+    under it, a saving pill, a Signal Teal button on every plan, limits as value boxes, then the
+    free plan, an Enterprise band that opens an email to `SALES_EMAIL` (a placeholder in
+    `src/lib/site.ts`, like `PRIVACY_EMAIL`), and seven billing questions that follow the backend's
+    rules (prepaid, manual renewal with reminders, back to free at the end, another plan only after
+    the paid period). Their logo, fonts, wording and illustrations are not used.
