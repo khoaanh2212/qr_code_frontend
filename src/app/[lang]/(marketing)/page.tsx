@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { HomeFaq, HowItWorks, TypesGrid } from "@/features/home/home-more";
 import { CtaBand, HomeHero, QrBasics, UseCases } from "@/features/home/home-sections";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
-import { TypeLinks } from "@/features/qr-type-pages/type-links";
 import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
 import { SITE_NAME } from "@/lib/site";
@@ -26,8 +26,10 @@ export default async function HomePage() {
       </HomeHero>
       <UseCases t={t.home} locale={locale} />
       <QrBasics t={t.home} />
+      <HowItWorks t={t.home} />
       <CtaBand t={t.home} locale={locale} />
-      <TypeLinks locale={locale} t={t} />
+      <TypesGrid t={t} locale={locale} />
+      <HomeFaq t={t.home} />
     </div>
   );
 }
