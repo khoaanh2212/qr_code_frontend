@@ -81,6 +81,20 @@ export interface ApiKey {
   last_used_at: string | null;
 }
 
+/** A webhook endpoint (backend PLAN item 70); its signing secret only comes with the create response. */
+export interface Webhook {
+  id: string;
+  url: string;
+  enabled: boolean;
+  created_at: string;
+  /** Failed attempts since the last success. */
+  consecutive_failures: number;
+  last_attempt_at: string | null;
+  /** The HTTP status of the last attempt, 0 when the server did not answer. */
+  last_status: number | null;
+  disabled_at: string | null;
+}
+
 /** A plan as GET /v1/plans sells it (backend PLAN items 62, 63); prices in whole VND, null when not sold for that period. */
 export interface PlanOffer {
   plan: string;

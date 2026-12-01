@@ -482,3 +482,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     preview and download controls (PNG and SVG only, the size is the width, at least 226 px). Digits
     and lengths are hinted in the browser; the API checks the check digits and its field errors show
     at the field. A larger GS1-128 minimum is read from the API's 422 and raises the size control.
+36. ~~Webhooks~~ Done (backend PLAN item 70b, `src/features/account/webhooks.tsx`): a Webhooks
+    section under the API keys on `/app/account/api`, shown to owners and admins on a plan with API
+    requests. Adding an https endpoint shows its `whsec_` signing secret once, with how to check the
+    `ProofQR-Signature` header; the list shows each endpoint's state, last delivery (HTTP status or
+    no answer) and failure streak; an active endpoint can send a test `ping`; deleting asks first.
+    A test that finds the endpoint disabled marks it so in the list.

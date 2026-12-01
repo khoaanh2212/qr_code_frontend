@@ -39,13 +39,14 @@ function api({ limit = 3000, create }: { limit?: number; create?: () => unknown 
       return { api_key: key, secret: SECRET };
     }
     if (path === "/v1/workspaces/w1/api-keys") return { api_keys: keys };
+    if (path === "/v1/workspaces/w1/webhooks") return { webhooks: [] };
     throw new Error(`unexpected ${opts?.method ?? "GET"} ${path}`);
   });
   requestVoid = vi.spyOn(sessionApi, "requestVoid").mockResolvedValue(undefined);
 }
 
 const renderAs = (role: WorkspaceRole, hasPassword = true) =>
-  render(<ApiKeysView t={t} locale="en" workspace={workspace(role)} hasPassword={hasPassword} />);
+  render(<ApiKeysView t={t} tw={en.account.webhooks} locale="en" workspace={workspace(role)} hasPassword={hasPassword} />);
 
 beforeAll(() => {
   // jsdom has <dialog> but not its modal API.

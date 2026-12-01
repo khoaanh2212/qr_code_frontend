@@ -12,6 +12,8 @@ import { ApiKeyList } from "./api-key-list";
 import { getWorkspaceDetail, listApiKeys, type ApiKeyMessages } from "./api-keys-api";
 import { PlanLink } from "./plan-link";
 import { Section } from "./section";
+import { Webhooks } from "./webhooks";
+import type { WebhookMessages } from "./webhooks-api";
 
 type State =
   | { kind: "loading" }
@@ -20,15 +22,15 @@ type State =
   | { kind: "error" };
 
 /** The API tab: the current workspace's API keys (backend PLAN item 67). */
-export function ApiKeys({ t, locale }: { t: ApiKeyMessages; locale: Locale }) {
+export function ApiKeys({ t, tw, locale }: { t: ApiKeyMessages; tw: WebhookMessages; locale: Locale }) {
   const user = useUser();
   const workspace = useWorkspace();
   if (!workspace) return null;
   // Keyed: another workspace starts from loading, never from the previous one's keys or secret.
-  return <ApiKeysView key={workspace.id} t={t} locale={locale} workspace={workspace} hasPassword={user.has_password} />;
+  return <ApiKeysView key={workspace.id} t={t} tw={tw} locale={locale} workspace={workspace} hasPassword={user.has_password} />;
 }
 
-export function ApiKeysView({ t, locale, workspace, hasPassword }: { t: ApiKeyMessages; locale: Locale; workspace: Workspace; hasPassword: boolean }) {
+export function ApiKeysView({ t, tw, locale, workspace, hasPassword }: { t: ApiKeyMessages; tw: WebhookMessages; locale: Locale; workspace: Workspace; hasPassword: boolean }) {
   const manages = workspace.role === "owner" || workspace.role === "admin";
   const wid = workspace.id;
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -113,6 +115,8 @@ export function ApiKeysView({ t, locale, workspace, hasPassword }: { t: ApiKeyMe
         </p>
         <ApiKeyList t={t} locale={locale} wid={wid} keys={state.keys} setKeys={setKeys} />
       </Section>
+      {/* Webhooks need the API in the plan too (backend PLAN item 70). */}
+      <Webhooks t={tw} locale={locale} wid={wid} />
     </>
   );
 }
