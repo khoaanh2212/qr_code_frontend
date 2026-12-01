@@ -10,9 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: pageTitle((await getMessages()).account.apiKeys.title) };
 }
 
-/** The current workspace's API keys (backend PLAN item 67). */
+/** The current workspace's API keys and webhooks (backend PLAN items 67, 70). */
 export default async function ApiKeysPage() {
   const locale = await getLocale();
   const t = await getMessages();
-  return <ApiKeys t={t.account.apiKeys} locale={locale} />;
+  return <ApiKeys t={t.account.apiKeys} tw={t.account.webhooks} locale={locale} />;
 }
