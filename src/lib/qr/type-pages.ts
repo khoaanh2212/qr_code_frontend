@@ -41,6 +41,12 @@ export const HOSTED_PAGES = [
   { slug: "business-card-qr-code", page: "contact" },
   { slug: "links-qr-code", page: "links" },
   { slug: "social-media-qr-code", page: "social" },
+  { slug: "coupon-qr-code", page: "coupon" },
+  { slug: "event-qr-code", page: "event" },
+  { slug: "image-gallery-qr-code", page: "images" },
+  { slug: "audio-qr-code", page: "audio" },
+  { slug: "video-qr-code", page: "video" },
+  { slug: "business-qr-code", page: "business" },
 ] as const;
 
 export type HostedPageType = (typeof HOSTED_PAGES)[number]["page"];

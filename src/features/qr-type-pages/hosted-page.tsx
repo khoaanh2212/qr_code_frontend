@@ -40,7 +40,7 @@ export async function HostedPage({ page }: { page: HostedPageType }) {
           <PagePromo t={t.generator} type={page} name={words.name} help={words.help} locale={locale} heading={text.linkLabel} />
         </div>
       </div>
-      <TypeGuide page={text} faqTitle={t.typePages.faq} />
+      <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
       <TypeLinks locale={locale} t={t} current={hostedPagePath(page)} />
     </div>
   );

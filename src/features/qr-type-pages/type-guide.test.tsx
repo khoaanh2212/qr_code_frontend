@@ -2,14 +2,14 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { en } from "@/i18n/messages/en";
-import { TypeGuide } from "./type-guide";
+import { TypeGuide, withLinks } from "./type-guide";
 
 afterEach(cleanup);
 
 describe("TypeGuide", () => {
   it("renders the type's steps, details and all four questions as server text", () => {
     const page = en.typePages.pages.wifi;
-    render(<TypeGuide page={page} faqTitle={en.typePages.faq} />);
+    render(<TypeGuide page={page} faqTitle={en.typePages.faq} locale="en" />);
     expect(screen.getByRole("heading", { name: page.howToTitle })).toBeTruthy();
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     expect(screen.getByRole("heading", { name: page.detailTitle })).toBeTruthy();
@@ -18,5 +18,47 @@ describe("TypeGuide", () => {
     for (const q of [page.q1, page.q2, page.q3, page.q4]) expect(screen.getByText(q)).toBeTruthy();
     // Answers are in the HTML even while collapsed, so crawlers read them.
     expect(screen.getByText(page.a4)).toBeTruthy();
+  });
+});
+
+describe("withLinks", () => {
+  it("turns [anchor](/path) into a link in the visitor's language and keeps the rest as text", () => {
+    render(<p>{withLinks("A [vCard code](/vcard-qr-code) is static; see [pricing](/pricing).", "vi")}</p>);
+    expect(screen.getByRole("link", { name: "vCard code" }).getAttribute("href")).toBe("/vi/vcard-qr-code");
+    expect(screen.getByRole("link", { name: "pricing" }).getAttribute("href")).toBe("/vi/pricing");
+    expect(screen.getByText(/is static; see/)).toBeTruthy();
+  });
+
+  it("leaves text without links, and links to other sites, as plain text", () => {
+    const text = "No link here, nor [there](https://example.com).";
+    render(<p>{withLinks(text, "en")}</p>);
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByText(text)).toBeTruthy();
+  });
+});
+
+describe("links in the catalogs", () => {
+  it("only point to published per-type pages, are well formed, and are the same in every language", async () => {
+    const { QR_PAGE_PATHS } = await import("@/lib/qr/type-pages");
+    const { LINK } = await import("./type-guide");
+    const locales = ["en", "vi", "es", "de", "fr", "pt"] as const;
+    const catalogs = await Promise.all(locales.map(async (l) => (await import(`@/i18n/messages/${l}`))[l] as typeof en));
+    // Per locale: every answer's link targets, in order, keyed by its page and field.
+    const targets = catalogs.map((c) =>
+      Object.fromEntries(
+        [...Object.entries(c.typePages.pages), ...Object.entries(c.hostedPages.pages)].flatMap(([page, text]) =>
+          (["a1", "a2", "a3", "a4"] as const).map((k) => {
+            const answer = text[k];
+            const paths = [...answer.matchAll(LINK)].map((m) => m[2]);
+            // Anything left that looks like link markup would show as raw text.
+            expect(answer.replace(LINK, ""), `${page}.${k}`).not.toMatch(/\]\s*\(|\[[^\]]*\]/);
+            for (const path of paths) expect(QR_PAGE_PATHS, `${page}.${k}`).toContain(path);
+            return [`${page}.${k}`, paths.join(" ")];
+          }),
+        ),
+      ),
+    );
+    expect(Object.values(targets[0]).filter(Boolean).length).toBeGreaterThan(0);
+    for (const [i, t] of targets.entries()) expect(t, locales[i]).toEqual(targets[0]);
   });
 });

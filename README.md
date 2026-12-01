@@ -496,5 +496,10 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     guide as the QR types' pages (steps, details, four questions), from `hostedPages` in the
     catalogs. They join the per-type links, the footer column and the sitemap. Copy follows the
     backend's page types (limits, supported networks, store redirect); check `internal/page`
-    before changing a claim. Batch 2 (coupon, event, images, audio, video, business, feedback,
-    rating) comes next.
+    before changing a claim.
+38. ~~Hosted page types' public pages, batch 2~~ Done: `/coupon-qr-code`, `/event-qr-code`,
+    `/image-gallery-qr-code`, `/audio-qr-code`, `/video-qr-code`, `/business-qr-code` in the six
+    languages. FAQ answers may link to another per-type page with `[anchor](/path)` (rendered by
+    `withLinks` in `type-guide.tsx`; a test keeps every such path a published page); the business
+    card, vCard, links and social pages now link to each other. `feedback` and `rating` get their
+    pages once the web app shows their submissions (backend item 26b has the API; no screen yet).
