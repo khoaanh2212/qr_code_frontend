@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, QrCode } from "lucide-react";
+import { Barcode, Check, Download, QrCode } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { format } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -33,6 +33,9 @@ export function PreviewPanel({
   filename,
   design,
   tracked,
+  formats = FORMATS,
+  sizeMin = SIZE_MIN,
+  linear = false,
 }: {
   t: T;
   preview: PreviewState;
@@ -49,6 +52,12 @@ export function PreviewPanel({
   design: Pick<QrDesign, "transparent" | "logo">;
   /** Shown instead of the static download while "Track scans" is on. */
   tracked?: ReactNode;
+  /** The formats offered (the barcode generator has PNG and SVG only). */
+  formats?: readonly QrFormat[];
+  /** The smallest size the API takes for this kind of code. */
+  sizeMin?: number;
+  /** A linear barcode: a wide proof, and the size is its width. */
+  linear?: boolean;
 }) {
   const ids = { size: useId(), sizeHelp: useId(), formatHelp: useId() };
   const [fmt, setFmt] = useState<QrFormat>("png");
@@ -56,6 +65,8 @@ export function PreviewPanel({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ kind: "saved" | "error"; text: string } | null>(null);
   const [noticeFor, setNoticeFor] = useState(contentKey);
+  // A larger minimum the API asked for this content (a long GS1-128 symbol, a dense QR code).
+  const [apiMin, setApiMin] = useState(0);
   const latestKey = useRef(contentKey);
   useEffect(() => {
     latestKey.current = contentKey;
@@ -64,9 +75,11 @@ export function PreviewPanel({
   if (noticeFor !== contentKey) {
     setNoticeFor(contentKey);
     setNotice(null);
+    setApiMin(0);
   }
 
-  const sizeOk = Number.isInteger(size) && size >= SIZE_MIN && size <= SIZE_MAX;
+  const minSize = Math.max(sizeMin, apiMin);
+  const sizeOk = Number.isInteger(size) && size >= minSize && size <= SIZE_MAX;
   // The format stays chosen when the design rules it out, with a line saying why and what to pick.
   const problem = formatProblem(design, fmt);
   const formatHelp = problem ? t.download[problem] : fmt === "eps" ? t.download.epsNote : "";
@@ -89,7 +102,7 @@ export function PreviewPanel({
       <h2 className="text-lg font-semibold">{t.preview.title}</h2>
 
       {/* Crop marks frame the code like a print proof; their color carries its state. */}
-      <div aria-busy={blocker === null && preview.pending} className="relative mx-auto aspect-square w-full max-w-72 p-3">
+      <div aria-busy={blocker === null && preview.pending} className={`relative mx-auto w-full p-3 ${linear ? "aspect-[9/5]" : "aspect-square max-w-72"}`}>
         <span aria-hidden="true" className={`absolute top-0 left-0 size-4 border-t-2 border-l-2 transition-colors duration-200 ${marks}`} />
         <span aria-hidden="true" className={`absolute top-0 right-0 size-4 border-t-2 border-r-2 transition-colors duration-200 ${marks}`} />
         <span aria-hidden="true" className={`absolute bottom-0 left-0 size-4 border-b-2 border-l-2 transition-colors duration-200 ${marks}`} />
@@ -105,6 +118,8 @@ export function PreviewPanel({
               alt={t.preview.alt}
               className={`size-full object-contain transition-opacity duration-200 ${preview.pending ? "opacity-50" : "opacity-100"}`}
             />
+          ) : linear ? (
+            <Barcode aria-hidden="true" className="size-3/4 text-stone-200" strokeWidth={0.9} />
           ) : (
             // A ghost of the code to come (never a fake code: DESIGN.md), filling the proof like the
             // reference's faded sample.
@@ -115,7 +130,7 @@ export function PreviewPanel({
 
       {/* The proof's spec line: what the download will be. */}
       <p className="-mt-2 text-center font-mono text-xs text-muted tabular-nums">
-        {fmt.toUpperCase()} · {sizeOk ? `${size} × ${size} px` : "—"}
+        {fmt.toUpperCase()} · {sizeOk ? (linear ? `${size} px` : `${size} × ${size} px`) : "—"}
       </p>
 
       <p
@@ -139,7 +154,7 @@ export function PreviewPanel({
           <fieldset className="flex flex-col" aria-describedby={formatHelp ? ids.formatHelp : undefined}>
             <legend className="mb-1.5 text-sm font-medium">{t.download.format}</legend>
             <div className="flex overflow-hidden rounded-md border border-control">
-              {FORMATS.map((f) => (
+              {formats.map((f) => (
                 <label
                   key={f}
                   className="inline-flex min-h-11 cursor-pointer items-center px-4 font-mono text-sm uppercase has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"
@@ -163,7 +178,7 @@ export function PreviewPanel({
               id={ids.size}
               type="number"
               inputMode="numeric"
-              min={SIZE_MIN}
+              min={minSize}
               max={SIZE_MAX}
               step={1}
               value={Number.isNaN(size) ? "" : size}
@@ -173,7 +188,7 @@ export function PreviewPanel({
               className="min-h-11 w-28 rounded-md border border-control bg-surface px-3 font-mono text-sm tabular-nums aria-[invalid=true]:border-danger"
             />
             <p id={ids.sizeHelp} className={`text-xs ${sizeOk ? "text-muted" : "font-medium text-danger"}`}>
-              {format(t.download.sizeHelp, { min: SIZE_MIN, max: SIZE_MAX })}
+              {format(t.download.sizeHelp, { min: minSize, max: SIZE_MAX })}
             </p>
           </div>
         </div>
@@ -194,7 +209,18 @@ export function PreviewPanel({
               if (latestKey.current === startedFor) setNotice({ kind: "saved", text: format(t.download.saved, { file }) });
             } catch (err) {
               const error = err instanceof ApiError ? err : new ApiError(0, "network_error", "");
-              if (latestKey.current === startedFor) setNotice({ kind: "error", text: errorText(error, t) });
+              if (latestKey.current !== startedFor) return;
+              // shortcut: the minimum is read from the API's English message ("must be between 528
+              // and 2048"); use a structured field if the API ever adds one.
+              const min = error.field === "size" ? Number(/between (\d+) and/.exec(error.message)?.[1]) : NaN;
+              // Only a minimum above the chosen size explains the refusal; anything else (a
+              // maximum, a changed message) shows the API's own reason.
+              if (min > size) {
+                setApiMin(min);
+                setNotice({ kind: "error", text: format(t.download.sizeHelp, { min, max: SIZE_MAX }) });
+              } else {
+                setNotice({ kind: "error", text: errorText(error, t) });
+              }
             } finally {
               setBusy(false);
             }

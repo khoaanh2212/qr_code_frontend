@@ -70,6 +70,26 @@ export const fr = {
     product: "Produit",
     legal: "Informations légales",
   },
+  barcode: {
+    title: "Générateur de codes-barres gratuit",
+    description: "Créez des codes-barres EAN-13, UPC-A et GS1-128 gratuitement. La clé de contrôle est calculée pour vous. Téléchargez en PNG ou SVG, prêt à imprimer.",
+    intro: "Créez le code-barres d’une étiquette produit : EAN-13 et UPC-A pour la vente, GS1-128 pour les cartons avec lot, numéro de série ou date de péremption. Sans compte.",
+    linkLabel: "Générateur de codes-barres",
+    symbology: "Type de code-barres",
+    symbologies: { ean13: "EAN-13", upca: "UPC-A", "gs1-128": "GS1-128" },
+    alt: "Code-barres {symbology} {number}",
+    preview: {
+      empty: "Saisissez le numéro pour voir votre code-barres.",
+      fixField: "Corrigez « {field} » pour voir votre code-barres.",
+    },
+    errors: {
+      data: "Vérifiez le numéro : chiffres uniquement, la bonne longueur et une clé de contrôle correcte.",
+      gtin: "Vérifiez le GTIN : 8, 12, 13 ou 14 chiffres avec une clé de contrôle correcte.",
+      batch: "Utilisez 1 à 20 lettres, chiffres ou les symboles !\"%&'()*+,-./:;<=>?_",
+      serial: "Utilisez 1 à 20 lettres, chiffres ou les symboles !\"%&'()*+,-./:;<=>?_",
+      expiry: "Saisissez une date AAAA-MM-JJ (YYYY-MM-DD) entre 2000 et 2099.",
+    },
+  },
   home: {
     title: "Générateur de QR codes gratuit",
     description: "Créez des QR codes gratuits pour des liens, le Wi-Fi, des contacts et plus encore.",
@@ -364,6 +384,7 @@ export const fr = {
     loading: "Chargement…",
     typesLabel: "Type de QR code",
     autoHint: "Votre QR code est généré automatiquement.",
+    barcodeLink: "Besoin d’un code-barres imprimé (EAN-13, UPC-A, GS1-128) ? Ouvrir le générateur de codes-barres",
     urlExamples: ["https://www.mon-site-web.fr/", "https://www.mon-site-web.fr/menu", "https://www.mon-site-web.fr/evenement", "https://www.mon-site-web.fr/avis", "https://www.mon-site-web.fr/contact"],
     trackScans: "Suivre les scans",
     trackScansHelp: "Comptez chaque scan et changez la destination du code après l’impression. Nécessite un compte gratuit.",
@@ -430,6 +451,12 @@ export const fr = {
       },
       phone: {
         phone: { label: "Numéro de téléphone", help: "De 3 à 15 chiffres, éventuellement précédés de +.", placeholder: "+33 6 12 34 56 78" },
+      },
+      ean13: {
+        data: { label: "Numéro EAN-13", help: "12 chiffres, ou 13 avec la clé de contrôle (calculée si absente).", placeholder: "590123412345" },
+      },
+      upca: {
+        data: { label: "Numéro UPC-A", help: "11 chiffres, ou 12 avec la clé de contrôle (calculée si absente).", placeholder: "03600029145" },
       },
       gs1: {
         gtin: { label: "GTIN (numéro du code-barres)", help: "8, 12, 13 ou 14 chiffres, clé de contrôle comprise.", placeholder: "4006381333931" },

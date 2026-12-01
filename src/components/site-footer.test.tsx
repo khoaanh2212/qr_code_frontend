@@ -16,6 +16,7 @@ describe("SiteFooter", () => {
     }
     const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
     expect(href(vi.nav.pricing)).toBe("/vi/pricing");
+    expect(href(vi.barcode.linkLabel)).toBe("/vi/barcode-generator");
     expect(href(vi.footer.reportAbuse)).toBe("/vi/report");
     expect(href(vi.legal.privacyTitle)).toBe("/vi/privacy");
     expect(href(vi.legal.termsTitle)).toBe("/vi/terms");

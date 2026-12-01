@@ -474,3 +474,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     message, the first 100 with a note when cut). A refused file shows a translated alert with the
     API's reason below it; `code_limit_reached` adds the plan link. Every failure takes a new
     captcha token.
+35. ~~Barcodes~~ Done (backend PLAN item 44d, `src/features/barcode`): `/barcode-generator` in the
+    six languages (in the sitemap, linked from the footer and from the generator's GS1 product
+    type) makes EAN-13, UPC-A and GS1-128 barcodes with `GET /v1/barcode/render`. A separate page,
+    not a type pill, because a barcode has no QR design and needs its own search page; it reuses the
+    generator's pills, field components (GS1-128 takes the `gs1` type's fields and texts), live
+    preview and download controls (PNG and SVG only, the size is the width, at least 226 px). Digits
+    and lengths are hinted in the browser; the API checks the check digits and its field errors show
+    at the field. A larger GS1-128 minimum is read from the API's 422 and raises the size control.

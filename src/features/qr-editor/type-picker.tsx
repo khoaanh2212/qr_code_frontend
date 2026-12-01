@@ -46,7 +46,7 @@ const PAGE_ICONS: Record<string, LucideIcon> = {
   app: AppWindow,
 };
 
-const PILL =
+export const PILL =
   "inline-flex min-h-11 shrink-0 cursor-pointer snap-start items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:border-foreground/40 hover:text-foreground has-checked:border-accent has-checked:bg-accent-soft has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent";
 
 /** A hosted page tab's value in the group: never a static type's name. */

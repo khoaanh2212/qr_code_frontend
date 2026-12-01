@@ -70,6 +70,26 @@ export const vi = {
     product: "Sản phẩm",
     legal: "Pháp lý",
   },
+  barcode: {
+    title: "Tạo mã vạch miễn phí",
+    description: "Tạo mã vạch EAN-13, UPC-A và GS1-128 miễn phí. Số kiểm tra được tính sẵn. Tải PNG hoặc SVG, sẵn sàng để in.",
+    intro: "Tạo mã vạch cho nhãn sản phẩm: EAN-13 và UPC-A cho bán lẻ, GS1-128 cho thùng hàng có số lô, số sê-ri hoặc hạn sử dụng. Không cần tài khoản.",
+    linkLabel: "Tạo mã vạch",
+    symbology: "Loại mã vạch",
+    symbologies: { ean13: "EAN-13", upca: "UPC-A", "gs1-128": "GS1-128" },
+    alt: "Mã vạch {symbology} {number}",
+    preview: {
+      empty: "Nhập số để xem mã vạch.",
+      fixField: "Sửa “{field}” để xem mã vạch.",
+    },
+    errors: {
+      data: "Kiểm tra lại số: chỉ gồm chữ số, đúng độ dài và đúng số kiểm tra.",
+      gtin: "Kiểm tra lại GTIN: 8, 12, 13 hoặc 14 chữ số với số kiểm tra đúng.",
+      batch: "Dùng 1 đến 20 chữ cái, chữ số hoặc ký hiệu !\"%&'()*+,-./:;<=>?_",
+      serial: "Dùng 1 đến 20 chữ cái, chữ số hoặc ký hiệu !\"%&'()*+,-./:;<=>?_",
+      expiry: "Nhập ngày dạng YYYY-MM-DD, từ năm 2000 đến 2099.",
+    },
+  },
   home: {
     title: "Tạo mã QR miễn phí",
     description: "Tạo mã QR miễn phí cho liên kết, Wi-Fi, danh thiếp và nhiều hơn nữa.",
@@ -364,6 +384,7 @@ export const vi = {
     loading: "Đang tải…",
     typesLabel: "Loại mã QR",
     autoHint: "Mã QR được tạo tự động.",
+    barcodeLink: "Cần mã vạch in trên sản phẩm (EAN-13, UPC-A, GS1-128)? Mở trình tạo mã vạch",
     urlExamples: ["https://www.ten-mien-cua-ban.vn/", "https://www.ten-mien-cua-ban.vn/thuc-don", "https://www.ten-mien-cua-ban.vn/su-kien", "https://www.ten-mien-cua-ban.vn/danh-gia", "https://www.ten-mien-cua-ban.vn/lien-he"],
     trackScans: "Theo dõi lượt quét",
     trackScansHelp: "Đếm mọi lượt quét và đổi nơi mã dẫn tới sau khi in. Cần có tài khoản miễn phí.",
@@ -430,6 +451,12 @@ export const vi = {
       },
       phone: {
         phone: { label: "Số điện thoại", help: "3 đến 15 chữ số, có thể bắt đầu bằng +.", placeholder: "+84 912 345 678" },
+      },
+      ean13: {
+        data: { label: "Số EAN-13", help: "12 chữ số, hoặc 13 chữ số kèm số kiểm tra (tự tính khi bỏ trống).", placeholder: "590123412345" },
+      },
+      upca: {
+        data: { label: "Số UPC-A", help: "11 chữ số, hoặc 12 chữ số kèm số kiểm tra (tự tính khi bỏ trống).", placeholder: "03600029145" },
       },
       gs1: {
         gtin: { label: "GTIN (số mã vạch)", help: "8, 12, 13 hoặc 14 chữ số, gồm cả số kiểm tra.", placeholder: "4006381333931" },
