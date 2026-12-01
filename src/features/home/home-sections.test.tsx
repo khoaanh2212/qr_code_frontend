@@ -1,0 +1,40 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { en } from "@/i18n/messages/en";
+import { CtaBand, HomeHero, QrBasics, UseCases } from "./home-sections";
+
+afterEach(cleanup);
+const t = en.home;
+
+describe("home sections", () => {
+  it("titles the page once and keeps the generator inside the hero, with three promises", () => {
+    render(
+      <HomeHero t={t}>
+        <p>generator</p>
+      </HomeHero>,
+    );
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByText("generator")).toBeTruthy();
+    for (const p of Object.values(t.promises)) expect(screen.getByText(p)).toBeTruthy();
+  });
+
+  it("leads each use case to its page in the visitor's language", () => {
+    render(<UseCases t={t} locale="vi" />);
+    expect(screen.getByRole("link", { name: new RegExp(t.useCases.menus.title) }).getAttribute("href")).toBe("/vi/menu-qr-code");
+    expect(screen.getAllByRole("link")).toHaveLength(6);
+  });
+
+  it("answers the basics with the first answer open", () => {
+    render(<QrBasics t={t} />);
+    const details = document.querySelectorAll("details");
+    expect(details).toHaveLength(3);
+    expect(details[0].open).toBe(true);
+    expect(screen.getByText(t.basics.a3)).toBeTruthy();
+  });
+
+  it("sends the call to action to sign-up", () => {
+    render(<CtaBand t={t} locale="de" />);
+    expect(screen.getByRole("link", { name: t.cta.button }).getAttribute("href")).toBe("/de/register");
+  });
+});

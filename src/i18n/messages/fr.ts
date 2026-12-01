@@ -117,6 +117,53 @@ export const fr = {
     description: "Créez des QR codes gratuits pour des liens, le Wi-Fi, des contacts et plus encore.",
     intro:
       "Créez des QR codes pour des liens, du texte, le Wi-Fi, des contacts, des e-mails, des SMS et des numéros de téléphone. Aucun compte requis.",
+    promises: {
+      forever: "Les codes statiques fonctionnent pour toujours",
+      noSignUp: "Sans inscription",
+      formats: "PNG, SVG, JPG, PDF et EPS",
+    },
+    useCases: {
+      title: "Des idées pour votre prochain code imprimé",
+      cards: {
+        title: "Cartes de visite",
+        text: "Vos coordonnées, enregistrées en un toucher.",
+      },
+      menus: {
+        title: "Menus",
+        text: "Des plats et des prix modifiables dès ce soir.",
+      },
+      flyers: {
+        title: "Flyers et affiches",
+        text: "Date, lieu et ajout au calendrier.",
+      },
+      brochures: {
+        title: "Brochures",
+        text: "Le document complet en PDF.",
+      },
+      packaging: {
+        title: "Emballages",
+        text: "Une vidéo d’utilisation sur la boîte.",
+      },
+      windows: {
+        title: "Vitrines",
+        text: "Vos horaires, même boutique fermée.",
+      },
+    },
+    basics: {
+      title: "Nouveau avec les QR codes ? Commencez ici",
+      intro: "Trois réponses courtes avant de créer le premier.",
+      q1: "Qu’est-ce qu’un QR code ?",
+      a1: "Un code-barres carré que les téléphones lisent avec leur appareil photo. Il contient une information courte, le plus souvent une adresse web, et l’ouvre en une seconde. Il a été inventé en 1994 chez Denso Wave pour suivre des pièces automobiles ; QR signifie quick response.",
+      q2: "À quoi sert-il ?",
+      a2: "Il mène du papier à votre page sans rien taper : un menu, un formulaire de réservation, votre Wi-Fi ou votre carte de contact. Avec un code dynamique, vous changez la destination après l’impression et voyez combien de fois il est scanné.",
+      q3: "Comment le scanner ?",
+      a3: "On ouvre l’appareil photo du téléphone et on vise le code ; les iPhone et la plupart des téléphones Android affichent le lien aussitôt. Aucune application n’est nécessaire.",
+    },
+    cta: {
+      title: "Faites plus avec un compte gratuit",
+      text: "Changez la destination d’un code imprimé, suivez chaque scan par jour, pays et appareil, et créez des pages mobiles pour menus, PDF et cartes de visite.",
+      button: "Créer un compte gratuit",
+    },
   },
   typePages: {
     faq: "Questions fréquentes",

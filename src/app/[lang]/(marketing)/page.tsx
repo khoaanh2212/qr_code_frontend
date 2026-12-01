@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CtaBand, HomeHero, QrBasics, UseCases } from "@/features/home/home-sections";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
 import { TypeLinks } from "@/features/qr-type-pages/type-links";
 import { alternatesFor } from "@/i18n/metadata";
@@ -14,18 +15,19 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** The home page, laid out after qr-code-generator.com's home (DESIGN.md "The Home Exception"). */
 export default async function HomePage() {
   const t = await getMessages();
+  const locale = await getLocale();
   return (
-    <div className="flex flex-col gap-12">
-      <div className="flex flex-col gap-8">
-        <header className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance">{t.home.title}</h1>
-          <p className="max-w-prose text-pretty text-muted">{t.home.intro}</p>
-        </header>
-        <QrEditor t={t.generator} templates={t.templates} pageTypes={t.pages.types} locale={await getLocale()} />
-      </div>
-      <TypeLinks locale={await getLocale()} t={t} />
+    <div className="flex flex-col gap-16">
+      <HomeHero t={t.home}>
+        <QrEditor t={t.generator} templates={t.templates} pageTypes={t.pages.types} locale={locale} />
+      </HomeHero>
+      <UseCases t={t.home} locale={locale} />
+      <QrBasics t={t.home} />
+      <CtaBand t={t.home} locale={locale} />
+      <TypeLinks locale={locale} t={t} />
     </div>
   );
 }

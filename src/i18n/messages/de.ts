@@ -117,6 +117,53 @@ export const de = {
     description: "Erstelle kostenlose QR-Codes für Links, WLAN, Kontakte und mehr.",
     intro:
       "Erstelle QR-Codes für Links, Text, WLAN, Kontakte, E-Mail, SMS und Telefonnummern. Kein Konto nötig.",
+    promises: {
+      forever: "Statische Codes funktionieren für immer",
+      noSignUp: "Keine Anmeldung nötig",
+      formats: "PNG, SVG, JPG, PDF und EPS",
+    },
+    useCases: {
+      title: "Ideen für deinen nächsten gedruckten Code",
+      cards: {
+        title: "Visitenkarten",
+        text: "Deine Kontaktdaten, mit einem Tipp gespeichert.",
+      },
+      menus: {
+        title: "Speisekarten",
+        text: "Gerichte und Preise, heute Abend änderbar.",
+      },
+      flyers: {
+        title: "Flyer und Plakate",
+        text: "Datum, Ort und in den Kalender.",
+      },
+      brochures: {
+        title: "Broschüren",
+        text: "Das ganze Dokument als PDF.",
+      },
+      packaging: {
+        title: "Produktverpackung",
+        text: "Ein Anleitungsvideo auf der Schachtel.",
+      },
+      windows: {
+        title: "Schaufenster",
+        text: "Öffnungszeiten, auch wenn geschlossen ist.",
+      },
+    },
+    basics: {
+      title: "Neu bei QR-Codes? Hier geht’s los",
+      intro: "Drei kurze Antworten, bevor du deinen ersten erstellst.",
+      q1: "Was ist ein QR-Code?",
+      a1: "Ein quadratischer Strichcode, den Handys mit der Kamera lesen. Er enthält eine kurze Information, meist eine Webadresse, und öffnet sie in einer Sekunde. Denso Wave hat ihn 1994 erfunden, um Autoteile zu verfolgen; QR steht für quick response.",
+      q2: "Wozu ist er gut?",
+      a2: "Er bringt Leute ohne Tippen vom Papier auf deine Seite: eine Speisekarte, ein Buchungsformular, dein WLAN oder deine Kontaktkarte. Bei einem dynamischen Code kannst du das Ziel nach dem Druck ändern und sehen, wie oft gescannt wird.",
+      q3: "Wie scannt man ihn?",
+      a3: "Kamera am Handy öffnen und auf den Code richten; iPhones und die meisten Android-Handys zeigen den Link sofort. Keine App nötig.",
+    },
+    cta: {
+      title: "Mehr mit einem kostenlosen Konto",
+      text: "Ändere, wohin ein gedruckter Code führt, sieh jeden Scan nach Tag, Land und Gerät, und erstelle mobile Seiten für Speisekarten, PDFs und Visitenkarten.",
+      button: "Kostenloses Konto erstellen",
+    },
   },
   typePages: {
     faq: "Häufige Fragen",

@@ -117,6 +117,53 @@ export const pt = {
     description: "Crie QR Codes grátis para links, Wi-Fi, contatos e muito mais.",
     intro:
       "Crie QR Codes para links, texto, Wi-Fi, contatos, e-mail, SMS e números de telefone. Sem precisar de conta.",
+    promises: {
+      forever: "Códigos estáticos funcionam para sempre",
+      noSignUp: "Sem cadastro",
+      formats: "PNG, SVG, JPG, PDF e EPS",
+    },
+    useCases: {
+      title: "Ideias para o seu próximo código impresso",
+      cards: {
+        title: "Cartões de visita",
+        text: "Seus contatos, salvos com um toque.",
+      },
+      menus: {
+        title: "Cardápios",
+        text: "Pratos e preços que você muda hoje à noite.",
+      },
+      flyers: {
+        title: "Panfletos e cartazes",
+        text: "Data, local e adicionar à agenda.",
+      },
+      brochures: {
+        title: "Folhetos",
+        text: "O documento completo em PDF.",
+      },
+      packaging: {
+        title: "Embalagens",
+        text: "Um vídeo de instruções na caixa.",
+      },
+      windows: {
+        title: "Vitrines",
+        text: "O horário, mesmo com a loja fechada.",
+      },
+    },
+    basics: {
+      title: "Novo em QR Codes? Comece aqui",
+      intro: "Três respostas curtas antes de criar o primeiro.",
+      q1: "O que é um QR Code?",
+      a1: "Um código de barras quadrado que os celulares leem com a câmera. Ele guarda uma informação curta, quase sempre um endereço da web, e a abre em um segundo. Foi inventado em 1994 pela Denso Wave para rastrear peças de carro; QR significa quick response, resposta rápida.",
+      q2: "Para que serve?",
+      a2: "Ele leva as pessoas do papel à sua página sem digitar nada: um cardápio, um formulário de reserva, seu Wi-Fi ou seu cartão de contato. Com um código dinâmico, você muda o destino depois de imprimir e vê quantas vezes ele é lido.",
+      q3: "Como se lê o código?",
+      a3: "É só abrir a câmera do celular e apontar para o código; iPhones e a maioria dos celulares Android mostram o link na hora. Não precisa de aplicativo.",
+    },
+    cta: {
+      title: "Faça mais com uma conta gratuita",
+      text: "Mude para onde um código impresso leva, veja cada leitura por dia, país e dispositivo, e crie páginas para celular de cardápios, PDFs e cartões de visita.",
+      button: "Criar conta gratuita",
+    },
   },
   typePages: {
     faq: "Perguntas frequentes",
