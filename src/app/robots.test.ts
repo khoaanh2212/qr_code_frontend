@@ -22,10 +22,10 @@ describe("robots.txt", () => {
 });
 
 describe("sitemap", () => {
-  it("lists the home page, every per-type page, pricing and the legal pages in every language with alternates", () => {
+  it("lists the home page, every per-type page, the barcode generator, pricing and the legal pages in every language with alternates", () => {
     const entries = sitemap();
     const urls = entries.map((e) => new URL(e.url).pathname).sort();
-    const paths = ["/", ...TYPE_PAGES.map((p) => `/${p.slug}`), "/pricing", "/privacy", "/terms"];
+    const paths = ["/", ...TYPE_PAGES.map((p) => `/${p.slug}`), "/barcode-generator", "/pricing", "/privacy", "/terms"];
     expect(urls).toEqual(LOCALES.flatMap((l) => paths.map((p) => localizePath(l, p))).sort());
     expect(urls).toContain("/vi/wifi-qr-code");
     for (const e of entries) {

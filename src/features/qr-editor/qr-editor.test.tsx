@@ -373,3 +373,16 @@ describe("QrEditor", () => {
     expect(await screen.findByLabelText(/Website address/)).toBeTruthy();
   });
 });
+
+describe("QrEditor and linear barcodes", () => {
+  it("points the GS1 product type to the barcode generator", async () => {
+    vi.spyOn(publicApi, "request").mockResolvedValue({
+      ...catalog,
+      types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
+    });
+    render(<QrEditor t={t} locale="vi" />);
+    expect(screen.queryByRole("link", { name: t.barcodeLink })).toBeNull();
+    fireEvent.click(within(await screen.findByRole("group", { name: t.typesLabel })).getByLabelText(t.types.gs1));
+    expect(screen.getByRole("link", { name: t.barcodeLink }).getAttribute("href")).toBe("/vi/barcode-generator");
+  });
+});

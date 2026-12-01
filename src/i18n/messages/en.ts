@@ -75,6 +75,27 @@ export const en = {
     product: "Product",
     legal: "Legal",
   },
+  /** The barcode generator (/barcode-generator): EAN-13, UPC-A and GS1-128. */
+  barcode: {
+    title: "Free barcode generator",
+    description: "Create EAN-13, UPC-A and GS1-128 barcodes for free. The check digit is computed for you. Download PNG or SVG, ready to print.",
+    intro: "Make the barcode for a product label: EAN-13 and UPC-A for retail, GS1-128 for cartons with a batch, serial number or expiry date. No account needed.",
+    linkLabel: "Barcode generator",
+    symbology: "Barcode type",
+    symbologies: { ean13: "EAN-13", upca: "UPC-A", "gs1-128": "GS1-128" },
+    alt: "{symbology} barcode {number}",
+    preview: {
+      empty: "Fill in the number to see your barcode.",
+      fixField: "Fix “{field}” to see your barcode.",
+    },
+    errors: {
+      data: "Check the number: digits only, the right length and a correct check digit.",
+      gtin: "Check the GTIN: 8, 12, 13 or 14 digits with a correct check digit.",
+      batch: "Use 1 to 20 letters, digits or the symbols !\"%&'()*+,-./:;<=>?_",
+      serial: "Use 1 to 20 letters, digits or the symbols !\"%&'()*+,-./:;<=>?_",
+      expiry: "Enter a date written YYYY-MM-DD, between 2000 and 2099.",
+    },
+  },
   home: {
     title: "Free QR code generator",
     description: "Create free QR codes for links, Wi-Fi, contacts and more.",
@@ -370,6 +391,7 @@ export const en = {
     loading: "Loading…",
     typesLabel: "QR code type",
     autoHint: "Your QR code is generated automatically.",
+    barcodeLink: "Need a printed barcode (EAN-13, UPC-A, GS1-128)? Open the barcode generator",
     urlExamples: ["https://www.my-website.com/", "https://www.my-website.com/menu", "https://www.my-website.com/event", "https://www.my-website.com/reviews", "https://www.my-website.com/contact"],
     trackScans: "Track scans",
     trackScansHelp: "Count every scan and change where the code leads after printing. Needs a free account.",
@@ -436,6 +458,12 @@ export const en = {
       },
       phone: {
         phone: { label: "Phone number", help: "3 to 15 digits, optionally starting with +.", placeholder: "+1 555 010 2030" },
+      },
+      ean13: {
+        data: { label: "EAN-13 number", help: "12 digits, or 13 with the check digit (computed when left out).", placeholder: "590123412345" },
+      },
+      upca: {
+        data: { label: "UPC-A number", help: "11 digits, or 12 with the check digit (computed when left out).", placeholder: "03600029145" },
       },
       gs1: {
         gtin: { label: "GTIN (barcode number)", help: "8, 12, 13 or 14 digits, check digit included.", placeholder: "4006381333931" },

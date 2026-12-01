@@ -50,6 +50,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
           </nav>
           <div>
             <Column title={t.footer.product}>
+              {item("/barcode-generator", t.barcode.linkLabel)}
               {item("/pricing", t.nav.pricing)}
               {item("/report", t.footer.reportAbuse)}
             </Column>

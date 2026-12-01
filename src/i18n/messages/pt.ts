@@ -70,6 +70,26 @@ export const pt = {
     product: "Produto",
     legal: "Legal",
   },
+  barcode: {
+    title: "Gerador de código de barras grátis",
+    description: "Crie códigos de barras EAN-13, UPC-A e GS1-128 de graça. O dígito verificador é calculado para você. Baixe em PNG ou SVG, pronto para imprimir.",
+    intro: "Crie o código de barras do rótulo de um produto: EAN-13 e UPC-A para o varejo, GS1-128 para caixas com lote, número de série ou validade. Sem conta.",
+    linkLabel: "Gerador de código de barras",
+    symbology: "Tipo de código de barras",
+    symbologies: { ean13: "EAN-13", upca: "UPC-A", "gs1-128": "GS1-128" },
+    alt: "Código de barras {symbology} {number}",
+    preview: {
+      empty: "Preencha o número para ver seu código de barras.",
+      fixField: "Corrija “{field}” para ver seu código de barras.",
+    },
+    errors: {
+      data: "Confira o número: só dígitos, o comprimento certo e um dígito verificador correto.",
+      gtin: "Confira o GTIN: 8, 12, 13 ou 14 dígitos com um dígito verificador correto.",
+      batch: "Use de 1 a 20 letras, dígitos ou os símbolos !\"%&'()*+,-./:;<=>?_",
+      serial: "Use de 1 a 20 letras, dígitos ou os símbolos !\"%&'()*+,-./:;<=>?_",
+      expiry: "Informe uma data AAAA-MM-DD (YYYY-MM-DD) entre 2000 e 2099.",
+    },
+  },
   home: {
     title: "Gerador de QR Code grátis",
     description: "Crie QR Codes grátis para links, Wi-Fi, contatos e muito mais.",
@@ -364,6 +384,7 @@ export const pt = {
     loading: "Carregando…",
     typesLabel: "Tipo de QR Code",
     autoHint: "Seu QR Code é gerado automaticamente.",
+    barcodeLink: "Precisa de um código de barras impresso (EAN-13, UPC-A, GS1-128)? Abra o gerador de código de barras",
     urlExamples: ["https://www.meu-site.com.br/", "https://www.meu-site.com.br/cardapio", "https://www.meu-site.com.br/evento", "https://www.meu-site.com.br/avaliacoes", "https://www.meu-site.com.br/contato"],
     trackScans: "Acompanhar leituras",
     trackScansHelp: "Conte cada leitura e mude para onde o código leva depois de imprimir. Requer uma conta grátis.",
@@ -430,6 +451,12 @@ export const pt = {
       },
       phone: {
         phone: { label: "Número de telefone", help: "De 3 a 15 dígitos, opcionalmente começando com +.", placeholder: "+55 11 91234 5678" },
+      },
+      ean13: {
+        data: { label: "Número EAN-13", help: "12 dígitos, ou 13 com o dígito verificador (calculado se faltar).", placeholder: "590123412345" },
+      },
+      upca: {
+        data: { label: "Número UPC-A", help: "11 dígitos, ou 12 com o dígito verificador (calculado se faltar).", placeholder: "03600029145" },
       },
       gs1: {
         gtin: { label: "GTIN (número do código de barras)", help: "8, 12, 13 ou 14 dígitos, com o dígito verificador.", placeholder: "4006381333931" },

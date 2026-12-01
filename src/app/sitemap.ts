@@ -4,7 +4,7 @@ import { config } from "@/lib/config";
 import { TYPE_PAGES } from "@/lib/qr/type-pages";
 
 /** Public pages only, one entry per locale with its alternates; private pages are never listed. */
-const PUBLIC_PATHS = ["/", ...TYPE_PAGES.map((p) => `/${p.slug}`), "/pricing", "/privacy", "/terms"];
+const PUBLIC_PATHS = ["/", ...TYPE_PAGES.map((p) => `/${p.slug}`), "/barcode-generator", "/pricing", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PUBLIC_PATHS.flatMap((path) => {

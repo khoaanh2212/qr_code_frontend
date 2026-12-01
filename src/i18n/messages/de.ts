@@ -70,6 +70,26 @@ export const de = {
     product: "Produkt",
     legal: "Rechtliches",
   },
+  barcode: {
+    title: "Kostenloser Barcode-Generator",
+    description: "Erstellen Sie EAN-13-, UPC-A- und GS1-128-Barcodes kostenlos. Die Prüfziffer wird für Sie berechnet. Download als PNG oder SVG, druckfertig.",
+    intro: "Erstellen Sie den Barcode für ein Produktetikett: EAN-13 und UPC-A für den Handel, GS1-128 für Kartons mit Charge, Seriennummer oder Verfallsdatum. Ohne Konto.",
+    linkLabel: "Barcode-Generator",
+    symbology: "Barcode-Typ",
+    symbologies: { ean13: "EAN-13", upca: "UPC-A", "gs1-128": "GS1-128" },
+    alt: "{symbology}-Barcode {number}",
+    preview: {
+      empty: "Geben Sie die Nummer ein, um Ihren Barcode zu sehen.",
+      fixField: "Korrigieren Sie „{field}“, um Ihren Barcode zu sehen.",
+    },
+    errors: {
+      data: "Prüfen Sie die Nummer: nur Ziffern, die richtige Länge und eine gültige Prüfziffer.",
+      gtin: "Prüfen Sie die GTIN: 8, 12, 13 oder 14 Ziffern mit gültiger Prüfziffer.",
+      batch: "Verwenden Sie 1 bis 20 Buchstaben, Ziffern oder die Zeichen !\"%&'()*+,-./:;<=>?_",
+      serial: "Verwenden Sie 1 bis 20 Buchstaben, Ziffern oder die Zeichen !\"%&'()*+,-./:;<=>?_",
+      expiry: "Geben Sie ein Datum im Format JJJJ-MM-TT (YYYY-MM-DD) zwischen 2000 und 2099 ein.",
+    },
+  },
   home: {
     title: "Kostenloser QR-Code-Generator",
     description: "Erstelle kostenlose QR-Codes für Links, WLAN, Kontakte und mehr.",
@@ -364,6 +384,7 @@ export const de = {
     loading: "Wird geladen…",
     typesLabel: "QR-Code-Typ",
     autoHint: "Dein QR-Code wird automatisch erstellt.",
+    barcodeLink: "Brauchen Sie einen gedruckten Barcode (EAN-13, UPC-A, GS1-128)? Zum Barcode-Generator",
     urlExamples: ["https://www.meine-webseite.de/", "https://www.meine-webseite.de/speisekarte", "https://www.meine-webseite.de/veranstaltung", "https://www.meine-webseite.de/bewertungen", "https://www.meine-webseite.de/kontakt"],
     trackScans: "Scans verfolgen",
     trackScansHelp: "Zähle jeden Scan und ändere nach dem Drucken, wohin der Code führt. Erfordert ein kostenloses Konto.",
@@ -430,6 +451,12 @@ export const de = {
       },
       phone: {
         phone: { label: "Telefonnummer", help: "3 bis 15 Ziffern, optional mit + am Anfang.", placeholder: "+49 151 2345 6789" },
+      },
+      ean13: {
+        data: { label: "EAN-13-Nummer", help: "12 Ziffern, oder 13 mit Prüfziffer (wird sonst berechnet).", placeholder: "590123412345" },
+      },
+      upca: {
+        data: { label: "UPC-A-Nummer", help: "11 Ziffern, oder 12 mit Prüfziffer (wird sonst berechnet).", placeholder: "03600029145" },
       },
       gs1: {
         gtin: { label: "GTIN (Barcode-Nummer)", help: "8, 12, 13 oder 14 Ziffern, inklusive Prüfziffer.", placeholder: "4006381333931" },

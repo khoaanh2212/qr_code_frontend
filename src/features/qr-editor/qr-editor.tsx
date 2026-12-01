@@ -284,6 +284,14 @@ function Editor({
           }}
         />
         <p className="-mt-1 text-xs text-muted">{t.autoHint}</p>
+        {qrType.type === "gs1" && (
+          <Link
+            href={localizePath(locale, "/barcode-generator")}
+            className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-accent underline-offset-4 hover:underline lg:min-h-8"
+          >
+            {t.barcodeLink}
+          </Link>
+        )}
         {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
       </Collapsible>
 
