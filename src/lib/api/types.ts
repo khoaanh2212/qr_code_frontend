@@ -196,6 +196,21 @@ export interface PageTheme {
  * A page code's page: its type, colors and content, and the frame every type shares (cover,
  * welcome screen, share, one button, social channels), which the web editor keeps as saved.
  */
+/** A visitor's answer on a feedback or rating page (backend PLAN item 26b). `comment` is the visitor's text: show it as text. */
+export interface Submission {
+  id: number;
+  rating: number;
+  comment: string;
+  created_at: string;
+}
+
+/** A page of a code's submissions, newest first; the summary counts them all. */
+export interface SubmissionsPage {
+  summary: { count: number; average: number; ratings: [number, number, number, number, number] };
+  submissions: Submission[];
+  next_cursor: string | null;
+}
+
 export interface CodePage {
   type: string;
   theme: PageTheme;

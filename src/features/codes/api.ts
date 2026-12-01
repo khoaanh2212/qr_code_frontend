@@ -14,6 +14,7 @@ import type {
   StatsDataset,
   CodeStatus,
   DynamicCode,
+  SubmissionsPage,
 } from "@/lib/api/types";
 import type { QrFormat } from "@/lib/qr/types";
 import type { PageBody, PageToSend } from "@/features/pages/content";
@@ -141,4 +142,15 @@ export async function exportCodeStats(workspaceId: string, id: string, what: Sta
 export async function codeStats(workspaceId: string, id: string, range: { from: string; to: string }, signal?: AbortSignal): Promise<CodeStats> {
   const q = new URLSearchParams(range);
   return sessionApi.request<CodeStats>(`${one(workspaceId, id)}/stats?${q}`, { signal });
+}
+
+/** A page of a feedback or rating code's submissions, newest first (viewer). */
+export function codeSubmissions(workspaceId: string, id: string, cursor?: string, signal?: AbortSignal): Promise<SubmissionsPage> {
+  const q = new URLSearchParams({ limit: "50", ...(cursor ? { cursor } : {}) });
+  return sessionApi.request<SubmissionsPage>(`${one(workspaceId, id)}/submissions?${q}`, { signal });
+}
+
+/** Deletes one submission for good (editor). */
+export function deleteSubmission(workspaceId: string, id: string, submissionId: number): Promise<void> {
+  return sessionApi.requestVoid(`${one(workspaceId, id)}/submissions/${submissionId}`, { method: "DELETE" });
 }
