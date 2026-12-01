@@ -388,6 +388,7 @@ export const vi = {
       sms: "SMS",
       phone: "Điện thoại",
       social: "Mạng xã hội",
+      gs1: "Sản phẩm (GS1)",
     },
     fields: {
       url: {
@@ -429,6 +430,12 @@ export const vi = {
       },
       phone: {
         phone: { label: "Số điện thoại", help: "3 đến 15 chữ số, có thể bắt đầu bằng +.", placeholder: "+84 912 345 678" },
+      },
+      gs1: {
+        gtin: { label: "GTIN (số mã vạch)", help: "8, 12, 13 hoặc 14 chữ số, gồm cả số kiểm tra.", placeholder: "4006381333931" },
+        batch: { label: "Lô sản xuất", help: "Không bắt buộc, tối đa 20 ký tự.", placeholder: "L2027-03" },
+        serial: { label: "Số sê-ri", help: "Không bắt buộc, tối đa 20 ký tự.", placeholder: "000123" },
+        expiry: { label: "Hạn sử dụng", help: "Không bắt buộc, dạng YYYY-MM-DD.", placeholder: "2027-03-31" },
       },
     },
     options: {
