@@ -117,6 +117,53 @@ export const vi = {
     description: "Tạo mã QR miễn phí cho liên kết, Wi-Fi, danh thiếp và nhiều hơn nữa.",
     intro:
       "Tạo mã QR cho liên kết, văn bản, Wi-Fi, danh thiếp, email, SMS và số điện thoại. Không cần tài khoản.",
+    promises: {
+      forever: "Mã tĩnh dùng mãi mãi",
+      noSignUp: "Không cần đăng ký",
+      formats: "PNG, SVG, JPG, PDF và EPS",
+    },
+    useCases: {
+      title: "Ý tưởng cho mã QR in tiếp theo",
+      cards: {
+        title: "Danh thiếp",
+        text: "Thông tin liên hệ, lưu bằng một chạm.",
+      },
+      menus: {
+        title: "Thực đơn",
+        text: "Món và giá đổi được ngay tối nay.",
+      },
+      flyers: {
+        title: "Tờ rơi và poster",
+        text: "Thời gian, địa điểm và thêm vào lịch.",
+      },
+      brochures: {
+        title: "Catalogue",
+        text: "Toàn bộ tài liệu dưới dạng PDF.",
+      },
+      packaging: {
+        title: "Bao bì sản phẩm",
+        text: "Video hướng dẫn ngay trên hộp.",
+      },
+      windows: {
+        title: "Cửa kính cửa hàng",
+        text: "Giờ mở cửa, kể cả khi bạn đã đóng cửa.",
+      },
+    },
+    basics: {
+      title: "Mới dùng mã QR? Bắt đầu từ đây",
+      intro: "Ba câu trả lời ngắn trước khi bạn tạo mã đầu tiên.",
+      q1: "Mã QR là gì?",
+      a1: "Một mã vạch hình vuông mà điện thoại đọc bằng camera. Mã chứa một mẩu thông tin ngắn, thường là địa chỉ web, và mở nó trong một giây. Mã QR được Denso Wave phát minh năm 1994 để theo dõi linh kiện ô tô; QR là viết tắt của quick response.",
+      q2: "Vì sao nên dùng?",
+      a2: "Mã đưa người dùng từ giấy đến trang của bạn mà không cần gõ: thực đơn, form đặt lịch, Wi-Fi hay danh thiếp. Với mã động, bạn đổi được đích đến sau khi in và xem số lượt quét.",
+      q3: "Quét mã thế nào?",
+      a3: "Mở camera điện thoại và hướng vào mã; iPhone và hầu hết điện thoại Android hiện link ngay. Không cần ứng dụng.",
+    },
+    cta: {
+      title: "Làm được nhiều hơn với tài khoản miễn phí",
+      text: "Đổi đích đến của mã đã in, xem mọi lượt quét theo ngày, quốc gia và thiết bị, và tạo trang di động cho thực đơn, PDF và danh thiếp.",
+      button: "Tạo tài khoản miễn phí",
+    },
   },
   typePages: {
     faq: "Câu hỏi thường gặp",

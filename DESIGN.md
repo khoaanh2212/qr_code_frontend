@@ -195,6 +195,12 @@ the most popular plan, a 4% ink tint on the others), every plan's button is Sign
 saving is a soft-teal pill, and the Enterprise note is a Signal Teal band with white text. Nothing
 else on the site takes these tints; their logo, fonts, wording and illustrations are never used.
 
+**The Home Exception (user's decision, 2026-12-01).** The home page follows qr-code-generator.com's
+home the same way: the generator sits on a full-width Ink band (`mx-[calc(50%-50vw)]`), inside a Paper card, under a small capital
+title in Signal Teal Dark, with three promises below it; use cases are Signal Teal Soft tiles; the
+call to sign up is a Signal Teal band with a white button. The generator keeps its white panel, so
+the QR code still sits on white. No user counts, customer logos or photos: there are none to show.
+
 ## Typography
 
 **Body Font:** Geist (with Arial, Helvetica, sans-serif), self-hosted through `next/font`.

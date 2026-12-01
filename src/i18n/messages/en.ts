@@ -123,6 +123,53 @@ export const en = {
     description: "Create free QR codes for links, Wi-Fi, contacts and more.",
     intro:
       "Create QR codes for links, text, Wi-Fi, contacts, email, SMS and phone numbers. No account needed.",
+    promises: {
+      forever: "Static codes work forever",
+      noSignUp: "No sign-up needed",
+      formats: "PNG, SVG, JPG, PDF and EPS",
+    },
+    useCases: {
+      title: "Ideas for your next printed code",
+      cards: {
+        title: "Business cards",
+        text: "Your contact details, saved in one tap.",
+      },
+      menus: {
+        title: "Menus",
+        text: "Dishes and prices you can change tonight.",
+      },
+      flyers: {
+        title: "Flyers and posters",
+        text: "Date, place and add to calendar.",
+      },
+      brochures: {
+        title: "Brochures",
+        text: "The full document as a PDF.",
+      },
+      packaging: {
+        title: "Product packaging",
+        text: "A how-to video on the box.",
+      },
+      windows: {
+        title: "Shop windows",
+        text: "Opening hours, even when you are closed.",
+      },
+    },
+    basics: {
+      title: "New to QR codes? Start here",
+      intro: "Three short answers before you make your first one.",
+      q1: "What is a QR code?",
+      a1: "A square barcode that phones read with their camera. It holds a short piece of information, most often a web address, and opens it in a second. It was invented in 1994 at Denso Wave to track car parts; QR stands for quick response.",
+      q2: "Why use one?",
+      a2: "It takes people from paper to your page without typing: a menu, a booking form, your Wi-Fi or your contact card. On a dynamic code you can change the destination after printing and see how often it is scanned.",
+      q3: "How do people scan it?",
+      a3: "They open the camera on their phone and point it at the code; iPhones and most Android phones show the link at once. No app is needed.",
+    },
+    cta: {
+      title: "Do more with a free account",
+      text: "Change where a printed code leads, see every scan by day, country and device, and build mobile pages for menus, PDFs and business cards.",
+      button: "Create a free account",
+    },
   },
   /** Per-type landing pages ("/wifi-qr-code"), see src/lib/qr/type-pages.ts. */
   typePages: {

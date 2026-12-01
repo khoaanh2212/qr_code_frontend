@@ -117,6 +117,53 @@ export const es = {
     description: "Crea códigos QR gratis para enlaces, Wi-Fi, contactos y mucho más.",
     intro:
       "Crea códigos QR para enlaces, texto, Wi-Fi, contactos, correo electrónico, SMS y números de teléfono. Sin necesidad de cuenta.",
+    promises: {
+      forever: "Los códigos estáticos funcionan para siempre",
+      noSignUp: "Sin registro",
+      formats: "PNG, SVG, JPG, PDF y EPS",
+    },
+    useCases: {
+      title: "Ideas para tu próximo código impreso",
+      cards: {
+        title: "Tarjetas de visita",
+        text: "Tus datos de contacto, guardados con un toque.",
+      },
+      menus: {
+        title: "Cartas y menús",
+        text: "Platos y precios que puedes cambiar esta noche.",
+      },
+      flyers: {
+        title: "Folletos y carteles",
+        text: "Fecha, lugar y añadir al calendario.",
+      },
+      brochures: {
+        title: "Catálogos",
+        text: "El documento completo en PDF.",
+      },
+      packaging: {
+        title: "Embalaje de producto",
+        text: "Un vídeo de instrucciones en la caja.",
+      },
+      windows: {
+        title: "Escaparates",
+        text: "Tu horario, incluso con el local cerrado.",
+      },
+    },
+    basics: {
+      title: "¿Nuevo en los códigos QR? Empieza aquí",
+      intro: "Tres respuestas breves antes de crear el primero.",
+      q1: "¿Qué es un código QR?",
+      a1: "Un código de barras cuadrado que los móviles leen con la cámara. Guarda un dato breve, casi siempre una dirección web, y la abre en un segundo. Lo inventó Denso Wave en 1994 para seguir piezas de coches; QR significa quick response, respuesta rápida.",
+      q2: "¿Para qué sirve?",
+      a2: "Lleva a la gente del papel a tu página sin escribir nada: una carta, un formulario de reserva, tu Wi-Fi o tu tarjeta de contacto. Con un código dinámico puedes cambiar el destino después de imprimir y ver cuántas veces se escanea.",
+      q3: "¿Cómo se escanea?",
+      a3: "Se abre la cámara del móvil y se apunta al código; los iPhone y la mayoría de móviles Android muestran el enlace al instante. No hace falta ninguna app.",
+    },
+    cta: {
+      title: "Haz más con una cuenta gratuita",
+      text: "Cambia a dónde lleva un código impreso, mira cada escaneo por día, país y dispositivo, y crea páginas móviles para cartas, PDF y tarjetas de visita.",
+      button: "Crear una cuenta gratuita",
+    },
   },
   typePages: {
     faq: "Preguntas frecuentes",

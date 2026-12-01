@@ -48,6 +48,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  /* Full-bleed bands (mx-[calc(50%-50vw)]) reach 100vw, which includes the scrollbar: never scroll sideways for it.
+     clip, not hidden: the sticky header keeps working. */
+  overflow-x: hidden; /* Safari before 16 has no clip */
+  overflow-x: clip;
 }
 
 /* Phones: the generator's preview bar is fixed at the bottom; focused fields scroll clear of it. */

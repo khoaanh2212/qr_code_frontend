@@ -517,3 +517,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     `src/lib/site.ts`, like `PRIVACY_EMAIL`), and seven billing questions that follow the backend's
     rules (prepaid, manual renewal with reminders, back to free at the end, another plan only after
     the paid period). Their logo, fonts, wording and illustrations are not used.
+41. ~~Home page after qr-code-generator.com, part 1~~ Done (user's decision, 2026-12-01; DESIGN.md
+    "The Home Exception", `src/features/home`): the generator on a full-width Ink band under a small
+    capital title, three promises that are true today (no user counts or customer logos: there are
+    none), six print ideas that lead to their per-type pages (a sideways row on phones), the basics
+    for newcomers, and a Signal Teal band to sign up. Part 2: the three steps, the types grid and the
+    grouped questions.
