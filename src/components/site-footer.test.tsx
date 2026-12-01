@@ -26,7 +26,7 @@ describe("SiteFooter", () => {
   it("keeps every type link, the promise and the trademark notice", () => {
     render(<SiteFooter locale="en" t={en} />);
     const types = screen.getByRole("navigation", { name: en.typePages.allTypes });
-    expect(within(types).getAllByRole("link")).toHaveLength(19);
+    expect(within(types).getAllByRole("link")).toHaveLength(21);
     expect(screen.getByText(en.footer.staticForever)).toBeTruthy();
     expect(screen.getByText(en.legal.trademark)).toBeTruthy();
   });

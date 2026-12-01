@@ -501,5 +501,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     `/image-gallery-qr-code`, `/audio-qr-code`, `/video-qr-code`, `/business-qr-code` in the six
     languages. FAQ answers may link to another per-type page with `[anchor](/path)` (rendered by
     `withLinks` in `type-guide.tsx`; a test keeps every such path a published page); the business
-    card, vCard, links and social pages now link to each other. `feedback` and `rating` get their
-    pages once the web app shows their submissions (backend item 26b has the API; no screen yet).
+    card, vCard, links and social pages now link to each other.
+39. ~~Answers of feedback and rating pages~~ Done (backend PLAN item 26b,
+    `src/features/codes/submissions`): an Answers section at the end of a feedback or rating code's
+    insights page: the average, the spread of ratings from 1 to 5 and the answers, newest first,
+    50 at a time with "Show more" (the summary comes with the first page only). Editors delete an
+    answer for good after a confirmation; the summary is recomputed from the exact counts. Comments
+    are visitors' text and are only ever rendered as text. With it come the public pages
+    `/feedback-qr-code` and `/rating-qr-code` (`HOSTED_PAGES`), in the six languages.

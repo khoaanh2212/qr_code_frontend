@@ -19,6 +19,7 @@ import type { CodeStats, StatsDataset } from "@/lib/api/types";
 import { codeStats, exportCodeStats } from "../api";
 import { CampaignSection } from "../campaign/campaign-section";
 import { CodePageState } from "../pages/code-page-state";
+import { ANSWERED_PAGES, SubmissionsSection } from "../submissions/submissions-section";
 import { useCode } from "../use-code";
 import { CodeHeader } from "./code-header";
 import { displayUrl } from "../list/code-card";
@@ -294,6 +295,10 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
         )}
         </div>
       </section>
+
+      {code.kind === "page" && code.page && ANSWERED_PAGES.has(code.page.type) && (
+        <SubmissionsSection t={t.submissions} locale={locale} ws={ws} codeId={code.id} canEdit={canEdit} />
+      )}
     </div>
   );
 }

@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe("TypeLinks", () => {
   it("links every type page in the current language, with the type's search phrase as anchor", () => {
     render(<TypeLinks locale="vi" t={en} />);
-    expect(screen.getAllByRole("link")).toHaveLength(19);
+    expect(screen.getAllByRole("link")).toHaveLength(21);
     expect(screen.getByRole("link", { name: "Wi-Fi QR code" }).getAttribute("href")).toBe("/vi/wifi-qr-code");
     expect(screen.getByRole("link", { name: "PDF QR code" }).getAttribute("href")).toBe("/vi/pdf-qr-code");
   });
@@ -61,6 +61,8 @@ describe("SiteFooter type links", () => {
       "/de/audio-qr-code",
       "/de/video-qr-code",
       "/de/business-qr-code",
+      "/de/feedback-qr-code",
+      "/de/rating-qr-code",
     ]);
   });
 });
