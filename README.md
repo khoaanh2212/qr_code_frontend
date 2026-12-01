@@ -523,3 +523,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     none), six print ideas that lead to their per-type pages (a sideways row on phones), the basics
     for newcomers, and a Signal Teal band to sign up. Part 2: the three steps, the types grid and the
     grouped questions.
+42. ~~Home page after qr-code-generator.com, part 2~~ Done: the three steps, a grid of every
+    per-type page (free static codes, then the hosted pages, with their icons) in place of the
+    chip list, and twelve questions in three groups. Copy follows the code: a logo switches the
+    code to the highest error correction (there is no logo-size warning), EPS refuses uploaded
+    logos and JPG has no transparency, scans per plan come from `plan_limits`. Later: one shared
+    icon map for the types (the generator, the opens picker and the home grid each have one).
