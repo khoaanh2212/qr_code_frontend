@@ -38,8 +38,8 @@ export async function TypePage({ type }: { type: TypePageType }) {
         </header>
         <QrEditor t={t.generator} templates={t.templates} pageTypes={t.pages.types} initialType={type} locale={locale} />
       </div>
-      <TypeGuide t={t.typePages} type={type} />
-      <TypeLinks locale={locale} t={t.typePages} current={type} />
+      <TypeGuide page={text} faqTitle={t.typePages.faq} />
+      <TypeLinks locale={locale} t={t} current={typePagePath(type)} />
     </div>
   );
 }

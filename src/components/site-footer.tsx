@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
-import { TYPE_PAGES } from "@/lib/qr/type-pages";
+import { qrPageLinks } from "@/lib/qr/type-pages";
 
 // 44px targets on phones (PRODUCT.md), a tighter list once a pointer is likely.
 const LINK =
@@ -45,7 +45,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
           </div>
           <nav aria-label={t.typePages.allTypes}>
             <Column title={t.typePages.allTypes}>
-              {TYPE_PAGES.map(({ slug, type }) => item(`/${slug}`, t.typePages.pages[type].linkLabel))}
+              {qrPageLinks(t).map(({ path, label }) => item(path, label))}
             </Column>
           </nav>
           <div>

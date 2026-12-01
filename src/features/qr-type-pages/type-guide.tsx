@@ -1,14 +1,15 @@
 import { ChevronDown } from "lucide-react";
 import type { Messages } from "@/i18n/messages";
-import type { TypePageType } from "@/lib/qr/type-pages";
+
+/** The guide's words: a QR type's (typePages) or a hosted page type's (hostedPages). */
+export type GuideText = Omit<Messages["typePages"]["pages"]["url"], "linkLabel" | "title" | "description" | "intro">;
 
 /**
  * The text of one per-type page below the generator: how-to steps, details specific to the type
  * and its questions. All of it is server-rendered (the generator above it renders in the
  * browser), so this is what search engines read; collapsed answers are still in the HTML.
  */
-export function TypeGuide({ t, type }: { t: Messages["typePages"]; type: TypePageType }) {
-  const page = t.pages[type];
+export function TypeGuide({ page, faqTitle }: { page: GuideText; faqTitle: string }) {
   const steps = [page.step1, page.step2, page.step3];
   const faq = [
     [page.q1, page.a1],
@@ -47,7 +48,7 @@ export function TypeGuide({ t, type }: { t: Messages["typePages"]; type: TypePag
       </div>
       <section aria-labelledby="faq-heading" className="flex flex-col gap-4">
         <h2 id="faq-heading" className="text-lg font-semibold">
-          {t.faq}
+          {faqTitle}
         </h2>
         <div className="flex flex-col divide-y divide-border rounded-lg border border-border bg-surface">
           {faq.map(([q, a]) => (

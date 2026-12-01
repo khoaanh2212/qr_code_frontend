@@ -9,7 +9,7 @@ afterEach(cleanup);
 describe("TypeGuide", () => {
   it("renders the type's steps, details and all four questions as server text", () => {
     const page = en.typePages.pages.wifi;
-    render(<TypeGuide t={en.typePages} type="wifi" />);
+    render(<TypeGuide page={page} faqTitle={en.typePages.faq} />);
     expect(screen.getByRole("heading", { name: page.howToTitle })).toBeTruthy();
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     expect(screen.getByRole("heading", { name: page.detailTitle })).toBeTruthy();

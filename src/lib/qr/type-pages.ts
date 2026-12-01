@@ -1,3 +1,5 @@
+import type { Messages } from "@/i18n/messages";
+
 /**
  * Public per-type landing pages ("/wifi-qr-code"): one page per QR type, each opening the
  * generator on its type. Slugs are English in every locale ("/vi/wifi-qr-code") and never
@@ -25,4 +27,39 @@ export function typePageForSlug(slug: string): TypePage | undefined {
 export function typePagePath(type: TypePageType): string {
   const page = TYPE_PAGES.find((p) => p.type === type);
   return `/${page?.slug}`;
+}
+
+/**
+ * Public pages for the hosted page types ("/pdf-qr-code"): the type's sample and the way to make
+ * one (it needs a free account), with its guide. Same slug rules as TYPE_PAGES. `page` is the
+ * page type of the API (`GET /v1/page-types`).
+ */
+export const HOSTED_PAGES = [
+  { slug: "pdf-qr-code", page: "pdf" },
+  { slug: "menu-qr-code", page: "menu" },
+  { slug: "app-qr-code", page: "app" },
+  { slug: "business-card-qr-code", page: "contact" },
+  { slug: "links-qr-code", page: "links" },
+  { slug: "social-media-qr-code", page: "social" },
+] as const;
+
+export type HostedPageType = (typeof HOSTED_PAGES)[number]["page"];
+
+/** The unprefixed site path of a hosted page type's page; localize it with `localizePath`. */
+export function hostedPagePath(page: HostedPageType): string {
+  return `/${HOSTED_PAGES.find((p) => p.page === page)?.slug}`;
+}
+
+/** Every public per-type path: the QR types', then the hosted page types'. */
+export const QR_PAGE_PATHS = [...TYPE_PAGES, ...HOSTED_PAGES].map((p) => `/${p.slug}`);
+
+// Shared by the per-type links and the site footer (components cannot import features).
+export type QrPageWords = Pick<Messages, "typePages" | "hostedPages">;
+
+/** Every per-type page with its anchor text: the QR types', then the hosted page types'. */
+export function qrPageLinks(t: QrPageWords): { path: string; label: string }[] {
+  return [
+    ...TYPE_PAGES.map(({ slug, type }) => ({ path: `/${slug}`, label: t.typePages.pages[type].linkLabel })),
+    ...HOSTED_PAGES.map(({ slug, page }) => ({ path: `/${slug}`, label: t.hostedPages.pages[page].linkLabel })),
+  ];
 }

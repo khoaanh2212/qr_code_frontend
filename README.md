@@ -488,3 +488,13 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     `ProofQR-Signature` header; the list shows each endpoint's state, last delivery (HTTP status or
     no answer) and failure streak; an active endpoint can send a test `ping`; deleting asks first.
     A test that finds the endpoint disabled marks it so in the list.
+37. ~~Hosted page types' public pages, batch 1~~ Done (`src/features/qr-type-pages/hosted-page.tsx`,
+    `HOSTED_PAGES` in `src/lib/qr/type-pages.ts`): `/pdf-qr-code`, `/menu-qr-code`, `/app-qr-code`,
+    `/business-card-qr-code`, `/links-qr-code`, `/social-media-qr-code` in the six languages, for the
+    searches with buying intent that a static generator cannot answer. Each shows the type's API
+    sample in a phone frame with the free-account link (the generator's `PagePromo`), then the same
+    guide as the QR types' pages (steps, details, four questions), from `hostedPages` in the
+    catalogs. They join the per-type links, the footer column and the sitemap. Copy follows the
+    backend's page types (limits, supported networks, store redirect); check `internal/page`
+    before changing a claim. Batch 2 (coupon, event, images, audio, video, business, feedback,
+    rating) comes next.
