@@ -19,12 +19,15 @@ export function PagePromo({
   name,
   help,
   locale,
+  heading = name,
 }: {
   t: Messages["generator"];
   type: string;
   name: string;
   help: string;
   locale: Locale;
+  /** The section's heading: the type's name in the generator, a search phrase on its own page. */
+  heading?: string;
 }) {
   const p = t.pagePromo;
   const headingId = useId();
@@ -35,7 +38,7 @@ export function PagePromo({
     >
       <div className="flex min-w-0 flex-col gap-4">
         <h2 id={headingId} className="text-lg font-semibold">
-          {name}
+          {heading}
         </h2>
         <p className="max-w-prose text-sm text-pretty text-muted">{help}</p>
         <p className="max-w-prose text-pretty">{p.intro}</p>

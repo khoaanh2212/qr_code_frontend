@@ -25,7 +25,7 @@ export default async function HomePage() {
         </header>
         <QrEditor t={t.generator} templates={t.templates} pageTypes={t.pages.types} locale={await getLocale()} />
       </div>
-      <TypeLinks locale={await getLocale()} t={t.typePages} />
+      <TypeLinks locale={await getLocale()} t={t} />
     </div>
   );
 }

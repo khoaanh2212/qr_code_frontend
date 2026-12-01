@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TYPE_PAGES, typePageForSlug, typePagePath } from "./type-pages";
+import { HOSTED_PAGES, QR_PAGE_PATHS, TYPE_PAGES, hostedPagePath, typePageForSlug, typePagePath } from "./type-pages";
 
 describe("type pages", () => {
   it("gives every QR type exactly one slug", () => {
@@ -20,5 +20,16 @@ describe("type pages", () => {
   it("builds the unprefixed path of a type's page", () => {
     expect(typePagePath("url")).toBe("/url-qr-code");
     expect(typePagePath("phone")).toBe("/phone-qr-code");
+  });
+});
+
+describe("hosted page type pages", () => {
+  it("never reuses a slug of a QR type's page", () => {
+    expect(new Set(QR_PAGE_PATHS).size).toBe(TYPE_PAGES.length + HOSTED_PAGES.length);
+  });
+
+  it("builds the unprefixed path of a hosted page type's page", () => {
+    expect(hostedPagePath("pdf")).toBe("/pdf-qr-code");
+    expect(hostedPagePath("contact")).toBe("/business-card-qr-code");
   });
 });
