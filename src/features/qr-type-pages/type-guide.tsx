@@ -1,15 +1,39 @@
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 
 /** The guide's words: a QR type's (typePages) or a hosted page type's (hostedPages). */
 export type GuideText = Omit<Messages["typePages"]["pages"]["url"], "linkLabel" | "title" | "description" | "intro">;
+
+// "[anchor](/path)" in an answer: a link to another page of the site (catalog text only; no
+// nested brackets in the anchor).
+export const LINK = /\[([^\]]+)\]\((\/[a-z0-9-]+)\)/g;
+
+/** An answer's text with its "[anchor](/path)" parts as links in the visitor's language. */
+export function withLinks(text: string, locale: Locale): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK)) {
+    out.push(text.slice(last, m.index));
+    out.push(
+      <Link key={m.index} href={localizePath(locale, m[2])} className="text-foreground underline underline-offset-4 hover:text-accent">
+        {m[1]}
+      </Link>,
+    );
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
 
 /**
  * The text of one per-type page below the generator: how-to steps, details specific to the type
  * and its questions. All of it is server-rendered (the generator above it renders in the
  * browser), so this is what search engines read; collapsed answers are still in the HTML.
  */
-export function TypeGuide({ page, faqTitle }: { page: GuideText; faqTitle: string }) {
+export function TypeGuide({ page, faqTitle, locale }: { page: GuideText; faqTitle: string; locale: Locale }) {
   const steps = [page.step1, page.step2, page.step3];
   const faq = [
     [page.q1, page.a1],
@@ -61,7 +85,7 @@ export function TypeGuide({ page, faqTitle }: { page: GuideText; faqTitle: strin
                   className="size-4 shrink-0 text-muted transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="max-w-prose pb-4 text-pretty text-muted">{a}</p>
+              <p className="max-w-prose pb-4 text-pretty text-muted">{withLinks(a, locale)}</p>
             </details>
           ))}
         </div>
