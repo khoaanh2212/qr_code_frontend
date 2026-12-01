@@ -189,6 +189,12 @@ input. A border that looks interactive must be interactive.
 
 **The Paper Rule.** The QR code always sits on white. A proof is never shown on a dark tile.
 
+**The Pricing Exception (user's decision, 2026-12-01).** `/pricing` follows qr-code-generator.com's
+pricing look, in ProofQR's own colours: each plan card has a tinted header block (Signal Teal Soft on
+the most popular plan, a 4% ink tint on the others), every plan's button is Signal Teal, the yearly
+saving is a soft-teal pill, and the Enterprise note is a Signal Teal band with white text. Nothing
+else on the site takes these tints; their logo, fonts, wording and illustrations are never used.
+
 ## Typography
 
 **Body Font:** Geist (with Arial, Helvetica, sans-serif), self-hosted through `next/font`.

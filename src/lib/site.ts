@@ -9,3 +9,6 @@ export const SITE_NAME = "ProofQR";
 export function pageTitle(title: string): { absolute: string } {
   return { absolute: `${title} | ${SITE_NAME}` };
 }
+
+/** Where plan and Enterprise questions go (a placeholder until the domain is registered; see README). */
+export const SALES_EMAIL = "sales@proofqr.app";

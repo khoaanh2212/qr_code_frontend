@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, RotateCw } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { formatBytes } from "@/features/account/plan-usage";
@@ -101,7 +101,7 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
           ) : null;
         })}
       </div>
-      <p className="text-sm text-pretty text-muted">{t.paymentNote}</p>
+      <p className="text-center text-sm text-pretty text-muted">{t.paymentNote}</p>
       {free && (
         <section aria-labelledby={freeId} className="flex flex-col gap-2 border-t border-border pt-8">
           <h2 id={freeId} className="text-lg font-semibold">
@@ -148,27 +148,27 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
   return (
     <article
       aria-labelledby={ids.title}
-      className={`flex flex-col gap-5 rounded-lg border bg-surface p-6 ${popular ? "border-accent" : "border-border"}`}
+      className={`flex flex-col rounded-lg border-2 bg-surface ${popular ? "border-accent" : "border-border"}`}
     >
-      <header className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id={ids.title} className="text-lg font-semibold">
+      {/* Name, tagline and period in a tinted block inside the card, as on the reference layout
+          (user's decision, 2026-12-01: the pricing page follows its look, in ProofQR's colours). */}
+      <header className={`m-2 flex flex-col gap-1 rounded-md p-4 ${popular ? "bg-accent-soft" : "bg-foreground/[0.04]"}`}>
+        <div className="flex items-start justify-between gap-3">
+          <h2 id={ids.title} className="text-lg font-bold tracking-wide uppercase">
             {t.names[name]}
           </h2>
           {popular && (
-            <span className="rounded-sm bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">{t.popular}</span>
+            <span className="rounded-sm bg-foreground px-2 py-1 text-xs font-semibold text-background">{t.popular}</span>
           )}
         </div>
         <p className="text-sm text-muted">{t.taglines[name]}</p>
-      </header>
-
       {sellsMonth && sellsYear ? (
-        <fieldset className="flex rounded-md border border-control p-0.5">
+        <fieldset className="mt-3 flex rounded-full border border-control bg-surface p-0.5">
           <legend className="sr-only">{t.group}</legend>
           {(["year", "month"] as const).map((p) => (
             <label
               key={p}
-              className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-[4px] text-sm font-medium has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+              className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full text-sm font-medium has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
             >
               <input
                 type="radio"
@@ -183,19 +183,29 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
           ))}
         </fieldset>
       ) : sellsYear ? (
-        <p className="text-sm font-medium text-muted">{t.yearOnly}</p>
+        <p className="mt-3 flex min-h-11 items-center text-sm font-medium text-muted">{t.yearOnly}</p>
       ) : null}
+      </header>
 
+      <div className="flex flex-1 flex-col gap-5 p-6">
       {price !== null && (
-        <div aria-live="polite" className="flex flex-col gap-1">
+        // The month's share leads, the amount actually charged follows: how plans compare at a glance.
+        <div aria-live="polite" className="flex flex-col items-center gap-1 text-center">
           <p className="flex items-baseline gap-1">
-            <span className="text-3xl font-semibold tracking-tight tabular-nums">{money(price)}</span>
-            <span className="text-sm text-muted">{period === "year" ? t.perYear : t.perMonth}</span>
+            <span className="text-4xl font-semibold tracking-tight tabular-nums">
+              {/* The year's price over twelve months is rounded: "about", the exact charge follows. */}
+              {period === "year" && <span aria-hidden="true">≈&nbsp;</span>}
+              {money(period === "year" ? Math.round(price / 12) : price)}
+            </span>
+            <span className="text-sm text-muted">{t.perMonth}</span>
           </p>
           {period === "year" ? (
-            <p className="text-sm text-muted tabular-nums">{format(t.aboutMonth, { amount: money(Math.round(price / 12)) })}</p>
+            <p className="text-sm text-muted tabular-nums">{format(t.billedYearly, { amount: money(price) })}</p>
           ) : (
-            yearlySaving > 0 && <p className="text-sm text-muted">{format(t.save, { percent: String(yearlySaving) })}</p>
+            <p className="text-sm text-muted">{t.billedMonthly}</p>
+          )}
+          {yearlySaving > 0 && (
+            <p className="mt-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">{format(t.save, { percent: String(yearlySaving) })}</p>
           )}
         </div>
       )}
@@ -205,24 +215,24 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
         href={`${localizePath(locale, "/app/account/plan")}?buy=${name}&period=${period}`}
         // Three cards, one action: the plan's name tells the links apart.
         aria-describedby={ids.title}
-        className={`inline-flex min-h-12 items-center justify-center rounded-md px-4 font-semibold transition-opacity duration-150 ${
-          popular ? "bg-accent text-accent-foreground hover:opacity-90" : "border border-control bg-surface hover:bg-foreground/5"
-        }`}
+        className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90"
       >
         {t.cta}
       </Link>
 
-      <dl className="flex flex-col gap-2 border-t border-border pt-5">
+      {/* Each limit as a measured value in its own box, then what it counts. */}
+      <dl className="flex flex-col gap-2">
         {rows.map((r) => (
-          <div key={r.label} className="flex items-center justify-between gap-4 text-sm">
-            <dt className="flex items-center gap-2">
-              <Check aria-hidden="true" className="size-4 shrink-0 text-muted" />
-              {r.label}
-            </dt>
-            <dd className="font-medium tabular-nums">{r.value}</dd>
+          <div key={r.label} className="flex items-center gap-3 text-sm">
+            {/* dt first for assistive tech; the value box is drawn first. */}
+            <dt className="order-2">{r.label}</dt>
+            <dd className="order-1 flex min-h-8 min-w-28 shrink-0 whitespace-nowrap items-center justify-center rounded-[2px] border border-border bg-background px-2 font-mono text-xs font-medium tabular-nums">
+              {r.value}
+            </dd>
           </div>
         ))}
       </dl>
+      </div>
     </article>
   );
 }
