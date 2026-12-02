@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { en } from "@/i18n/messages/en";
 import { ApiError, publicApi, sessionApi } from "@/lib/api";
@@ -123,6 +124,22 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
       await vi.advanceTimersByTimeAsync(9000);
     });
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+  });
+});
+
+describe("QrEditor with a prerendered catalog", () => {
+  // The skeleton was shorter than the editor, so the page below shifted on load (CLS).
+  it("is in the server HTML as the real editor, not a skeleton", () => {
+    const html = renderToString(<QrEditor t={t} locale="en" initialType="wifi" initialCatalog={catalog} />);
+    expect(html).not.toContain('aria-busy="true"');
+    expect(html).toContain(t.typesLabel);
+  });
+
+  it("does not load the catalog again in the browser", async () => {
+    render(<QrEditor t={t} locale="en" initialCatalog={catalog} />);
+    expect(screen.getByRole("group", { name: t.typesLabel })).toBeTruthy();
+    await settle();
+    expect(vi.mocked(publicApi.request).mock.calls.filter(([path]) => path === "/v1/qr/types")).toHaveLength(0);
   });
 });
 
