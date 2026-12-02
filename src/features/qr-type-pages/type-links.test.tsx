@@ -11,8 +11,8 @@ describe("TypeLinks", () => {
   it("links every type page in the current language, with the type's search phrase as anchor", () => {
     render(<TypeLinks locale="vi" t={en} />);
     expect(screen.getAllByRole("link")).toHaveLength(21);
-    expect(screen.getByRole("link", { name: "Wi-Fi QR code" }).getAttribute("href")).toBe("/vi/wifi-qr-code");
-    expect(screen.getByRole("link", { name: "PDF QR code" }).getAttribute("href")).toBe("/vi/pdf-qr-code");
+    expect(screen.getByRole("link", { name: "Wi-Fi QR code" }).getAttribute("href")).toBe("/vi/ma-qr-wifi");
+    expect(screen.getByRole("link", { name: "PDF QR code" }).getAttribute("href")).toBe("/vi/ma-qr-pdf");
   });
 
   it("marks the page being viewed instead of linking it to itself", () => {

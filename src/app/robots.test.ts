@@ -29,8 +29,8 @@ describe("sitemap", () => {
     const urls = entries.map((e) => new URL(e.url).pathname).sort();
     const paths = ["/", ...QR_PAGE_PATHS, ...USE_CASE_PATHS, "/barcode-generator", "/pricing", "/privacy", "/terms"];
     expect(urls).toEqual(LOCALES.flatMap((l) => paths.map((p) => localizePath(l, p))).sort());
-    expect(urls).toContain("/vi/wifi-qr-code");
-    expect(urls).toContain("/vi/pdf-qr-code");
+    expect(urls).toContain("/vi/ma-qr-wifi");
+    expect(urls).toContain("/vi/ma-qr-pdf");
     for (const e of entries) {
       const languages = e.alternates?.languages ?? {};
       expect(Object.keys(languages).sort()).toEqual([...LOCALES, "x-default"].sort());

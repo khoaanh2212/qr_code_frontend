@@ -25,7 +25,7 @@ describe("TypeGuide", () => {
 describe("withLinks", () => {
   it("turns [anchor](/path) into a link in the visitor's language and keeps the rest as text", () => {
     render(<p>{withLinks("A [vCard code](/vcard-qr-code) is static; see [pricing](/pricing).", "vi")}</p>);
-    expect(screen.getByRole("link", { name: "vCard code" }).getAttribute("href")).toBe("/vi/vcard-qr-code");
+    expect(screen.getByRole("link", { name: "vCard code" }).getAttribute("href")).toBe("/vi/ma-qr-vcard");
     expect(screen.getByRole("link", { name: "pricing" }).getAttribute("href")).toBe("/vi/pricing");
     expect(screen.getByText(/is static; see/)).toBeTruthy();
   });
@@ -101,7 +101,7 @@ describe("breadcrumbJsonLd", () => {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "ProofQR", item: `${site}/vi` },
-        { "@type": "ListItem", position: 2, name: "Mã QR Wi-Fi", item: `${site}/vi/wifi-qr-code` },
+        { "@type": "ListItem", position: 2, name: "Mã QR Wi-Fi", item: `${site}/vi/ma-qr-wifi` },
       ],
     });
   });

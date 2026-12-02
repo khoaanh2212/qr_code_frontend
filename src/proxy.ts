@@ -1,12 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_LOCALE, splitLocale } from "@/i18n/config";
+import { DEFAULT_LOCALE, localizePath, splitLocale } from "@/i18n/config";
 import { config as appConfig } from "@/lib/config";
 import { buildCsp, hostsCaptcha, surfaceFor } from "@/lib/security/csp";
 
 /**
  * 1. Locale routing: every route lives under app/[lang]. English URLs carry no prefix, so
  *    "/login" is rewritten to "/en/login"; "/en/login" redirects to "/login" so each page has
- *    one URL. Other locales ("/vi/login") pass through. No redirect based on Accept-Language:
+ *    one URL. Other locales ("/vi/login") pass through, except localized slugs (LOCALIZED_SLUGS):
+ *    "/vi/ma-qr-wifi" is rewritten to its route "/vi/wifi-qr-code", which in turn redirects to
+ *    "/vi/ma-qr-wifi". No redirect based on Accept-Language:
  *    pages stay cacheable and crawlers see what they asked for.
  * 2. Content Security Policy per surface (see src/lib/security/csp.ts). Private pages get a
  *    fresh nonce per request; Next.js reads it from the request's CSP header and puts it on its
@@ -19,9 +21,13 @@ export function proxy(request: NextRequest) {
   // Metadata images are linked as /en/opengraph-image-… (or /en/<page>/opengraph-image-… for a
   // page's own): serve them, a redirected og:image is flaky in link previews.
   const metadataImage = /\/(opengraph-image|twitter-image)[^/]*$/.test(rest);
-  if (explicit && locale === DEFAULT_LOCALE && !metadataImage) {
+  // The path as typed after the prefix ("/wifi-qr-code" or "/ma-qr-wifi"); `rest` is its route.
+  const typed = explicit ? pathname.slice(locale.length + 1) || "/" : pathname;
+  // A route slug that has a localized name ("/vi/wifi-qr-code") moves to that name.
+  const renamed = locale !== DEFAULT_LOCALE && typed !== "/" && localizePath(locale, typed) !== pathname;
+  if (explicit && !metadataImage && (locale === DEFAULT_LOCALE || renamed)) {
     const url = request.nextUrl.clone();
-    url.pathname = rest;
+    url.pathname = localizePath(locale, rest);
     return NextResponse.redirect(url, 308);
   }
 
@@ -42,8 +48,13 @@ export function proxy(request: NextRequest) {
   const init = { request: { headers: requestHeaders } };
 
   let response: NextResponse;
-  if (explicit) {
+  if (explicit && typed === rest) {
     response = NextResponse.next(init);
+  } else if (explicit) {
+    // A localized slug ("/vi/ma-qr-wifi"): serve the route it names.
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${rest}`;
+    response = NextResponse.rewrite(url, init);
   } else {
     const url = request.nextUrl.clone();
     url.pathname = pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;

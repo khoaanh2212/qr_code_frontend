@@ -2,7 +2,8 @@ import type { Messages } from "@/i18n/messages";
 
 /**
  * Public per-type landing pages ("/wifi-qr-code"): one page per QR type, each opening the
- * generator on its type. Slugs are English in every locale ("/vi/wifi-qr-code") and never
+ * generator on its type. Slugs are the English route names; a locale may show its own name in
+ * the URL (LOCALIZED_SLUGS in src/i18n/config.ts: "/vi/ma-qr-wifi"). Neither may
  * change once published: a renamed slug needs a permanent redirect.
  */
 export const TYPE_PAGES = [

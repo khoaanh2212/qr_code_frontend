@@ -396,6 +396,6 @@ describe("QrEditor and linear barcodes", () => {
     render(<QrEditor t={t} locale="vi" />);
     expect(screen.queryByRole("link", { name: t.barcodeLink })).toBeNull();
     fireEvent.click(within(await screen.findByRole("group", { name: t.typesLabel })).getByLabelText(t.types.gs1));
-    expect(screen.getByRole("link", { name: t.barcodeLink }).getAttribute("href")).toBe("/vi/barcode-generator");
+    expect(screen.getByRole("link", { name: t.barcodeLink }).getAttribute("href")).toBe("/vi/tao-ma-vach");
   });
 });

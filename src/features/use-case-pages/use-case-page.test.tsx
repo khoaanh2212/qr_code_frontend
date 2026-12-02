@@ -36,7 +36,7 @@ describe("industryPageMetadata", () => {
     const meta = await industryPageMetadata("restaurants");
     expect(meta.title).toEqual({ absolute: `${en.useCasePages.pages.restaurants.title} | ProofQR` });
     expect(meta.description).toBe(en.useCasePages.pages.restaurants.description);
-    expect(meta.alternates?.canonical).toBe("/vi/qr-codes-for-restaurants");
+    expect(meta.alternates?.canonical).toBe("/vi/ma-qr-cho-nha-hang");
     expect(meta.alternates?.languages).toMatchObject({ en: "/qr-codes-for-restaurants", "x-default": "/qr-codes-for-restaurants" });
     expect(meta.openGraph).toBeUndefined();
   });

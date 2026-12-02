@@ -21,7 +21,7 @@ describe("home sections", () => {
 
   it("leads each use case to its page in the visitor's language", () => {
     render(<UseCases t={t} locale="vi" />);
-    expect(screen.getByRole("link", { name: new RegExp(t.useCases.menus.title) }).getAttribute("href")).toBe("/vi/menu-qr-code");
+    expect(screen.getByRole("link", { name: new RegExp(t.useCases.menus.title) }).getAttribute("href")).toBe("/vi/ma-qr-menu");
     expect(screen.getAllByRole("link")).toHaveLength(6);
   });
 
