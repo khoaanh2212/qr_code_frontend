@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DEFAULT_LOCALE, LOCALES, localizePath } from "@/i18n/config";
 import { config } from "@/lib/config";
+import { TERMS_VERSION } from "@/lib/legal";
 import { QR_PAGE_PATHS } from "@/lib/qr/type-pages";
 
 /** Public pages only, one entry per locale with its alternates; private pages are never listed. */
@@ -13,8 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       LOCALES.map((l) => [l, `${config.siteUrl}${localizePath(l, path)}`]),
     );
     languages["x-default"] = `${config.siteUrl}${localizePath(DEFAULT_LOCALE, path)}`;
+    // Only the legal pages have a real date (their version); a made-up one teaches crawlers to ignore lastmod.
+    const lastModified = path === "/privacy" || path === "/terms" ? TERMS_VERSION : undefined;
     return LOCALES.map((locale) => ({
       url: `${config.siteUrl}${localizePath(locale, path)}`,
+      lastModified,
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.8,
       alternates: { languages },
