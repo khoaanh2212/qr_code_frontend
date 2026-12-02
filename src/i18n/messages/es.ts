@@ -114,7 +114,7 @@ export const es = {
   },
   home: {
     title: "Generador de códigos QR gratis",
-    description: "Crea códigos QR gratis para enlaces, Wi-Fi, contactos y mucho más.",
+    description: "Crea códigos QR gratis para enlaces, Wi-Fi, contactos, correo y SMS. Sin registro ni caducidad: descarga PNG, SVG o PDF, o mide escaneos con una cuenta gratis.",
     intro:
       "Crea códigos QR para enlaces, texto, Wi-Fi, contactos, correo electrónico, SMS y números de teléfono. Sin necesidad de cuenta.",
     promises: {

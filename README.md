@@ -158,7 +158,8 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
    Structured data (JSON-LD) done: `FAQPage` on every per-type page and the home FAQ,
    `Organization` and `WebSite` on the home page, emitted by `src/components/json-ld.tsx` (the one
    sanctioned `dangerouslySetInnerHTML`: catalog and config data only, `<`, `>`, `&` escaped).
-   Later, once Search Console has data: localized slugs, a longer home page description.
+   The home page meta description is 120-160 characters in every language (a test checks it).
+   Later, once Search Console has data: localized slugs.
 5. ~~Google login~~ Done (backend items 18-21): "Continue with Google" on login and sign-up
    (`src/features/auth/google.tsx`, a link to the API, shown when `NEXT_PUBLIC_GOOGLE_LOGIN=true`),
    the failed-login message, and login methods on `/app/account/security` (password set or not,

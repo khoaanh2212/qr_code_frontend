@@ -24,4 +24,11 @@ describe("messages", async () => {
       expect(placeholders(value as string), key).toEqual(placeholders(en.get(key) as string));
     }
   });
+
+  // Search results show about 155 characters; shorter wastes the snippet, longer gets cut.
+  it.each(LOCALES)("%s home description fits a search snippet", async (locale) => {
+    const { length } = (await loadMessages(locale)).home.description;
+    expect(length).toBeGreaterThanOrEqual(120);
+    expect(length).toBeLessThanOrEqual(160);
+  });
 });
