@@ -29,12 +29,12 @@ export default async function MarketingLayout({ children }: LayoutProps<"/[lang]
   return (
     <RootDocument locale={locale} googleConnected={{ message: t.auth.googleConnected, dismiss: t.auth.noticeDismiss }}>
       <CookieNotice t={t.legal.cookies} locale={locale} />
-      <header className="sticky top-0 z-30 border-b border-border bg-header shadow-sm">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <header className="site-header sticky top-0 z-30 border-b border-border bg-header shadow-sm">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 py-3">
           <Link href={localizePath(locale, "/")} className="inline-flex min-h-11 items-center">
             <Logo />
           </Link>
-          <div className="flex shrink-0 items-center gap-2 text-sm whitespace-nowrap sm:gap-4">
+          <div className="flex shrink-0 items-center gap-1 text-sm whitespace-nowrap sm:gap-4">
             {/* On narrow screens the footer carries it: the header row keeps the logo in view. */}
             <Link href={localizePath(locale, "/pricing")} className="hidden min-h-11 items-center px-1 sm:inline-flex">
               {t.nav.pricing}

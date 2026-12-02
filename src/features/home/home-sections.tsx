@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
+import { HeroArt } from "./hero-art";
 
 type T = Messages["home"];
 
@@ -12,7 +13,10 @@ type T = Messages["home"];
  * search engines read it, and no section fetches anything.
  */
 
-/** The generator on a dark band, the page's title above it, three promises under it. */
+/**
+ * The generator on the Navy band over its cover art, the page's title above it, three promises
+ * under it. The site header sits on the same band until the page scrolls (globals.css, #home-hero).
+ */
 export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
   const promises: [LucideIcon, string][] = [
     [InfinityIcon, t.promises.forever],
@@ -20,16 +24,19 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
     [Download, t.promises.formats],
   ];
   return (
-    <section aria-labelledby="home-title" className="-mt-8 mx-[calc(50%-50vw)] bg-navy text-white sm:-mt-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-12">
+    <section id="home-hero" aria-labelledby="home-title" className="relative -mt-8 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white sm:-mt-10">
+      <HeroArt />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-14">
         <header className="flex flex-col items-center gap-3 text-center">
-          <h1 id="home-title" className="text-sm font-bold tracking-widest text-[#38bdf8] uppercase">
+          <h1 id="home-title" className="text-xl font-bold tracking-wide text-[#38bdf8] uppercase sm:text-2xl">
             {t.title}
           </h1>
           <p className="max-w-2xl text-lg text-pretty">{t.intro}</p>
         </header>
-        {/* The whole generator on a light card, as on the reference: its type row and preview never sit on the dark band. */}
-        <div className="rounded-xl bg-background p-4 text-foreground sm:p-6">{children}</div>
+        {/* The whole generator on a light card in a translucent frame, as on the reference: its type row and preview never sit on the dark band. */}
+        <div className="rounded-2xl bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur-sm">
+          <div className="rounded-xl bg-background p-4 text-foreground sm:p-6">{children}</div>
+        </div>
         <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3 pt-2">
           {promises.map(([Icon, text]) => (
             <li key={text} className="flex items-center gap-2 text-sm font-medium">
