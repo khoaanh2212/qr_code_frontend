@@ -4,7 +4,8 @@ import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
 import { hostedPagePath, type HostedPageType } from "@/lib/qr/type-pages";
 import { SITE_NAME } from "@/lib/site";
-import { TypeGuide } from "./type-guide";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd, TypeGuide } from "./type-guide";
 import { TypeLinks } from "./type-links";
 
 /**
@@ -31,6 +32,7 @@ export async function HostedPage({ page }: { page: HostedPageType }) {
   const words = t.pages.types[page];
   return (
     <div className="flex flex-col gap-12">
+      <JsonLd data={breadcrumbJsonLd(locale, hostedPagePath(page), text.linkLabel)} />
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold tracking-tight text-balance">{text.title}</h1>

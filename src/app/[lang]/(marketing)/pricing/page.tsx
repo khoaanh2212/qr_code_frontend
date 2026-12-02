@@ -4,6 +4,10 @@ import { EnterpriseBanner, PricingFaq } from "@/features/pricing/pricing-extras"
 import { PricingPlans } from "@/features/pricing/pricing-plans";
 import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
+import { JsonLd } from "@/components/json-ld";
+import { pricingJsonLd } from "@/features/pricing/pricing-json-ld";
+import { localizePath } from "@/i18n/config";
+import { config } from "@/lib/config";
 import { SITE_NAME } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +30,8 @@ export default async function PricingPage() {
   const plans = await loadPlans();
   return (
     <div className="flex flex-col gap-16">
+      {/* Only with the prices in the HTML: offers must match what the page shows. */}
+      {plans?.length ? <JsonLd data={pricingJsonLd(plans, t.names, t.free.title, `${config.siteUrl}${localizePath(locale, "/pricing")}`)} /> : null}
       <div className="flex flex-col gap-10">
         <header className="flex flex-col items-center gap-2 text-center">
           <h1 className="text-4xl font-semibold tracking-tight text-balance">{t.title}</h1>
