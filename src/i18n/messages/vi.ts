@@ -823,7 +823,7 @@ export const vi = {
       url: "Website",
       text: "Văn bản",
       wifi: "Wi-Fi",
-      vcard: "Danh thiếp",
+      vcard: "Danh thiếp vCard",
       email: "Email",
       sms: "SMS",
       phone: "Điện thoại",

@@ -830,7 +830,7 @@ export const en = {
       url: "Website",
       text: "Text",
       wifi: "Wi-Fi",
-      vcard: "Contact",
+      vcard: "vCard",
       email: "Email",
       sms: "SMS",
       phone: "Phone",

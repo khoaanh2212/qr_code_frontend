@@ -823,7 +823,7 @@ export const pt = {
       url: "Site",
       text: "Texto",
       wifi: "Wi-Fi",
-      vcard: "Contato",
+      vcard: "vCard",
       email: "E-mail",
       sms: "SMS",
       phone: "Telefone",

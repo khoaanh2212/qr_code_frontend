@@ -14,6 +14,11 @@ describe("TypePicker", () => {
     expect(screen.getByRole("radio", { name: "Product (GS1)" })).toBeTruthy();
   });
 
+  it("names the static vCard type \"vCard\"", () => {
+    render(<TypePicker t={en.generator} types={[{ type: "vcard", fields: [] }]} value="vcard" onChange={() => {}} />);
+    expect(screen.getByRole("radio", { name: "vCard" })).toBeTruthy();
+  });
+
   it("labels every GS1 field in every language", async () => {
     for (const locale of LOCALES) {
       const t = (await loadMessages(locale)).generator;
