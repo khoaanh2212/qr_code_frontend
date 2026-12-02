@@ -171,7 +171,7 @@ describe("QrEditor", () => {
         frameText: "",
         frameColor: "",
         gradient: "",
-        fg2: "#0f766e",
+        fg2: "#0b72d9",
         gradientAngle: 0,
         transparent: false,
         logoIcon: "",

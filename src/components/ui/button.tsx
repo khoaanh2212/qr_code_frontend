@@ -5,8 +5,8 @@ type Variant = "primary" | "secondary" | "danger";
 const base =
   "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-opacity duration-150 disabled:cursor-not-allowed disabled:opacity-40";
 const variants: Record<Variant, string> = {
-  // DESIGN.md: one Signal Teal button per area, 48px tall.
-  primary: "min-h-12 bg-accent px-4 text-accent-foreground hover:opacity-90",
+  // DESIGN.md: one Signal Blue button per area, 48px tall.
+  primary: "min-h-12 bg-accent px-4 text-accent-foreground hover:bg-accent-strong",
   secondary: "min-h-11 border border-control bg-surface px-3 text-sm font-medium hover:bg-foreground/5",
   // Irreversible actions only (deleting the account), never next to a primary button.
   danger: "min-h-12 bg-danger px-4 text-on-danger hover:opacity-90",

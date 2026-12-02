@@ -68,7 +68,7 @@ trial ends. This product commits to the opposite, and says so:
 
 - Name: **ProofQR** (chosen 2026-11-23). "Proof" as in a print proof: what you see is exactly what
   prints, and nothing is hidden. Same in every language; one word, capital P and QR.
-- Mark: a QR finder pattern with a Signal Teal centre inside four crop marks (DESIGN.md, "Brand
+- Mark: a QR finder pattern with a Signal Blue centre inside four crop marks (DESIGN.md, "Brand
   mark"). No robot, mascot or "AI" framing: the product has no AI features, and the name must
   not promise any. Do not invent a slogan; the promise lines in PRODUCT.md are the copy.
 - Copy is plain and direct, and says what is true: what the code contains, whether it is static or

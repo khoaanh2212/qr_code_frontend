@@ -215,7 +215,7 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
         href={`${localizePath(locale, "/app/account/plan")}?buy=${name}&period=${period}`}
         // Three cards, one action: the plan's name tells the links apart.
         aria-describedby={ids.title}
-        className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90"
+        className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong"
       >
         {t.cta}
       </Link>

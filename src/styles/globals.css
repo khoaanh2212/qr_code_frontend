@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Warm neutrals with one teal accent; the QR preview itself is the visual focus,
+ * Design tokens. Warm neutrals with one azure accent; the QR preview itself is the visual focus,
  * so the chrome stays quiet. Every color used by components comes from here.
  */
 :root {
@@ -17,10 +17,14 @@
   /* Form controls need 3:1 against their surface (WCAG 1.4.11). */
   --control-border: #78716c;
   --surface: #ffffff;
-  --accent: #0f766e;
+  --accent: #0b72d9;
   --accent-foreground: #ffffff;
-  --accent-soft: #e6f4f1;
-  --header: #e7f0ee;
+  /* Hover on accent fills (white text 6.6:1; opacity would drop it below 4.5:1) and the footer band. */
+  --accent-strong: #095cb0;
+  --accent-soft: #e8f1fb;
+  /* The home hero band, after the reference's deep blue. */
+  --navy: #0b3a6e;
+  --header: #e8eff7;
   --danger: #b91c1c;
   --on-danger: #ffffff;
   --warning: #92400e;
@@ -35,7 +39,9 @@
   --color-surface: var(--surface);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-navy: var(--navy);
   --color-header: var(--header);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);

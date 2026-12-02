@@ -307,7 +307,7 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     Then the scans of a period: last 7, 30 (the default) or 90 days or a custom span of up to 366
     days, grouped by day, week (from Monday) or month. Grouping happens in the browser from the
     API's days (`insights/range.ts`), so it asks the API for nothing; a group's unique count is
-    the sum of its days'. A stacked bar chart (unique in Signal Teal, repeated in its tint, with
+    the sum of its days'. A stacked bar chart (unique in Signal Blue, repeated in its tint, with
     a legend and a table behind it) and ranked lists: countries, cities, devices, operating
     systems, browsers. Cities (backend PLAN item 56) show under their country's name, since
     names repeat across countries; the list is left out while the API reports none (it needs
@@ -514,7 +514,7 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
 40. ~~Pricing page after qr-code-generator.com~~ Done (user's decision, 2026-12-01; DESIGN.md "The
     Pricing Exception"): plan cards with a tinted header block (name in capitals, tagline, the
     starter's yearly/monthly switch), the month's share of the price leading with the amount billed
-    under it, a saving pill, a Signal Teal button on every plan, limits as value boxes, then the
+    under it, a saving pill, a Signal Blue button on every plan, limits as value boxes, then the
     free plan, an Enterprise band that opens an email to `SALES_EMAIL` (a placeholder in
     `src/lib/site.ts`, like `PRIVACY_EMAIL`), and seven billing questions that follow the backend's
     rules (prepaid, manual renewal with reminders, back to free at the end, another plan only after
@@ -523,7 +523,7 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     "The Home Exception", `src/features/home`): the generator on a full-width Ink band under a small
     capital title, three promises that are true today (no user counts or customer logos: there are
     none), six print ideas that lead to their per-type pages (a sideways row on phones), the basics
-    for newcomers, and a Signal Teal band to sign up. Part 2: the three steps, the types grid and the
+    for newcomers, and a Signal Blue band to sign up. Part 2: the three steps, the types grid and the
     grouped questions.
 42. ~~Home page after qr-code-generator.com, part 2~~ Done: the three steps, a grid of every
     per-type page (free static codes, then the hosted pages, with their icons) in place of the

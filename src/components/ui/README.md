@@ -2,7 +2,7 @@
 
 Design-system pieces of the customer app. They know nothing about QR codes, the API or messages:
 every visible string comes in through props (from `src/i18n/messages`), so they work in all six
-languages. Tokens and rules come from `DESIGN.md` (Signal Teal as the only accent, Control Edge
+languages. Tokens and rules come from `DESIGN.md` (Signal Blue as the only accent, Control Edge
 borders on anything interactive, 44px targets, shadows only on floating layers).
 
 Feature code lives in `src/features/<feature>` and composes these; see

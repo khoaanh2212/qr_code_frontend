@@ -412,7 +412,7 @@ export function Checkout({
           <button
             type="submit"
             aria-disabled={busy || undefined}
-            className="inline-flex min-h-12 w-fit items-center justify-center rounded-md bg-accent px-5 font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90 aria-disabled:cursor-wait aria-disabled:opacity-60"
+            className="inline-flex min-h-12 w-fit items-center justify-center rounded-md bg-accent px-5 font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong aria-disabled:cursor-wait aria-disabled:opacity-60"
           >
             {busy ? t.paying : t.pay}
           </button>

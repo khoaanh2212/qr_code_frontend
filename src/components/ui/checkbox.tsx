@@ -11,7 +11,7 @@ export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" |
 };
 
 /**
- * A native checkbox (Signal Teal through `accent-color`) inside a 44px label, so the whole area is
+ * A native checkbox (Signal Blue through `accent-color`) inside a 44px label, so the whole area is
  * the target on phones.
  */
 export function Checkbox({ label, hideLabel = false, indeterminate = false, className = "", ...props }: CheckboxProps) {

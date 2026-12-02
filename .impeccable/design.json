@@ -4,25 +4,25 @@
   "title": "Design System: ProofQR",
   "extensions": {
     "colorMeta": {
-      "signal-teal": {
+      "signal-blue": {
         "role": "primary",
-        "displayName": "Signal Teal",
-        "canonical": "#0f766e",
+        "displayName": "Signal Blue",
+        "canonical": "#0b72d9",
         "tonalRamp": [
-          "#042f2e",
-          "#134e4a",
-          "#115e59",
-          "#0f766e",
-          "#0d9488",
-          "#2dd4bf",
-          "#99f6e4",
-          "#f0fdfa"
+          "#082f56",
+          "#0a4a8a",
+          "#095cb0",
+          "#0b72d9",
+          "#4ea8f2",
+          "#38bdf8",
+          "#b9d9f6",
+          "#eef6fd"
         ]
       },
-      "signal-teal-dark": {
+      "signal-blue-dark": {
         "role": "primary",
-        "displayName": "Signal Teal (dark theme)",
-        "canonical": "#2dd4bf"
+        "displayName": "Signal Blue (dark theme)",
+        "canonical": "#38bdf8"
       },
       "on-signal": {
         "role": "primary",
@@ -32,7 +32,7 @@
       "signal-wash": {
         "role": "primary",
         "displayName": "Signal Wash",
-        "canonical": "#e6f4f1"
+        "canonical": "#e8f1fb"
       },
       "paper": {
         "role": "neutral",
@@ -57,7 +57,7 @@
       "masthead": {
         "role": "neutral",
         "displayName": "Masthead",
-        "canonical": "#e7f0ee"
+        "canonical": "#e8eff7"
       },
       "ink": {
         "role": "neutral",
@@ -162,7 +162,7 @@
       "refersTo": "button-primary",
       "description": "The one primary action of an area, here the download.",
       "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>Download PNG</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:6px;background:var(--accent,#0f766e);color:var(--accent-foreground,#fff);font-weight:600;font-size:1rem;cursor:pointer;transition:opacity 150ms}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#0f766e);outline-offset:2px}.ds-btn-primary:disabled{opacity:.4;cursor:not-allowed}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:6px;background:var(--accent,#0b72d9);color:var(--accent-foreground,#fff);font-weight:600;font-size:1rem;cursor:pointer;transition:opacity 150ms}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#0b72d9);outline-offset:2px}.ds-btn-primary:disabled{opacity:.4;cursor:not-allowed}"
     },
     {
       "name": "Secondary Button",
@@ -170,7 +170,7 @@
       "refersTo": "button-secondary",
       "description": "Retry, remove logo, upload logo.",
       "html": "<button class=\"ds-btn-secondary\">Try again</button>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--control-border,#78716c);border-radius:6px;background:var(--surface,#fff);color:var(--foreground,#1c1917);font-size:.875rem;font-weight:500;cursor:pointer;transition:background 150ms}.ds-btn-secondary:hover{background:color-mix(in srgb,var(--foreground,#1c1917) 5%,var(--surface,#fff))}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent,#0f766e);outline-offset:2px}"
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--control-border,#78716c);border-radius:6px;background:var(--surface,#fff);color:var(--foreground,#1c1917);font-size:.875rem;font-weight:500;cursor:pointer;transition:background 150ms}.ds-btn-secondary:hover{background:color-mix(in srgb,var(--foreground,#1c1917) 5%,var(--surface,#fff))}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent,#0b72d9);outline-offset:2px}"
     },
     {
       "name": "Text Field",
@@ -178,15 +178,15 @@
       "refersTo": "input",
       "description": "Label, input, help caption; error caption replaces nothing, it adds below.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Website address <span class=\"ds-req\">*</span></span><input class=\"ds-input\" value=\"https://example.com/menu\"><span class=\"ds-field-help\">Starts with https:// or http://.</span></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;max-width:28rem}.ds-field-label{font-size:.875rem;font-weight:500;color:var(--foreground,#1c1917)}.ds-req{color:var(--danger,#b91c1c)}.ds-input{min-height:44px;padding:8px 12px;border:1px solid var(--control-border,#78716c);border-radius:6px;background:var(--surface,#fff);color:var(--foreground,#1c1917);font-size:1rem;caret-color:var(--accent,#0f766e)}.ds-input:focus-visible{outline:2px solid var(--accent,#0f766e);outline-offset:2px}.ds-input[aria-invalid=true]{border-color:var(--danger,#b91c1c)}.ds-field-help{font-size:.75rem;color:var(--muted,#57534e)}"
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;max-width:28rem}.ds-field-label{font-size:.875rem;font-weight:500;color:var(--foreground,#1c1917)}.ds-req{color:var(--danger,#b91c1c)}.ds-input{min-height:44px;padding:8px 12px;border:1px solid var(--control-border,#78716c);border-radius:6px;background:var(--surface,#fff);color:var(--foreground,#1c1917);font-size:1rem;caret-color:var(--accent,#0b72d9)}.ds-input:focus-visible{outline:2px solid var(--accent,#0b72d9);outline-offset:2px}.ds-input[aria-invalid=true]{border-color:var(--danger,#b91c1c)}.ds-field-help{font-size:.75rem;color:var(--muted,#57534e)}"
     },
     {
       "name": "Type Tile",
       "kind": "chip",
       "refersTo": "type-tile-selected",
-      "description": "QR type radio: icon above label; selected has teal border and wash.",
+      "description": "QR type radio: icon above label; selected has blue border and wash.",
       "html": "<div class=\"ds-tiles\"><label class=\"ds-tile is-on\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>Website</label><label class=\"ds-tile\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/></svg>Wi-Fi</label></div>",
-      "css": ".ds-tiles{display:flex;gap:8px}.ds-tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:5.25rem;padding:12px 8px;border:1px solid var(--border,#d6d3d1);border-radius:8px;background:var(--surface,#fff);color:var(--muted,#57534e);font-size:.875rem;font-weight:500;cursor:pointer;transition:border-color 150ms,color 150ms}.ds-tile:hover{border-color:color-mix(in srgb,var(--foreground,#1c1917) 40%,transparent);color:var(--foreground,#1c1917)}.ds-tile.is-on{border-color:var(--accent,#0f766e);background:var(--accent-soft,#e6f4f1);color:var(--foreground,#1c1917)}"
+      "css": ".ds-tiles{display:flex;gap:8px}.ds-tile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:5.25rem;padding:12px 8px;border:1px solid var(--border,#d6d3d1);border-radius:8px;background:var(--surface,#fff);color:var(--muted,#57534e);font-size:.875rem;font-weight:500;cursor:pointer;transition:border-color 150ms,color 150ms}.ds-tile:hover{border-color:color-mix(in srgb,var(--foreground,#1c1917) 40%,transparent);color:var(--foreground,#1c1917)}.ds-tile.is-on{border-color:var(--accent,#0b72d9);background:var(--accent-soft,#e8f1fb);color:var(--foreground,#1c1917)}"
     },
     {
       "name": "Format Toggle",
@@ -200,9 +200,9 @@
       "name": "Masthead",
       "kind": "nav",
       "refersTo": "masthead",
-      "description": "Teal-tinted header band; 44px targets.",
+      "description": "Blue-tinted header band; 44px targets.",
       "html": "<header class=\"ds-mast\"><span class=\"ds-mast-name\">QR Code Generator</span><nav class=\"ds-mast-nav\"><a href=\"#\">English</a><a href=\"#\">Log in</a><a href=\"#\">Sign up</a></nav></header>",
-      "css": ".ds-mast{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--header,#e7f0ee);border-bottom:1px solid var(--border,#d6d3d1)}.ds-mast-name{font-weight:600;color:var(--foreground,#1c1917)}.ds-mast-nav{display:flex;gap:16px}.ds-mast-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--foreground,#1c1917);font-size:.875rem;text-decoration:none}.ds-mast-nav a:hover{text-decoration:underline;text-underline-offset:.2em}.ds-mast-nav a:focus-visible{outline:2px solid var(--accent,#0f766e);outline-offset:2px}"
+      "css": ".ds-mast{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--header,#e8eff7);border-bottom:1px solid var(--border,#d6d3d1)}.ds-mast-name{font-weight:600;color:var(--foreground,#1c1917)}.ds-mast-nav{display:flex;gap:16px}.ds-mast-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--foreground,#1c1917);font-size:.875rem;text-decoration:none}.ds-mast-nav a:hover{text-decoration:underline;text-underline-offset:.2em}.ds-mast-nav a:focus-visible{outline:2px solid var(--accent,#0b72d9);outline-offset:2px}"
     },
     {
       "name": "Print Proof",
@@ -216,8 +216,8 @@
       "name": "Brand Mark",
       "kind": "custom",
       "refersTo": "brand-mark",
-      "description": "Finder pattern with a teal centre inside four crop marks; ink follows currentColor.",
-      "html": "<span class=\"ds-logo\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.5 10.5h27v27h-27z M14.36 14.36v19.28h19.28V14.36z\"/><rect x=\"18.21\" y=\"18.21\" width=\"11.58\" height=\"11.58\" fill=\"var(--accent,#0f766e)\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" d=\"M3 11V3h8 M45 11V3h-8 M3 37v8h8 M45 37v8h-8\"/></svg>ProofQR</span>",
+      "description": "Finder pattern with a blue centre inside four crop marks; ink follows currentColor.",
+      "html": "<span class=\"ds-logo\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.5 10.5h27v27h-27z M14.36 14.36v19.28h19.28V14.36z\"/><rect x=\"18.21\" y=\"18.21\" width=\"11.58\" height=\"11.58\" fill=\"var(--accent,#0b72d9)\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"square\" d=\"M3 11V3h8 M45 11V3h-8 M3 37v8h8 M45 37v8h-8\"/></svg>ProofQR</span>",
       "css": ".ds-logo{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-0.025em;color:var(--foreground,#1c1917);font-size:1.125rem}.ds-logo svg{width:24px;height:24px}"
     }
   ],
@@ -225,7 +225,7 @@
     "northStar": "The Print Proof",
     "overview": "Everything this product makes ends up printed: on a menu, a table tent, a shop window, a business card. The interface is the proof sheet that comes before the print run. A proof is trusted because it is exact: it shows precisely what will be printed, its size and format, and it never shows something that will not come out right. That is the standard every screen is held to.\n\nThe voice is assured and professional. Calm warm paper instead of cold grey, deep ink for text, one signal color for action and readiness, precise numbers in a monospaced spec line. Controls are the standard ones of the web, drawn firmly: clear borders, generous touch targets, unmistakable states. Personality lives in exact details, never in decoration: the crop marks around the preview, the spec line under it, a themed caret and text selection. The visual world rejects the free-tool category look outright: no ad banners, pop-ups, blinking upgrade buttons or fake countdowns, and no decorative purple gradients, glassmorphism or neon glow.",
     "keyCharacteristics": [
-      "Warm paper ground, deep ink text, one signal teal for action and state.",
+      "Warm paper ground, deep ink text, one signal blue for action and state.",
       "Standard web controls, firm borders (3:1 or better), 44 px touch targets on phones.",
       "Flat surfaces separated by rules and tone; shadows only for what floats above content.",
       "A proof frame with crop marks whose color carries the state of what it holds.",
@@ -234,7 +234,7 @@
     "rules": [
       {
         "name": "The One Signal Rule",
-        "body": "Signal Teal is the only accent. It marks the primary action of an area and state, never decoration; there is at most one teal button in view per area.",
+        "body": "Signal Blue is the only accent. It marks the primary action of an area and state, never decoration; there is at most one blue button in view per area.",
         "section": "colors"
       },
       {
@@ -264,7 +264,7 @@
       }
     ],
     "dos": [
-      "Do keep Signal Teal for the primary action and for state; one teal button per area.",
+      "Do keep Signal Blue for the primary action and for state; one blue button per area.",
       "Do outline every control with Control Edge (`#78716c` / `#8a837c`) and every structure with Rule.",
       "Do make touch targets at least 44px tall on phones.",
       "Do set measured values (sizes, hex colors, codes) in Geist Mono with tabular numerals.",

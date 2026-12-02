@@ -83,7 +83,7 @@ export function NotFoundContent() {
  * A file cabinet of print proofs: two drawers closed, the third pulled open with its label
  * reading 404 and an empty proof standing in it (crop marks, a dashed place where the code
  * should be). DESIGN.md never shows a code that cannot scan, so the 404 is the code's absence.
- * Structure in Rule, what would respond in Control Edge; no teal, which is for actions.
+ * Structure in Rule, what would respond in Control Edge; no blue, which is for actions.
  */
 /** Top edges of the two closed drawers (each 72 tall, 12 apart). */
 const CLOSED_DRAWERS_Y = [28, 112] as const;
