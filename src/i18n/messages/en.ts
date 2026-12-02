@@ -402,6 +402,117 @@ export const en = {
       },
     },
   },
+  /**
+   * Industry pages (src/lib/qr/use-case-pages.ts): ideaN is the page USE_CASE_PAGES' ideas[N-1]
+   * links to. The guide words have the type pages' shape (TypeGuide); "[anchor](/path)" in an
+   * answer becomes a link.
+   */
+  useCasePages: {
+    title: "QR codes by industry",
+    ideasTitle: "Codes that work for you",
+    cta: "Make a QR code now",
+    pages: {
+      restaurants: {
+        linkLabel: "QR codes for restaurants",
+        title: "QR codes for restaurants, cafés and bars",
+        description:
+          "QR codes for restaurants: a menu you can update tonight, Wi-Fi without spelling out the password, and ratings and feedback from your guests. Start free.",
+        intro:
+          "A code on the table does more than show the menu. Guests join your Wi-Fi, read today's dishes and tell you how the meal went, all from their phone.",
+        idea1Title: "Menu",
+        idea1Text: "Dishes, prices and photos on a mobile page, or your PDF menu. Change a price and every table sees it.",
+        idea2Title: "Guest Wi-Fi",
+        idea2Text: "Guests scan and join your network, with no password to spell out. Free, with no account.",
+        idea3Title: "Ratings",
+        idea3Text: "One question, a 1 to 5 answer in a tap: the meal, the service, the cleanliness. Watch the average live.",
+        idea4Title: "Feedback",
+        idea4Text: "A rating and a comment while guests are still at the table, so you hear it first rather than in a public review.",
+        howToTitle: "How to set up QR codes in a restaurant",
+        step1: "Start with the menu: create a free account and build it as a page, or upload the PDF you already have.",
+        step2: "Add a Wi-Fi code to the same table card, and a rating or feedback code to the bill folder or the exit.",
+        step3: "Download each code as SVG for print, in your colors and with your logo, and test it with two phones before printing.",
+        detailTitle: "Print once, update often",
+        detail1:
+          "Menu, rating and feedback codes point to a short link we host, so you can change dishes, prices or the question without reprinting the table cards.",
+        detail2:
+          "Print codes at least 3 cm wide on table cards and laminate them with a matte finish: grease, creases and glare are the usual reasons a code fails to scan in a dining room.",
+        q1: "Do guests need an app?",
+        a1: "No. The phone's camera reads the code and the page opens in the browser.",
+        q2: "Is the Wi-Fi code safe?",
+        a2: "It holds your network name and password, the same as writing them on a card. Give it a guest network, separate from the one your till uses.",
+        q3: "Can I change the menu after printing?",
+        a3: "Yes. A [menu QR code](/menu-qr-code) opens a page you edit any time; the printed code stays the same.",
+        q4: "What does it cost?",
+        a4: "Static codes such as Wi-Fi are free, with no account. Menu, rating and feedback pages need a free account; see [pricing](/pricing) for more codes and scans.",
+      },
+      retail: {
+        linkLabel: "QR codes for retail",
+        title: "QR codes for retail shops and product packaging",
+        description:
+          "QR codes for shops and products: barcodes for your labels, how-to videos on the box, coupons at the till and your opening hours in the window. Start free.",
+        intro:
+          "From the shelf to the shop window, a code turns printed space into something customers can use: a video that explains the product, an offer, or the hours you are open.",
+        idea1Title: "Product barcodes",
+        idea1Text: "EAN-13 and UPC-A for retail labels, GS1-128 for cartons. The check digit is computed for you.",
+        idea2Title: "How-to videos",
+        idea2Text: "A YouTube or Vimeo video on a mobile page, printed on the box or the manual. Swap the video any time.",
+        idea3Title: "Coupons",
+        idea3Text: "Your offer, a code to copy and an end date. After the last day the page says the offer has ended.",
+        idea4Title: "Shop window",
+        idea4Text: "Opening hours, address, phone and website on one page, readable even when the shop is closed.",
+        howToTitle: "How to use QR codes in a shop",
+        step1: "Pick the job: a barcode for the label, a video for the box, a coupon for the till or your details for the window.",
+        step2: "Create the code. Barcodes need no account; video, coupon and business pages need a free account.",
+        step3: "Download it as SVG for print and test it where it will hang: through the glass, on the shelf, under the shop lights.",
+        detailTitle: "Barcodes and QR codes do different jobs",
+        detail1:
+          "A retail barcode (EAN-13 or UPC-A) is read by the till and carries the number registered for your product with GS1. A QR code is read by the customer's phone and opens a page. Many packs carry both.",
+        detail2:
+          "Behind a window, glare is the enemy: print the code larger, on a matte sticker, at eye height, and test it from the sidewalk in daylight.",
+        q1: "Do I need GS1 numbers for barcodes?",
+        a1: "To sell through retailers, yes: the EAN or UPC number comes from your GS1 membership. The [barcode generator](/barcode-generator) draws the barcode for the number you have.",
+        q2: "Can I change the video or the offer after printing?",
+        a2: "Yes. The [video](/video-qr-code) and [coupon](/coupon-qr-code) pages can be edited any time; the printed code stays the same.",
+        q3: "Can I see whether customers scan the code?",
+        a3: "Yes. Codes made with a free account count every scan by day, country and device.",
+        q4: "Which file format should I print?",
+        a4: "SVG for packaging and signs: it stays sharp at any size. PNG is fine for screens and small prints.",
+      },
+      realEstate: {
+        linkLabel: "QR codes for real estate",
+        title: "QR codes for real estate agents and listings",
+        description:
+          "QR codes for property listings: photos, a video tour, the brochure and your contact details, one scan from a sign or a flyer. Update as the listing changes.",
+        intro:
+          "A for-sale sign has room for a price and a phone number. A code adds the rest: the photos, a tour, the floor plan and a way to save your number.",
+        idea1Title: "Photo gallery",
+        idea1Text: "Up to 20 photos of the property with captions, in a mobile gallery. Swap them when the listing changes.",
+        idea2Title: "Video tour",
+        idea2Text: "Your YouTube or Vimeo walk-through on a mobile page, one scan from the sign outside.",
+        idea3Title: "Agent business card",
+        idea3Text: "Your photo, phones and email, with a Save contact button, on every sign and flyer.",
+        idea4Title: "Brochure and floor plan",
+        idea4Text: "The full brochure as a PDF. Upload a new version after a price change; the code stays the same.",
+        howToTitle: "How to use QR codes for a listing",
+        step1: "Create a free account and make the listing's page: a gallery, a video tour or the brochure as a PDF.",
+        step2: "Add your business card code, so a buyer who likes the place can save your number in one tap.",
+        step3: "Download it as SVG and print it large on the sign: people scan from the street, not from arm's length.",
+        detailTitle: "One sign, many listings",
+        detail1:
+          "The code points to a short link we host. When the property sells, update the page behind it for the next listing and reuse the sign.",
+        detail2:
+          "On a sign scanned from 3 m away, print the code at least 30 cm wide: about a tenth of the scanning distance is a good rule.",
+        q1: "Can I reuse a sign for the next property?",
+        a1: "Yes. Edit the page behind the code with the new property's photos and details; the printed code stays the same.",
+        q2: "Can I see how many people scanned the sign?",
+        a2: "Yes. Each scan is counted by day, country and device. Give each sign or flyer its own code to compare them.",
+        q3: "Do buyers need an app?",
+        a3: "No. The phone's camera reads the code and the page opens in the browser.",
+        q4: "Can I add my agency's logo?",
+        a4: "Yes. Every code can carry your colors and logo; the preview warns if the code stops being scannable.",
+      },
+    },
+  },
   hostedPages: {
     pages: {
       pdf: {
