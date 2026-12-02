@@ -85,18 +85,20 @@ export function QrEditor({
   if (state.kind === "loading") return <EditorSkeleton label={t.loading} />;
   if (state.kind === "error" || state.catalog.types.length === 0) {
     return (
-      <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-border bg-surface p-6">
-        <p className="font-medium">{t.errors.loadTypes}</p>
-        {state.kind === "error" && <p className="text-sm text-muted">{errorText(state.error, t)}</p>}
-        <button
-          type="button"
-          onClick={reload}
-          className="inline-flex items-center gap-2 rounded-md border border-control px-3 py-2 text-sm font-medium hover:bg-foreground/5"
-        >
-          <RotateCw aria-hidden="true" className="size-4" />
-          {t.errors.retry}
-        </button>
-      </div>
+      <GeneratorFrame>
+        <div role="alert" className="flex flex-col items-start gap-3">
+          <p className="font-medium">{t.errors.loadTypes}</p>
+          {state.kind === "error" && <p className="text-sm text-muted">{errorText(state.error, t)}</p>}
+          <button
+            type="button"
+            onClick={reload}
+            className="inline-flex items-center gap-2 rounded-md border border-control px-3 py-2 text-sm font-medium hover:bg-foreground/5"
+          >
+            <RotateCw aria-hidden="true" className="size-4" />
+            {t.errors.retry}
+          </button>
+        </div>
+      </GeneratorFrame>
     );
   }
   return <Editor t={t} templates={templates} types={state.catalog.types} initialType={initialType} locale={locale} />;
@@ -259,97 +261,96 @@ function Editor({
     if (isSignedIn()) window.location.assign(localizePath(locale, "/app/codes/new"));
     else setAsking(true);
   }, [qrType.type, data, design, locale]);
-  if (asking) {
-    return (
-      <SignupPrompt
-        t={t.signupPrompt}
-        locale={locale}
-        src={preview.src}
-        destination={handoffOf(qrType.type, data, design).url}
-        onBack={() => {
-          // Not now: the next "New code" in this tab must not make this code by itself.
-          clearHandoff();
-          backFromPrompt.current = true;
-          setAsking(false);
-        }}
-      />
-    );
-  }
-
+  // The generator in a blue frame with the type tabs on it, the work on a white card below, as on
+  // qr-code-generator.com. The sign-up prompt takes the card (and hides the tabs) after Download.
   return (
-    // After qr-code-generator.com's home: the type row, then a Content card and a Design card
-    // (each collapses) beside the preview. Siblings, not cards inside a card.
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
-      <div className="min-w-0 lg:col-span-2">
-        <TypePickerMemo t={t} types={types} value={qrType.type} onChange={pickType} />
-      </div>
-      <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
-        <ContentFields
-          t={t}
-          qrType={qrType}
-          data={data}
-          errors={fieldErrors}
-          placeholders={placeholders}
-          onChange={setField}
-          onBlur={(name) => {
-            if (URL_FIELDS.has(name)) {
-              const value = data[name] ?? "";
-              const normalized = normalizeUrlInput(value);
-              if (normalized !== value) setField(name, normalized);
-            }
-            setTouched((prev) => ({ ...prev, [`${qrType.type}.${name}`]: true }));
+    <GeneratorFrame strip={asking ? undefined : <TypePickerMemo t={t} types={types} value={qrType.type} onChange={pickType} />}>
+      {asking ? (
+        <SignupPrompt
+          t={t.signupPrompt}
+          locale={locale}
+          src={preview.src}
+          destination={handoffOf(qrType.type, data, design).url}
+          onBack={() => {
+            // Not now: the next "New code" in this tab must not make this code by itself.
+            clearHandoff();
+            backFromPrompt.current = true;
+            setAsking(false);
           }}
         />
-        <p className="-mt-1 text-xs text-muted">{t.autoHint}</p>
-        {qrType.type === "gs1" && (
-          <Link
-            href={localizePath(locale, "/barcode-generator")}
-            className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-accent underline-offset-4 hover:underline lg:min-h-8"
+      ) : (
+        // After qr-code-generator.com's home: a Content card and a Design card
+        // (each collapses) beside the preview. Siblings, not cards inside a card.
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
+          <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
+            <ContentFields
+              t={t}
+              qrType={qrType}
+              data={data}
+              errors={fieldErrors}
+              placeholders={placeholders}
+              onChange={setField}
+              onBlur={(name) => {
+                if (URL_FIELDS.has(name)) {
+                  const value = data[name] ?? "";
+                  const normalized = normalizeUrlInput(value);
+                  if (normalized !== value) setField(name, normalized);
+                }
+                setTouched((prev) => ({ ...prev, [`${qrType.type}.${name}`]: true }));
+              }}
+            />
+            <p className="-mt-1 text-xs text-muted">{t.autoHint}</p>
+            {qrType.type === "gs1" && (
+              <Link
+                href={localizePath(locale, "/barcode-generator")}
+                className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-accent underline-offset-4 hover:underline lg:min-h-8"
+              >
+                {t.barcodeLink}
+              </Link>
+            )}
+            {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
+          </Collapsible>
+
+          <Collapsible
+            id={headingIds.design}
+            title={t.sections.design}
+            className="min-w-0 lg:col-start-1 lg:row-start-2"
+            forceOpen={Boolean(designError) || !contrastOk}
           >
-            {t.barcodeLink}
-          </Link>
-        )}
-        {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
-      </Collapsible>
+            <DesignPanelMemo
+              frameExtra={templatesControl}
+              t={t}
+              design={design}
+              onChange={setDesign}
+              contrastOk={contrastOk}
+              error={designError}
+              captionAction={captionAction}
+            />
+          </Collapsible>
 
-      <Collapsible
-        id={headingIds.design}
-        title={t.sections.design}
-        className="min-w-0 lg:col-start-1 lg:row-start-3"
-        forceOpen={Boolean(designError) || !contrastOk}
-      >
-        <DesignPanelMemo
-          frameExtra={templatesControl}
-          t={t}
-          design={design}
-          onChange={setDesign}
-          contrastOk={contrastOk}
-          error={designError}
-          captionAction={captionAction}
-        />
-      </Collapsible>
+          <aside
+            id={PREVIEW_ID}
+            className="scroll-mt-6 rounded-lg border border-border bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
+            <PreviewPanel
+              t={t}
+              preview={preview}
+              blocker={blocker}
+              invalidLabel={invalidLabel}
+              contentKey={key ?? blocker ?? ""}
+              filename={downloadName(qrType.type, data)}
+              design={design}
+              buildDownload={(format, size) =>
+                buildRenderRequest({ type: qrType.type, data, design, format, size }, { post: true })
+              }
+              onTrackedDownload={trackable && track ? startTracked : undefined}
+            />
+          </aside>
 
-      <aside
-        id={PREVIEW_ID}
-        className="scroll-mt-6 rounded-lg border border-border bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-2"
-      >
-        <PreviewPanel
-          t={t}
-          preview={preview}
-          blocker={blocker}
-          invalidLabel={invalidLabel}
-          contentKey={key ?? blocker ?? ""}
-          filename={downloadName(qrType.type, data)}
-          design={design}
-          buildDownload={(format, size) =>
-            buildRenderRequest({ type: qrType.type, data, design, format, size }, { post: true })
-          }
-          onTrackedDownload={trackable && track ? startTracked : undefined}
-        />
-      </aside>
-
-      <MobilePreviewBar t={t} src={blocker === null && !preview.error ? preview.src : null} targetId={PREVIEW_ID} />
-    </div>
+          <MobilePreviewBar t={t} src={blocker === null && !preview.error ? preview.src : null} targetId={PREVIEW_ID} />
+        </div>
+      )}
+    </GeneratorFrame>
   );
 }
 
@@ -451,26 +452,38 @@ function handoffOf(type: string, data: QrData, design: QrDesign) {
   };
 }
 
+/**
+ * The generator's shell after qr-code-generator.com: a blue frame with the type tabs on it, the
+ * work on a white card below. Loading and errors use it too, so nothing jumps when types arrive.
+ */
+function GeneratorFrame({ strip, children }: { strip?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-navy-soft p-2 ring-1 ring-white/15">
+      {strip && <div className="px-1 pt-1 pb-2">{strip}</div>}
+      <div className="rounded-xl bg-background p-4 text-foreground sm:p-6">{children}</div>
+    </div>
+  );
+}
+
 function EditorSkeleton({ label }: { label: string }) {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      className="grid gap-6 rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-8"
-    >
-      <span className="sr-only">{label}</span>
-      <div aria-hidden="true" className="flex animate-pulse flex-col gap-8">
-        <div className="flex gap-2 overflow-hidden">
+    <GeneratorFrame
+      strip={
+        <div aria-hidden="true" className="flex animate-pulse gap-1 overflow-hidden">
           {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className="h-11 w-24 shrink-0 rounded-full bg-foreground/5" />
+            <div key={i} className="h-11 w-24 shrink-0 rounded-md bg-white/10" />
           ))}
         </div>
-        <div className="flex flex-col gap-3">
+      }
+    >
+      <div role="status" aria-busy="true" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-8">
+        <span className="sr-only">{label}</span>
+        <div aria-hidden="true" className="flex animate-pulse flex-col gap-3">
           <div className="h-5 w-24 rounded bg-foreground/5" />
           <div className="h-10 rounded-md bg-foreground/5" />
         </div>
+        <div aria-hidden="true" className="h-[30rem] animate-pulse rounded-lg bg-foreground/5" />
       </div>
-      <div aria-hidden="true" className="h-[30rem] animate-pulse rounded-lg bg-foreground/5" />
-    </div>
+    </GeneratorFrame>
   );
 }

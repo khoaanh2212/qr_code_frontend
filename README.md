@@ -380,7 +380,7 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     uploaded logo.
 27. ~~Compact generator~~ Done (`src/features/qr-editor`): the home and per-type generator is one
     bounded card, laid out after the reference product but in ProofQR's own style. QR types are a
-    row of pills, and content and design are numbered steps beside the preview. The design
+    straight tab strip on the generator's blue frame (after the reference, 2026-12-02), and content and design are numbered steps beside the preview. The design
     options sit in tabs (Frame, Logo, Color & Shape, after the reference); only the open tab is drawn, and a
     field the API refuses opens its tab. The home page dropped from about 2,200 px to about
     1,500 px tall at desktop width, leaving room below the generator for SEO content (not
