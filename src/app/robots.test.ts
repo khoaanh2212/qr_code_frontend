@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES, localizePath } from "@/i18n/config";
+import { TERMS_VERSION } from "@/lib/legal";
 import { QR_PAGE_PATHS } from "@/lib/qr/type-pages";
 import { PRIVATE_PREFIXES } from "@/lib/security/csp";
 import robots from "./robots";
@@ -36,6 +37,16 @@ describe("sitemap", () => {
         new URL(languages.en as string).pathname,
       );
     }
+  });
+
+  // Search engines trust lastmod only when it is true: only the legal pages carry a real date.
+  it("dates the legal pages by their version, and no other page", () => {
+    const entries = sitemap();
+    for (const e of entries) {
+      const legal = /\/(privacy|terms)$/.test(new URL(e.url).pathname);
+      expect(e.lastModified, e.url).toBe(legal ? TERMS_VERSION : undefined);
+    }
+    expect(entries.filter((e) => e.lastModified)).toHaveLength(2 * LOCALES.length);
   });
 
   it("never lists a private page", () => {
