@@ -89,7 +89,7 @@ export function CodeForm({
   const w = t.wizard;
   const router = useRouter();
   const workspace = useWorkspace();
-  // The public generator ("Track scans", page tabs) hands over its destination and look. The form
+  // The public generator ("Track scans") and the hosted page types' public pages hand over its destination and look. The form
   // renders only on the client (after the session check), so reading storage here is safe.
   const [handoff] = useState(readHandoff);
   useEffect(clearHandoff, []);

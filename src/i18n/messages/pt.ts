@@ -804,7 +804,6 @@ export const pt = {
     trackScansHelp: "Conte cada leitura e mude para onde o código leva depois de imprimir. Requer uma conta grátis.",
     trackScansContinue: "Continuar com um código rastreado",
     trackScansNote: "Seu conteúdo e seu design vão junto. Um código estático baixado não é rastreado.",
-    pagesGroup: "Páginas que hospedamos",
     pagePromo: {
       intro: "Uma página móvel que hospedamos para você. Edite quando quiser, mesmo depois de imprimir o código.",
       benefitEdit: "Mude o conteúdo sem reimprimir",

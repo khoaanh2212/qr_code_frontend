@@ -804,7 +804,6 @@ export const fr = {
     trackScansHelp: "Comptez chaque scan et changez la destination du code après l’impression. Nécessite un compte gratuit.",
     trackScansContinue: "Continuer avec un code suivi",
     trackScansNote: "Votre contenu et votre design suivent. Un code statique téléchargé n’est pas suivi.",
-    pagesGroup: "Pages que nous hébergeons",
     pagePromo: {
       intro: "Une page mobile que nous hébergeons pour vous. Modifiable à tout moment, même après l’impression du code.",
       benefitEdit: "Changez le contenu sans réimprimer",

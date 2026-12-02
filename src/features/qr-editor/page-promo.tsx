@@ -9,7 +9,7 @@ import type { Messages } from "@/i18n/messages";
 import { saveHandoff } from "@/features/codes/handoff";
 
 /**
- * A hosted page type in the public generator (backend PLAN item 27d): what it is, its sample in a
+ * A hosted page type on its public page ("/pdf-qr-code"): what it is, its sample in a
  * phone frame (the API's fixed sample, sandboxed), and the way to make one, which needs a free
  * account. The type travels to "New code" like a dynamic code's destination (sessionStorage).
  */

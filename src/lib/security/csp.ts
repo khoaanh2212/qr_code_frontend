@@ -110,8 +110,8 @@ export function buildCsp({ surface, captcha = false, nonce, apiOrigin, filesOrig
     ["connect-src", "'self'", api, ...files],
     // The page editor's previews play a page's sound from the files host; nothing else plays media.
     ["media-src", ...(files.length > 0 ? files : ["'none'"])],
-    // Public pages frame only the API's sample pages (fixed content, sandboxed; the generator's
-    // page tabs show them). Private pages frame the page editor's samples and previews' video
+    // Public pages frame only the API's sample pages (fixed content, sandboxed; the hosted page
+    // types' public pages show them). Private pages frame the page editor's samples and previews' video
     // players, and Cloudflare Turnstile where it checks.
     // Development only: the site's own pages too, so a smoke test can load them in iframes at
     // phone and tablet widths (CLAUDE.md "Smoke tests").

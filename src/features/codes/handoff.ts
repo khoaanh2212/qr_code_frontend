@@ -11,7 +11,7 @@ const KEY = "proofqr:dynamic-handoff";
 export interface Handoff {
   /** A website or social profile link; empty when a hosted page type is picked. */
   url: string;
-  /** A hosted page type to open with ("pdf"), picked in the generator's page tabs. */
+  /** A hosted page type to open with ("pdf"), from a hosted page type's public page ("Create this page"). */
   opens?: string;
   fg?: string;
   bg?: string;
