@@ -1791,7 +1791,7 @@ export const vi = {
       columns: {
         name: "Tên của mã, tối đa 100 ký tự. Chỉ bạn nhìn thấy.",
         target_url: "Trang mọi người mở khi quét. Bắt đầu bằng https://.",
-        fg: "Màu mã dạng hex, ví dụ #0f766e.",
+        fg: "Màu mã dạng hex, ví dụ #0b72d9.",
         bg: "Màu nền dạng hex, ví dụ #ffffff.",
         module: "Họa tiết: square, rounded, dots, bars, small, hbars hoặc diamond.",
         eye: "Mắt mã: square, rounded, circle hoặc leaf.",

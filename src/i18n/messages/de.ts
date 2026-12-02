@@ -1791,7 +1791,7 @@ export const de = {
       columns: {
         name: "Name des Codes, bis zu 100 Zeichen. Nur du siehst ihn.",
         target_url: "Die Seite, die sich beim Scannen öffnet. Beginnt mit https://.",
-        fg: "Codefarbe als Hexwert, etwa #0f766e.",
+        fg: "Codefarbe als Hexwert, etwa #0b72d9.",
         bg: "Hintergrundfarbe als Hexwert, etwa #ffffff.",
         module: "Muster: square, rounded, dots, bars, small, hbars oder diamond.",
         eye: "Augen: square, rounded, circle oder leaf.",
