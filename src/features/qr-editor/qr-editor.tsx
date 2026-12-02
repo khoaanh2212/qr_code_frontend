@@ -14,7 +14,7 @@ import type { Messages } from "@/i18n/messages";
 import { buildRenderRequest, missingRequired, requestKey } from "@/lib/qr/render-request";
 import { isSocialNetwork, socialUrl } from "@/lib/qr/social";
 import { downloadName, normalizeUrlInput, validateFields, type FieldProblem } from "@/lib/qr/validate";
-import { DEFAULT_DESIGN, designScannable, type QrData, type QrDesign, type QrType } from "@/lib/qr/types";
+import { DEFAULT_DESIGN, designScannable, type QrCatalog, type QrData, type QrDesign, type QrType } from "@/lib/qr/types";
 import { DesignPanel } from "./design-panel";
 import { errorText } from "./error-text";
 import { ContentFields, fieldText, initialData } from "./fields";
@@ -72,15 +72,18 @@ export function QrEditor({
   t,
   templates,
   initialType,
+  initialCatalog,
   locale,
 }: {
   t: T;
   /** Messages of design templates; without them the generator offers none. */
   templates?: Messages["templates"];
   initialType?: string;
+  /** The catalog loaded at prerender (loadQrCatalog): the HTML then holds the real editor. */
+  initialCatalog?: QrCatalog | null;
   locale: Locale;
 }) {
-  const { state, reload } = useQrTypes();
+  const { state, reload } = useQrTypes(initialCatalog);
 
   if (state.kind === "loading") return <EditorSkeleton label={t.loading} />;
   if (state.kind === "error" || state.catalog.types.length === 0) {

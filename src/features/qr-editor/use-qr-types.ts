@@ -3,40 +3,26 @@
 import { useEffect, useState } from "react";
 import { ApiError, publicApi } from "@/lib/api";
 import type { QrCatalog } from "@/lib/qr/types";
-
-const NAME = /^[a-z][a-z0-9_]{0,31}$/;
-
-// qr-code-generator.com's order: Website, a business card, Text, Wi-Fi first; the rest after,
-// and a type this list does not know last, in the API's order (the API may add one first).
-const ORDER = ["url", "vcard", "text", "wifi", "email", "sms", "phone", "social", "gs1"];
-const rank = (type: string) => (ORDER.includes(type) ? ORDER.indexOf(type) : ORDER.length);
-
-/**
- * Keeps only well-formed type and field names: they become element ids, download file names
- * and translation keys. Types come in the reference's order, so the tabs and the default (the
- * first type) agree.
- */
-export function sanitizeCatalog(catalog: QrCatalog): QrCatalog {
-  return {
-    ...catalog,
-    types: catalog.types
-      .filter((t) => NAME.test(t.type))
-      .map((t) => ({ ...t, fields: t.fields.filter((f) => NAME.test(f.name)) }))
-      .sort((a, b) => rank(a.type) - rank(b.type)),
-  };
-}
+import { sanitizeCatalog } from "./sanitize-catalog";
 
 export type CatalogState =
   | { kind: "loading" }
   | { kind: "ready"; catalog: QrCatalog }
   | { kind: "error"; error: ApiError };
 
-/** Loads `GET /v1/qr/types`; `reload` retries after an error. */
-export function useQrTypes(): { state: CatalogState; reload: () => void } {
+/**
+ * Loads `GET /v1/qr/types`; `reload` retries after an error. With `initial` (the catalog the
+ * page was prerendered with) it starts ready and loads nothing until a reload.
+ */
+export function useQrTypes(initial?: QrCatalog | null): { state: CatalogState; reload: () => void } {
   const [attempt, setAttempt] = useState(0);
-  const [result, setResult] = useState<{ attempt: number; state: CatalogState } | null>(null);
+  const [result, setResult] = useState<{ attempt: number; state: CatalogState } | null>(
+    initial ? { attempt: 0, state: { kind: "ready", catalog: initial } } : null,
+  );
+  const prerendered = Boolean(initial);
 
   useEffect(() => {
+    if (prerendered && attempt === 0) return;
     const abort = new AbortController();
     publicApi
       .request<QrCatalog>("/v1/qr/types", { signal: abort.signal })
@@ -47,7 +33,7 @@ export function useQrTypes(): { state: CatalogState; reload: () => void } {
         setResult({ attempt, state: { kind: "error", error } });
       });
     return () => abort.abort();
-  }, [attempt]);
+  }, [attempt, prerendered]);
 
   // A result belongs to one attempt: after "reload" the state is loading again until it settles.
   const state: CatalogState = result && result.attempt === attempt ? result.state : { kind: "loading" };

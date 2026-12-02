@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { HomeFaq, HowItWorks, TypesGrid } from "@/features/home/home-more";
 import { CtaBand, HomeHero, QrBasics, UseCases } from "@/features/home/home-sections";
+import { loadQrCatalog } from "@/features/qr-editor/load-qr-types";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
 import { localizePath } from "@/i18n/config";
 import { alternatesFor } from "@/i18n/metadata";
@@ -23,6 +24,7 @@ export default async function HomePage() {
   const t = await getMessages();
   const locale = await getLocale();
   const site = config.siteUrl;
+  const catalog = await loadQrCatalog();
   return (
     <div className="flex flex-col gap-16">
       {/* Organization and WebSite: the brand and site name Google shows in results. */}
@@ -43,7 +45,7 @@ export default async function HomePage() {
         }}
       />
       <HomeHero t={t.home}>
-        <QrEditor t={t.generator} templates={t.templates} locale={locale} />
+        <QrEditor t={t.generator} templates={t.templates} initialCatalog={catalog} locale={locale} />
       </HomeHero>
       <UseCases t={t.home} locale={locale} />
       <QrBasics t={t.home} />

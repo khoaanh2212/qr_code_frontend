@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadQrCatalog } from "@/features/qr-editor/load-qr-types";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
 import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
@@ -30,6 +31,7 @@ export async function TypePage({ type }: { type: TypePageType }) {
   const locale = await getLocale();
   const t = await getMessages();
   const text = t.typePages.pages[type];
+  const catalog = await loadQrCatalog();
   return (
     <div className="flex flex-col gap-12">
       <JsonLd data={breadcrumbJsonLd(locale, typePagePath(type), text.linkLabel)} />
@@ -38,7 +40,7 @@ export async function TypePage({ type }: { type: TypePageType }) {
           <h1 className="text-3xl font-semibold tracking-tight text-balance">{text.title}</h1>
           <p className="max-w-prose text-pretty text-muted">{text.intro}</p>
         </header>
-        <QrEditor t={t.generator} templates={t.templates} initialType={type} locale={locale} />
+        <QrEditor t={t.generator} templates={t.templates} initialType={type} initialCatalog={catalog} locale={locale} />
       </div>
       <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
       <TypeLinks locale={locale} t={t} current={typePagePath(type)} />
