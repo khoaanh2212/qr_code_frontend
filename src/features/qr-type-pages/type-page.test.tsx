@@ -31,6 +31,24 @@ describe("per-type routes", () => {
     expect(source).toContain(`<HostedPage page="${page}" />`);
   });
 
+  // A shared link previews the page it leads to, not the site in general. Without the re-export
+  // the image loses its size and alt tags; without the default export it is not an image route.
+  const shareImage = (slug: string, subtitle: string) => {
+    const source = readFileSync(join(MARKETING, slug, "opengraph-image.tsx"), "utf8");
+    expect(source).toContain(`export { alt, contentType, size } from "@/features/og/share-image";`);
+    expect(source).toContain(`export default shareImageFor((t) => ${subtitle});`);
+  };
+
+  it.each(TYPE_PAGES)("$slug has its own share image naming type $type", ({ slug, type }) =>
+    shareImage(slug, `t.typePages.pages.${type}.linkLabel`),
+  );
+
+  it.each(HOSTED_PAGES)("$slug has its own share image naming page type $page", ({ slug, page }) =>
+    shareImage(slug, `t.hostedPages.pages.${page}.linkLabel`),
+  );
+
+  it("gives the barcode generator its own share image", () => shareImage("barcode-generator", "t.barcode.linkLabel"));
+
   it("has no catch-all segment that would answer unknown paths", () => {
     expect(readdirSync(MARKETING).filter((d) => d.startsWith("["))).toEqual([]);
   });
