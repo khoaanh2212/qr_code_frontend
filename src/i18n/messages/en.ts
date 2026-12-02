@@ -916,11 +916,9 @@ export const en = {
     },
     designTabs: {
       label: "Design options",
-      colors: "Colors",
-      shape: "Shape",
       frame: "Frame",
       logo: "Logo",
-      more: "More",
+      colorShape: "Color & Shape",
     },
     design: {
       fg: "Foreground",
