@@ -41,6 +41,7 @@ describe("withLinks", () => {
 describe("links in the catalogs", () => {
   it("only point to published per-type pages, are well formed, and are the same in every language", async () => {
     const { QR_PAGE_PATHS } = await import("@/lib/qr/type-pages");
+    const { USE_CASE_PATHS } = await import("@/lib/qr/use-case-pages");
     const { LINK } = await import("./type-guide");
     const locales = ["en", "vi", "es", "de", "fr", "pt"] as const;
     const catalogs = await Promise.all(locales.map(async (l) => (await import(`@/i18n/messages/${l}`))[l] as typeof en));
@@ -53,7 +54,7 @@ describe("links in the catalogs", () => {
             const paths = [...answer.matchAll(LINK)].map((m) => m[2]);
             // Anything left that looks like link markup would show as raw text.
             expect(answer.replace(LINK, ""), `${page}.${k}`).not.toMatch(/\]\s*\(|\[[^\]]*\]/);
-            for (const path of paths) expect(QR_PAGE_PATHS, `${page}.${k}`).toContain(path);
+            for (const path of paths) expect([...QR_PAGE_PATHS, ...USE_CASE_PATHS], `${page}.${k}`).toContain(path);
             return [`${page}.${k}`, paths.join(" ")];
           }),
         ),
@@ -61,6 +62,34 @@ describe("links in the catalogs", () => {
     );
     expect(Object.values(targets[0]).filter(Boolean).length).toBeGreaterThan(0);
     for (const [i, t] of targets.entries()) expect(t, locales[i]).toEqual(targets[0]);
+  });
+});
+
+describe("links back to the industry pages", () => {
+  it("each industry page is linked from an answer on a page it lists, in every language", async () => {
+    const { USE_CASE_PAGES } = await import("@/lib/qr/use-case-pages");
+    const { QR_PAGE_PATHS, TYPE_PAGES, HOSTED_PAGES } = await import("@/lib/qr/type-pages");
+    const { LINK } = await import("./type-guide");
+    const slugToText = (c: typeof en, path: string) => {
+      const t = TYPE_PAGES.find((p) => `/${p.slug}` === path);
+      if (t) return c.typePages.pages[t.type];
+      const h = HOSTED_PAGES.find((p) => `/${p.slug}` === path);
+      return h ? c.hostedPages.pages[h.page] : undefined;
+    };
+    for (const l of ["en", "vi", "es", "de", "fr", "pt"] as const) {
+      const c = (await import(`@/i18n/messages/${l}`))[l] as typeof en;
+      for (const hub of USE_CASE_PAGES) {
+        const linked = hub.ideas
+          .filter((path) => QR_PAGE_PATHS.includes(path))
+          .some((path) => {
+            const text = slugToText(c, path);
+            return (["a1", "a2", "a3", "a4"] as const).some((k) =>
+              [...(text?.[k] ?? "").matchAll(LINK)].some((m) => m[2] === `/${hub.slug}`),
+            );
+          });
+        expect(linked, `${l} ${hub.slug}`).toBe(true);
+      }
+    }
   });
 });
 
