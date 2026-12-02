@@ -3,16 +3,17 @@
 import { ChevronUp, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { clearHandoff, saveHandoff } from "@/features/codes/handoff";
 import { Switch } from "@/components/ui/switch";
 import { applyTemplate, templateFromDesign } from "@/features/templates/convert";
 import { GeneratorTemplates } from "@/features/templates/generator-templates";
-import { localizePath, type Locale } from "@/i18n/config";
+import { localizePath, splitLocale, type Locale } from "@/i18n/config";
 import { isSignedIn } from "@/lib/session-hint";
 import type { Messages } from "@/i18n/messages";
 import { buildRenderRequest, missingRequired, requestKey } from "@/lib/qr/render-request";
 import { isSocialNetwork, socialUrl } from "@/lib/qr/social";
+import { TYPE_PAGES } from "@/lib/qr/type-pages";
 import { downloadName, normalizeUrlInput, validateFields, type FieldProblem } from "@/lib/qr/validate";
 import { DEFAULT_DESIGN, designScannable, type QrCatalog, type QrData, type QrDesign, type QrType } from "@/lib/qr/types";
 import { DesignPanel } from "./design-panel";
@@ -21,6 +22,7 @@ import { ContentFields, fieldText, initialData } from "./fields";
 import { MobilePreviewBar } from "./mobile-preview-bar";
 import { PreviewPanel, type Blocker } from "./preview-panel";
 import { SignupPrompt } from "./signup-prompt";
+import { carry, clearCarried, peekCarried } from "./tab-carry";
 import { TypePicker } from "./type-picker";
 import { useQrTypes } from "./use-qr-types";
 import { useRenderPreview } from "./use-render";
@@ -58,6 +60,12 @@ const PREVIEW_ID = "qr-preview";
 // are kept stable.
 const DesignPanelMemo = memo(DesignPanel);
 const TypePickerMemo = memo(TypePicker);
+
+/** The route path of a type's page; the home page for a type without one. */
+function typeRoute(type: string): string {
+  const slug = TYPE_PAGES.find((p) => p.type === type)?.slug;
+  return slug ? `/${slug}` : "/";
+}
 const PREVIEW_SIZE = 512;
 
 /**
@@ -67,6 +75,8 @@ const PREVIEW_SIZE = 512;
  * eslint.config.mjs): a frame caption of their own (`use-render.ts`, POST /v1/me/qr/render) and
  * the design templates section (`generator-templates.tsx`).
  * `initialType` opens it on that type (per-type pages); unknown types fall back to the first.
+ * A type tab goes to that type's page ("/vi/ma-qr-wifi"), or to the home page for a type without
+ * one, so the URL, heading and guide always match the type; the work carries over (tab-carry.ts).
  */
 export function QrEditor({
   t,
@@ -121,18 +131,61 @@ function Editor({
   locale: Locale;
 }) {
   const headingIds = { content: useId(), design: useId() };
+  const pathname = usePathname();
+  // The route path of this page ("/wifi-qr-code"), whatever the URL's language.
+  const route = splitLocale(pathname).rest;
+  // Read once: the initializers below share it (a new page); the effect below takes it over.
+  const [carried] = useState(() => peekCarried(route));
   const [typeName, setTypeName] = useState(
-    () => types.find((x) => x.type === initialType)?.type ?? types[0].type,
+    () => types.find((x) => x.type === (initialType ?? carried?.type))?.type ?? types[0].type,
   );
-  const [dataByType, setDataByType] = useState<Record<string, QrData>>({});
+  const [dataByType, setDataByType] = useState<Record<string, QrData>>(() => carried?.dataByType ?? {});
   const [touched, setTouched] = useState<Record<string, true>>({});
-  const [design, setDesign] = useState<QrDesign>(DEFAULT_DESIGN);
+  const [design, setDesign] = useState<QrDesign>(() => carried?.design ?? DEFAULT_DESIGN);
   const [track, setTrack] = useState(false);
-  // Every type starts with scan tracking off: the switch never hides a download unseen.
-  const pickType = useCallback((type: string) => {
-    setTypeName(type);
+  const strip = useRef<HTMLDivElement>(null);
+  // The latest work, for the tab handler without re-creating it (and the memoized tabs) per keystroke.
+  const work = useRef({ dataByType, design });
+  useEffect(() => {
+    work.current = { dataByType, design };
+  }, [dataByType, design]);
+  // Runs on mount and whenever Next shows this page again (it keeps a page it leaves mounted but
+  // hidden): the work done on the other pages since then comes along.
+  useEffect(() => {
+    const latest = peekCarried(route);
+    if (!latest) return;
+    clearCarried();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- taken once from outside React (tab-carry) when the page shows
+    setDataByType(latest.dataByType);
+    setDesign(latest.design);
+    // A type page is its type; the home page shows the type that was picked.
+    if (!initialType && types.some((x) => x.type === latest.type)) setTypeName(latest.type);
     setTrack(false);
-  }, []);
+    // Arrived through a type tab: the keyboard stays on the tabs.
+    strip.current?.querySelector<HTMLElement>("[aria-current]")?.focus({ preventScroll: true });
+  }, [types, initialType, route]);
+  const hrefs = useMemo(
+    () => Object.fromEntries(types.map(({ type }) => [type, localizePath(locale, typeRoute(type))])),
+    [types, locale],
+  );
+  // Every type starts with scan tracking off: the switch never hides a download unseen.
+  const pickType = useCallback(
+    (type: string, e: MouseEvent<HTMLAnchorElement>) => {
+      const path = typeRoute(type);
+      if (route === path) {
+        // A type of this page (or the home page's page-less types): switch in place.
+        e.preventDefault();
+        setTypeName(type);
+        setTrack(false);
+        return;
+      }
+      // A new tab or window opens the page on its own; this one stays as it is.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      // The link opens the type's page; this page keeps its own type, as Next may show it again.
+      carry({ type, path, ...work.current });
+    },
+    [route],
+  );
 
   const qrType = types.find((x) => x.type === typeName) ?? types[0];
   const data = useMemo(() => dataByType[qrType.type] ?? initialData(qrType), [dataByType, qrType]);
@@ -159,7 +212,6 @@ function Editor({
     : preview.error?.code === "validation_error"
       ? preview.error.field
       : undefined;
-  const pathname = usePathname();
   const serverContentField = serverField && !DESIGN_FIELDS.has(serverField) ? serverField : undefined;
 
   // What blocks a printable code, first problem first.
@@ -267,7 +319,15 @@ function Editor({
   // The generator in a blue frame with the type tabs on it, the work on a white card below, as on
   // qr-code-generator.com. The sign-up prompt takes the card (and hides the tabs) after Download.
   return (
-    <GeneratorFrame strip={asking ? undefined : <TypePickerMemo t={t} types={types} value={qrType.type} onChange={pickType} />}>
+    <GeneratorFrame
+      strip={
+        asking ? undefined : (
+          <div ref={strip}>
+            <TypePickerMemo t={t} types={types} value={qrType.type} hrefs={hrefs} onPick={pickType} />
+          </div>
+        )
+      }
+    >
       {asking ? (
         <SignupPrompt
           t={t.signupPrompt}

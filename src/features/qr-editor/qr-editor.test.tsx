@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { Activity } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { en } from "@/i18n/messages/en";
@@ -7,8 +8,10 @@ import { ApiError, publicApi, sessionApi } from "@/lib/api";
 import type { MockInstance } from "vitest";
 import type { QrCatalog } from "@/lib/qr/types";
 import { QrEditor } from "./qr-editor";
+import { clearCarried } from "./tab-carry";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/vi/url-qr-code" }));
+const nav = vi.hoisted(() => ({ pathname: "/vi/url-qr-code" }));
+vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 const t = en.generator;
 
@@ -30,7 +33,13 @@ const catalog: QrCatalog = {
 
 let blob: MockInstance<typeof publicApi.requestBlob>;
 
+// jsdom cannot load another page: a followed type link stops here, after the editor saw the click.
+const stayInJsdom = (e: Event) => {
+  if ((e.target as Element).closest?.("a[href]")) e.preventDefault();
+};
+
 beforeEach(() => {
+  window.addEventListener("click", stayInJsdom);
   vi.useFakeTimers({ shouldAdvanceTime: true });
   vi.spyOn(publicApi, "request").mockResolvedValue(catalog);
   blob = vi.spyOn(publicApi, "requestBlob").mockResolvedValue(new Blob(["png"], { type: "image/png" }));
@@ -38,14 +47,21 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  window.removeEventListener("click", stayInJsdom);
   cleanup();
+  clearCarried();
+  nav.pathname = "/vi/url-qr-code";
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
 /** The Wi-Fi type card (an icon card is also labelled "Wi-Fi"). */
-const wifiType = async () => within(await screen.findByRole("group", { name: t.typesLabel })).getByLabelText(t.types.wifi);
+/** A type tab: a link to the type's page. */
+const typeTab = async (type: keyof typeof t.types, scope: HTMLElement = document.body) =>
+  within(await within(scope).findByRole("navigation", { name: t.typesLabel })).getByRole("link", { name: t.types[type] });
+const wifiType = () => typeTab("wifi");
+const current = (el: HTMLElement) => el.getAttribute("aria-current") === "page";
 
 async function settle() {
   await act(async () => {
@@ -110,8 +126,10 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
       await vi.advanceTimersByTimeAsync(3100);
     });
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[1]);
-    fireEvent.click(await wifiType());
-    expect(screen.getByLabelText(new RegExp(t.fields.wifi.ssid.label.replace(/[()]/g, "\\$&"))).getAttribute("placeholder")).toBe(
+    cleanup();
+    render(<QrEditor t={t} locale="en" initialType="wifi" />);
+    const ssid = await screen.findByLabelText(new RegExp(t.fields.wifi.ssid.label.replace(/[()]/g, "\\$&")));
+    expect(ssid.getAttribute("placeholder")).toBe(
       t.fields.wifi.ssid.placeholder,
     );
   });
@@ -137,7 +155,7 @@ describe("QrEditor with a prerendered catalog", () => {
 
   it("does not load the catalog again in the browser", async () => {
     render(<QrEditor t={t} locale="en" initialCatalog={catalog} />);
-    expect(screen.getByRole("group", { name: t.typesLabel })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: t.typesLabel })).toBeTruthy();
     await settle();
     expect(vi.mocked(publicApi.request).mock.calls.filter(([path]) => path === "/v1/qr/types")).toHaveLength(0);
   });
@@ -230,15 +248,17 @@ describe("QrEditor", () => {
     await screen.findByLabelText(/Website address/);
     fireEvent.click(screen.getByText(t.trackScans));
     expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-checked")).toBe("true");
+    // To the Wi-Fi page and back: the website page opens again with tracking off.
     fireEvent.click(await wifiType());
-    fireEvent.click(within(screen.getByRole("group", { name: t.typesLabel })).getByLabelText(t.types.url));
+    cleanup();
+    render(<QrEditor t={t} locale="en" initialType="url" />);
+    await screen.findByLabelText(/Website address/);
     expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-checked")).toBe("false");
   });
 
   it("offers no scan tracking for types a dynamic code cannot lead to", async () => {
-    render(<QrEditor t={t} locale="en" />);
-    await screen.findByLabelText(/Website address/);
-    fireEvent.click(await wifiType());
+    render(<QrEditor t={t} locale="en" initialType="wifi" />);
+    await screen.findByLabelText(/Network name/);
     expect(screen.queryByRole("switch", { name: t.trackScans })).toBeNull();
   });
 
@@ -268,8 +288,8 @@ describe("QrEditor", () => {
 
   it("offers only the free static types: hosted pages have their own pages, not tabs here", async () => {
     render(<QrEditor t={t} locale="en" />);
-    const group = within(await screen.findByRole("group", { name: t.typesLabel }));
-    expect(group.getAllByRole("radio").map((r) => (r as HTMLInputElement).value)).toEqual(catalog.types.map((x) => x.type));
+    const tabs = within(await screen.findByRole("navigation", { name: t.typesLabel }));
+    expect(tabs.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/url-qr-code", "/wifi-qr-code"]);
   });
 
   it("renders an own caption through the session and asks to sign in on 401", async () => {
@@ -337,9 +357,8 @@ describe("QrEditor", () => {
   });
 
   it("checks the WPA password length before calling the API", async () => {
-    render(<QrEditor t={t} locale="en" />);
-    fireEvent.click(await wifiType());
-    fireEvent.change(screen.getByLabelText(/Network name/), { target: { value: "Office" } });
+    render(<QrEditor t={t} locale="en" initialType="wifi" />);
+    fireEvent.change(await screen.findByLabelText(/Network name/), { target: { value: "Office" } });
     const pw = screen.getByLabelText(/Password/);
     fireEvent.change(pw, { target: { value: "short" } });
     fireEvent.blur(pw);
@@ -349,9 +368,8 @@ describe("QrEditor", () => {
   });
 
   it("posts Wi-Fi content and hides the password of an open network", async () => {
-    render(<QrEditor t={t} locale="en" />);
-    fireEvent.click(await wifiType());
-    fireEvent.change(screen.getByLabelText(/Network name/), { target: { value: "Cafe" } });
+    render(<QrEditor t={t} locale="en" initialType="wifi" />);
+    fireEvent.change(await screen.findByLabelText(/Network name/), { target: { value: "Cafe" } });
     await settle();
     expect(blob).not.toHaveBeenCalled(); // WPA without a password
 
@@ -365,12 +383,121 @@ describe("QrEditor", () => {
   });
 
   it("opens on the type a per-type page asks for", async () => {
+    nav.pathname = "/wifi-qr-code";
     render(<QrEditor t={t} locale="en" initialType="wifi" />);
     expect(await screen.findByLabelText(/Network name/)).toBeTruthy();
-    expect(((await wifiType()) as HTMLInputElement).checked).toBe(true);
-    // The other types stay one click away.
-    fireEvent.click(screen.getByLabelText("Website"));
-    expect(screen.getByLabelText(/Website address/)).toBeTruthy();
+    expect(current(await wifiType())).toBe(true);
+    // The other types stay one click away, on their own pages.
+    expect((await typeTab("url")).getAttribute("href")).toBe("/url-qr-code");
+  });
+
+  it("links each type to its page in the visitor's language, and a page-less type to the home page", async () => {
+    vi.mocked(publicApi.request).mockResolvedValue({
+      ...catalog,
+      types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
+    });
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    expect((await wifiType()).getAttribute("href")).toBe("/vi/ma-qr-wifi");
+    expect((await typeTab("gs1")).getAttribute("href")).toBe("/vi");
+    expect(current(await typeTab("url"))).toBe(true);
+  });
+
+  it("switches in place to a type of the page being viewed", async () => {
+    vi.mocked(publicApi.request).mockResolvedValue({
+      ...catalog,
+      types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
+    });
+    nav.pathname = "/vi"; // the home page
+    render(<QrEditor t={t} locale="vi" />);
+    const gs1 = await typeTab("gs1");
+    fireEvent.click(gs1);
+    expect(current(gs1)).toBe(true);
+    expect(screen.getByLabelText(new RegExp(t.fields.gs1.gtin.label.replace(/[()]/g, "\\$&")))).toBeTruthy();
+  });
+
+  it("carries the chosen type and the focus to the page it opens", async () => {
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "example.com" } });
+    fireEvent.click(await wifiType());
+    cleanup();
+    // The Wi-Fi page.
+    nav.pathname = "/vi/ma-qr-wifi";
+    render(<QrEditor t={t} locale="vi" initialType="wifi" />);
+    const wifi = await wifiType();
+    expect(current(wifi)).toBe(true);
+    await settle();
+    expect(document.activeElement).toBe(wifi);
+  });
+
+  it("hands the work over only to the page it opens, and not to a new tab", async () => {
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "example.com" } });
+    fireEvent.click(await wifiType());
+    cleanup();
+    // Another page than the one the tab opened.
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    expect(((await screen.findByLabelText(/Website address/)) as HTMLInputElement).value).toBe("");
+    clearCarried();
+    cleanup();
+    // A new tab or window (cmd-click) opens the page on its own.
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    fireEvent.click(await wifiType(), { metaKey: true });
+    cleanup();
+    nav.pathname = "/vi/ma-qr-wifi";
+    render(<QrEditor t={t} locale="vi" initialType="wifi" />);
+    await settle();
+    expect(document.activeElement).not.toBe(await wifiType());
+  });
+
+  it("keeps a page's own type when a tab leaves it, and shows the latest work when the page comes back", async () => {
+    // Next keeps a page it leaves mounted but hidden (Activity) and shows it again on return.
+    const page = (type: string, mode: "visible" | "hidden") => (
+      <Activity key={type} mode={mode}>
+        <div data-testid={type}>
+          <QrEditor t={t} locale="vi" initialType={type} />
+        </div>
+      </Activity>
+    );
+    const pageEl = (type: string) => screen.getByTestId(type);
+
+    const { rerender } = render(page("url", "visible"));
+    fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "example.com" } });
+    fireEvent.click(await typeTab("wifi", pageEl("url")));
+    expect(current(await typeTab("url", pageEl("url")))).toBe(true);
+
+    nav.pathname = "/vi/ma-qr-wifi";
+    rerender(
+      <>
+        {page("url", "hidden")}
+        {page("wifi", "visible")}
+      </>,
+    );
+    await within(pageEl("wifi")).findByLabelText(/Network name/);
+    await settle(); // the page has taken over the work handed to it
+    fireEvent.click(within(pageEl("wifi")).getByRole("tab", { name: t.designTabs.frame }));
+    fireEvent.click(within(pageEl("wifi")).getByRole("radio", { name: t.design.styles.frames.box }));
+    fireEvent.click(await typeTab("url", pageEl("wifi")));
+
+    nav.pathname = "/vi/ma-qr-link";
+    rerender(
+      <>
+        {page("url", "visible")}
+        {page("wifi", "hidden")}
+      </>,
+    );
+    await settle();
+    const urlPage = within(pageEl("url"));
+    expect(current(await typeTab("url", pageEl("url")))).toBe(true);
+    expect((urlPage.getByLabelText(/Website address/) as HTMLInputElement).value).toBe("example.com");
+    fireEvent.click(urlPage.getByRole("tab", { name: t.designTabs.frame }));
+    expect((urlPage.getByRole("radio", { name: t.design.styles.frames.box }) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("starts fresh when it was not reached through a type tab", async () => {
+    render(<QrEditor t={t} locale="vi" initialType="wifi" />);
+    expect(current(await wifiType())).toBe(true);
+    await settle();
+    expect(document.activeElement).not.toBe(await wifiType());
   });
 
   it("falls back to the first type when the API does not offer the requested one", async () => {
@@ -393,9 +520,10 @@ describe("QrEditor and linear barcodes", () => {
       ...catalog,
       types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
     });
+    nav.pathname = "/vi"; // the home page: GS1 has no page of its own and opens in place
     render(<QrEditor t={t} locale="vi" />);
     expect(screen.queryByRole("link", { name: t.barcodeLink })).toBeNull();
-    fireEvent.click(within(await screen.findByRole("group", { name: t.typesLabel })).getByLabelText(t.types.gs1));
+    fireEvent.click(await typeTab("gs1"));
     expect(screen.getByRole("link", { name: t.barcodeLink }).getAttribute("href")).toBe("/vi/tao-ma-vach");
   });
 });

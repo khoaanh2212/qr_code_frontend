@@ -59,7 +59,8 @@ export function PreviewPanel({
   /** A linear barcode: a wide proof, and the size is its width. */
   linear?: boolean;
 }) {
-  const ids = { size: useId(), sizeHelp: useId(), formatHelp: useId() };
+  // A radio group per editor: Next keeps a page it leaves mounted, so two can share the document.
+  const ids = { size: useId(), sizeHelp: useId(), formatHelp: useId(), format: useId() };
   const [fmt, setFmt] = useState<QrFormat>("png");
   const [size, setSize] = useState(1024);
   const [busy, setBusy] = useState(false);
@@ -158,7 +159,7 @@ export function PreviewPanel({
                   key={f}
                   className="inline-flex min-h-11 cursor-pointer items-center px-4 font-mono text-sm uppercase has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"
                 >
-                  <input type="radio" name="qr-format" value={f} checked={fmt === f} onChange={() => setFmt(f)} className="sr-only" />
+                  <input type="radio" name={ids.format} value={f} checked={fmt === f} onChange={() => setFmt(f)} className="sr-only" />
                   {f}
                 </label>
               ))}
