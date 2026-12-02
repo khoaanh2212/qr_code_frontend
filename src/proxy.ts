@@ -16,9 +16,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const { locale, rest, explicit } = splitLocale(pathname);
 
-  // Metadata images are linked as /en/opengraph-image-…: serve them, a redirected og:image is
-  // flaky in link previews.
-  const metadataImage = /^\/(opengraph-image|twitter-image)[^/]*$/.test(rest);
+  // Metadata images are linked as /en/opengraph-image-… (or /en/<page>/opengraph-image-… for a
+  // page's own): serve them, a redirected og:image is flaky in link previews.
+  const metadataImage = /\/(opengraph-image|twitter-image)[^/]*$/.test(rest);
   if (explicit && locale === DEFAULT_LOCALE && !metadataImage) {
     const url = request.nextUrl.clone();
     url.pathname = rest;

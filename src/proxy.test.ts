@@ -74,10 +74,17 @@ describe("proxy", () => {
     expect(location.pathname + location.search).toBe(want);
   });
 
-  it("serves the English share image under /en without a redirect", () => {
-    const res = run("/en/opengraph-image-1fzwx8?abc");
-    expect(res.status).toBe(200);
-    expect(res.headers.get("x-middleware-next")).toBe("1");
+  it.each(["/en/opengraph-image-1fzwx8?abc", "/en/pdf-qr-code/opengraph-image-ncs8gh?abc"])(
+    "serves the English share image %s under /en without a redirect",
+    (path) => {
+      const res = run(path);
+      expect(res.status).toBe(200);
+      expect(res.headers.get("x-middleware-next")).toBe("1");
+    },
+  );
+
+  it("still redirects an English page whose name only starts like an image", () => {
+    expect(run("/en/opengraph-image-guide/more").status).toBe(308);
   });
 });
 
