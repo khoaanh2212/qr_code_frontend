@@ -205,7 +205,7 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
             <p className="text-sm text-muted">{t.billedMonthly}</p>
           )}
           {yearlySaving > 0 && (
-            <p className="mt-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">{format(t.save, { percent: String(yearlySaving) })}</p>
+            <p className="mt-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-strong">{format(t.save, { percent: String(yearlySaving) })}</p>
           )}
         </div>
       )}

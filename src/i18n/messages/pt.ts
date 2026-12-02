@@ -17,7 +17,7 @@ export const pt = {
     cookies: {
       title: "Cookies",
       text: "Este site só usa os cookies de que precisa para funcionar: manter você conectado e proteger os formulários. Nenhum cookie de publicidade ou de rastreamento.",
-      more: "Saiba mais",
+      more: "Saiba mais sobre cookies",
       accept: "Entendi",
     },
   },

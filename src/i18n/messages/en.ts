@@ -22,7 +22,7 @@ export const en = {
     cookies: {
       title: "Cookies",
       text: "This site only uses the cookies it needs to work: keeping you signed in and protecting forms. No advertising or tracking cookies.",
-      more: "Learn more",
+      more: "Learn more about cookies",
       accept: "OK",
     },
   },

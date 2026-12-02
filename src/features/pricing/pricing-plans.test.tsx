@@ -91,7 +91,9 @@ describe("Pricing (backend PLAN item 63)", () => {
     expect(within(card(t.names.advanced)).getByText(format(t.billedYearly, { amount: "₫2,999,000" }))).toBeTruthy();
     fireEvent.click(within(starter).getByRole("radio", { name: t.monthly }));
     // 1 − 1,199,000 / (12 × 199,000) is 49.79%: rounded down.
-    expect(within(starter).getByText(format(t.save, { percent: "49" }))).toBeTruthy();
+    const save = within(starter).getByText(format(t.save, { percent: "49" }));
+    // On the soft accent background, the plain accent is 4.16:1; the strong one passes 4.5:1.
+    expect(save.className).toContain("text-accent-strong");
     fireEvent.click(within(starter).getByRole("radio", { name: t.yearly }));
     expect(within(starter).getByText(format(t.billedYearly, { amount: "₫1,199,000" }))).toBeTruthy();
   });

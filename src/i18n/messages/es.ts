@@ -17,7 +17,7 @@ export const es = {
     cookies: {
       title: "Cookies",
       text: "Este sitio solo usa las cookies que necesita para funcionar: mantener tu sesión y proteger los formularios. Sin cookies de publicidad ni de seguimiento.",
-      more: "Más información",
+      more: "Más información sobre las cookies",
       accept: "Entendido",
     },
   },
