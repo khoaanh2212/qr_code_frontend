@@ -804,7 +804,6 @@ export const vi = {
     trackScansHelp: "Đếm mọi lượt quét và đổi nơi mã dẫn tới sau khi in. Cần có tài khoản miễn phí.",
     trackScansContinue: "Tiếp tục với mã có theo dõi",
     trackScansNote: "Nội dung và thiết kế sẽ được mang theo. Mã tĩnh tải xuống thì không được theo dõi.",
-    pagesGroup: "Trang chúng tôi lưu trữ",
     pagePromo: {
       intro: "Một trang di động do chúng tôi lưu trữ cho bạn. Sửa bất cứ lúc nào, kể cả sau khi đã in mã.",
       benefitEdit: "Đổi nội dung mà không cần in lại",

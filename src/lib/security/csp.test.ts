@@ -81,7 +81,7 @@ describe("buildCsp", () => {
     const csp = buildCsp({ surface: "marketing", nonce: "bm9uY2UtMTIz", apiOrigin: api, dev: false });
     expect(csp).not.toContain("nonce-");
     expect(directives(csp).get("script-src")).toEqual(["'self'", "'unsafe-inline'"]);
-    // Only the API's sample pages (the generator's page tabs show them), nothing else.
+    // Only the API's sample pages (the hosted page types' public pages show them), nothing else.
     expect(directives(csp).get("frame-src")).toEqual([`${api}/v1/page-types/`]);
   });
 

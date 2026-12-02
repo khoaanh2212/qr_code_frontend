@@ -43,7 +43,7 @@ export default async function HomePage() {
         }}
       />
       <HomeHero t={t.home}>
-        <QrEditor t={t.generator} templates={t.templates} pageTypes={t.pages.types} locale={locale} />
+        <QrEditor t={t.generator} templates={t.templates} locale={locale} />
       </HomeHero>
       <UseCases t={t.home} locale={locale} />
       <QrBasics t={t.home} />

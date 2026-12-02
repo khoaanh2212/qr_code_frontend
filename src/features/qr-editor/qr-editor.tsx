@@ -18,9 +18,8 @@ import { DesignPanel } from "./design-panel";
 import { errorText } from "./error-text";
 import { ContentFields, fieldText, initialData } from "./fields";
 import { MobilePreviewBar } from "./mobile-preview-bar";
-import { PagePromo } from "./page-promo";
 import { PreviewPanel, type Blocker } from "./preview-panel";
-import { pageTab, TypePicker } from "./type-picker";
+import { TypePicker } from "./type-picker";
 import { useQrTypes } from "./use-qr-types";
 import { useRenderPreview } from "./use-render";
 
@@ -50,8 +49,6 @@ const DESIGN_FIELDS = new Set([
 const URL_FIELDS = new Set(["url", "website"]);
 /** The static types a dynamic code can lead to: the switch "Track scans" is offered for them. */
 const TRACKABLE = new Set(["url", "social"]);
-/** Hosted page types offered as tabs after the static ones (backend PLAN item 27d). */
-const PAGE_TABS = ["contact", "business", "pdf", "links", "menu", "app"] as const;
 const PREVIEW_ID = "qr-preview";
 
 // Typing the content changes only the content and the preview: the design controls (the style
@@ -72,15 +69,12 @@ const PREVIEW_SIZE = 512;
 export function QrEditor({
   t,
   templates,
-  pageTypes,
   initialType,
   locale,
 }: {
   t: T;
   /** Messages of design templates; without them the generator offers none. */
   templates?: Messages["templates"];
-  /** Names of the hosted page types; without them the generator offers no page tabs. */
-  pageTypes?: Messages["pages"]["types"];
   initialType?: string;
   locale: Locale;
 }) {
@@ -103,20 +97,18 @@ export function QrEditor({
       </div>
     );
   }
-  return <Editor t={t} templates={templates} pageTypes={pageTypes} types={state.catalog.types} initialType={initialType} locale={locale} />;
+  return <Editor t={t} templates={templates} types={state.catalog.types} initialType={initialType} locale={locale} />;
 }
 
 function Editor({
   t,
   templates,
-  pageTypes,
   types,
   initialType,
   locale,
 }: {
   t: T;
   templates?: Messages["templates"];
-  pageTypes?: Messages["pages"]["types"];
   types: QrType[];
   initialType?: string;
   locale: Locale;
@@ -134,17 +126,6 @@ function Editor({
     setTypeName(type);
     setTrack(false);
   }, []);
-  const pageTabs = useMemo(
-    () =>
-      pageTypes
-        ? PAGE_TABS.map((name) => {
-            const words = (pageTypes as Record<string, { name: string; help: string } | undefined>)[name];
-            return { name, label: words?.name ?? name, help: words?.help ?? "" };
-          })
-        : [],
-    [pageTypes],
-  );
-  const openPage = pageTabs.find((p) => pageTab(p.name) === typeName) ?? null;
 
   const qrType = types.find((x) => x.type === typeName) ?? types[0];
   const data = useMemo(() => dataByType[qrType.type] ?? initialData(qrType), [dataByType, qrType]);
@@ -154,8 +135,7 @@ function Editor({
   const contrastOk = designScannable(design);
 
   const contentOk = missing.length === 0 && problemNames.length === 0;
-  // A hosted page tab draws no code: nothing to render behind it.
-  const canRender = !openPage && contentOk && contrastOk;
+  const canRender = contentOk && contrastOk;
   const trackable = TRACKABLE.has(qrType.type);
   const request = useMemo(
     () =>
@@ -260,12 +240,8 @@ function Editor({
     // (each collapses) beside the preview. Siblings, not cards inside a card.
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
       <div className="min-w-0 lg:col-span-2">
-        <TypePickerMemo t={t} types={types} pages={pageTabs} value={openPage ? typeName : qrType.type} onChange={pickType} />
+        <TypePickerMemo t={t} types={types} value={qrType.type} onChange={pickType} />
       </div>
-      {openPage ? (
-        <PagePromo t={t} type={openPage.name} name={openPage.label} help={openPage.help} locale={locale} />
-      ) : (
-      <>
       <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
         <ContentFields
           t={t}
@@ -348,8 +324,6 @@ function Editor({
       </aside>
 
       <MobilePreviewBar t={t} src={blocker === null && !preview.error ? preview.src : null} targetId={PREVIEW_ID} />
-      </>
-      )}
     </div>
   );
 }

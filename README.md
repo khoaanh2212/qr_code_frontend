@@ -413,11 +413,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     page's frame (cover, button, social channels) is sent back as saved, and only a changed page
     or name is sent. Viewers and a locked code see it disabled and without a preview (previews
     are for editors). Lists and the code's header name a page code's destination "Hosted page".
-    The public generator (27d) offers hosted page tabs after the static types (contact,
-    business, PDF, links, menu, app): a tab shows what the page is, the API's sample in a phone
-    frame (the marketing CSP frames only `{api}/v1/page-types/`, sandboxed) and "Create this page
-    for free", which opens "New code" on that type (the type travels in the sessionStorage
-    hand-off, checked against `GET /v1/page-types` there). A website or social profile has a
+    The public generator offers only the free static types (2026-12-02, after the reference);
+    hosted page types have their own public pages, which show what the page is, the API's sample
+    in a phone frame (the marketing CSP frames only `{api}/v1/page-types/`, sandboxed) and
+    "Create this page for free", which opens "New code" on that type (the type travels in the
+    sessionStorage hand-off, checked against `GET /v1/page-types` there). A website or social profile has a
     "Track scans" switch instead of the old "Make it dynamic" link: on, the static download gives
     way to a tracked (dynamic) code made with the same content and look; a social profile opens
     as its preset. A video page's player
