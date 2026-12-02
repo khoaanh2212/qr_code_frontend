@@ -1,4 +1,5 @@
 import type { QrData, QrDesign } from "@/lib/qr/types";
+import type { DownloadChoice } from "./preview-panel";
 
 /**
  * The generator's work, handed to the next page when a type tab is followed ("/wifi-qr-code"
@@ -10,7 +11,10 @@ export interface Carried {
   /** The route path it was handed to ("/sms-qr-code"); no other page takes it. */
   path: string;
   dataByType: Record<string, QrData>;
+  /** Fields left once ("url.url"): their messages stay shown. */
+  touched: Record<string, true>;
   design: QrDesign;
+  download: DownloadChoice;
 }
 
 // shortcut: a navigation that never lands (a Back mid-way) leaves the entry behind; the age limit

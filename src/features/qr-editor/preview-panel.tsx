@@ -11,6 +11,13 @@ import { FORMATS, formatProblem, SIZE_MAX, SIZE_MIN, type QrDesign, type QrForma
 import { errorText } from "./error-text";
 import { render, type PreviewState } from "./use-render";
 
+export interface DownloadChoice {
+  format: QrFormat;
+  size: number;
+}
+
+export const DEFAULT_CHOICE: DownloadChoice = { format: "png", size: 1024 };
+
 type T = Messages["generator"];
 
 /** Why no printable code can be shown. */
@@ -36,6 +43,8 @@ export function PreviewPanel({
   formats = FORMATS,
   sizeMin = SIZE_MIN,
   linear = false,
+  choice: chosen,
+  onChoice,
 }: {
   t: T;
   preview: PreviewState;
@@ -58,11 +67,18 @@ export function PreviewPanel({
   sizeMin?: number;
   /** A linear barcode: a wide proof, and the size is its width. */
   linear?: boolean;
+  /** The download format and size, when the page keeps them (the generator carries them between type pages). */
+  choice?: DownloadChoice;
+  onChoice?: (update: (choice: DownloadChoice) => DownloadChoice) => void;
 }) {
   // A radio group per editor: Next keeps a page it leaves mounted, so two can share the document.
   const ids = { size: useId(), sizeHelp: useId(), formatHelp: useId(), format: useId() };
-  const [fmt, setFmt] = useState<QrFormat>("png");
-  const [size, setSize] = useState(1024);
+  const [own, setOwn] = useState<DownloadChoice>(DEFAULT_CHOICE);
+  const choice = chosen ?? own;
+  const setChoice = onChoice ?? setOwn;
+  const { format: fmt, size } = choice;
+  const setFmt = (format: QrFormat) => setChoice((c) => ({ ...c, format }));
+  const setSize = (n: number) => setChoice((c) => ({ ...c, size: n }));
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ kind: "saved" | "error"; text: string } | null>(null);
   const [noticeFor, setNoticeFor] = useState(contentKey);
