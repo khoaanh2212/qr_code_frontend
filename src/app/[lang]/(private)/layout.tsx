@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { baseMetadata, RootDocument } from "@/components/root-document";
 import { renderPerRequest } from "@/features/auth/private-shell";
 import { CookieNotice } from "@/features/legal/cookie-notice";
@@ -25,7 +26,7 @@ export default async function PrivateLayout({ children }: LayoutProps<"/[lang]">
   const t = await getMessages();
   const locale = await getLocale();
   return (
-    <RootDocument locale={locale} googleConnected={{ message: t.auth.googleConnected, dismiss: t.auth.noticeDismiss }}>
+    <RootDocument locale={locale} nonce={(await headers()).get("x-nonce") ?? undefined} googleConnected={{ message: t.auth.googleConnected, dismiss: t.auth.noticeDismiss }}>
       <CookieNotice t={t.legal.cookies} locale={locale} />
       {children}
       {/* A page with a bar fixed to the bottom (data-fixed-bar) keeps the footer above it. */}
