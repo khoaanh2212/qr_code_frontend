@@ -2,7 +2,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { en } from "@/i18n/messages/en";
-import { faqJsonLd, TypeGuide, withLinks } from "./type-guide";
+import { config } from "@/lib/config";
+import { breadcrumbJsonLd, faqJsonLd, TypeGuide, withLinks } from "./type-guide";
 
 afterEach(cleanup);
 
@@ -60,6 +61,25 @@ describe("links in the catalogs", () => {
     );
     expect(Object.values(targets[0]).filter(Boolean).length).toBeGreaterThan(0);
     for (const [i, t] of targets.entries()) expect(t, locales[i]).toEqual(targets[0]);
+  });
+});
+
+describe("breadcrumbJsonLd", () => {
+  const site = config.siteUrl;
+  it("links the home page and the page itself with absolute URLs in the visitor's language", () => {
+    expect(breadcrumbJsonLd("vi", "/wifi-qr-code", "Mã QR Wi-Fi")).toEqual({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ProofQR", item: `${site}/vi` },
+        { "@type": "ListItem", position: 2, name: "Mã QR Wi-Fi", item: `${site}/vi/wifi-qr-code` },
+      ],
+    });
+  });
+
+  it("uses unprefixed URLs for English", () => {
+    const items = breadcrumbJsonLd("en", "/pdf-qr-code", "PDF").itemListElement;
+    expect(items.map((i) => i.item)).toEqual([`${site}/`, `${site}/pdf-qr-code`]);
   });
 });
 

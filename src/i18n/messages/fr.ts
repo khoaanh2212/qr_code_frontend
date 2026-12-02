@@ -114,6 +114,7 @@ export const fr = {
   },
   home: {
     title: "Générateur de QR codes gratuit",
+    metaTitle: "Générateur de QR codes gratuit avec logo et suivi",
     description: "Créez des QR codes gratuits : liens, Wi-Fi, contacts, e-mails, SMS. Sans inscription ni expiration : PNG, SVG, PDF, ou suivi des scans avec un compte gratuit.",
     intro:
       "Créez des QR codes pour des liens, du texte, le Wi-Fi, des contacts, des e-mails, des SMS et des numéros de téléphone. Aucun compte requis.",

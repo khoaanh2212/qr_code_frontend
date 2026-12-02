@@ -12,7 +12,7 @@ import { SITE_NAME } from "@/lib/site";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages();
   return {
-    title: { absolute: `${t.home.title} | ${SITE_NAME}` },
+    title: { absolute: `${t.home.metaTitle} | ${SITE_NAME}` },
     description: t.home.description,
     alternates: alternatesFor(await getLocale(), "/"),
   };

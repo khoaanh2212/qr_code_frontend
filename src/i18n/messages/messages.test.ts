@@ -31,4 +31,11 @@ describe("messages", async () => {
     expect(length).toBeGreaterThanOrEqual(120);
     expect(length).toBeLessThanOrEqual(160);
   });
+
+  // "<metaTitle> | ProofQR" is the home page's <title>: results show about 60 characters.
+  it.each(LOCALES)("%s home title for search results fits 60 characters with the brand", async (locale) => {
+    const { metaTitle, title } = (await loadMessages(locale)).home;
+    expect(`${metaTitle} | ProofQR`.length).toBeLessThanOrEqual(60);
+    expect(metaTitle.length).toBeGreaterThan(title.length);
+  });
 });

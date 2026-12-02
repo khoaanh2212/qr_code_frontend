@@ -120,6 +120,8 @@ export const en = {
   },
   home: {
     title: "Free QR code generator",
+    /** The page's <title> (before " | ProofQR", 60 characters in all): longer than the heading. */
+    metaTitle: "Free QR code generator with logo and scan tracking",
     description: "Create free QR codes for links, Wi-Fi, contacts, email and SMS. No sign-up, no expiry: download PNG, SVG or PDF, or track scans with a free account.",
     intro:
       "Create QR codes for links, text, Wi-Fi, contacts, email, SMS and phone numbers. No account needed.",

@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
+import { config } from "@/lib/config";
+import { SITE_NAME } from "@/lib/site";
 
 /** The guide's words: a QR type's (typePages) or a hosted page type's (hostedPages). */
 export type GuideText = Omit<Messages["typePages"]["pages"]["url"], "linkLabel" | "title" | "description" | "intro">;
@@ -27,6 +29,24 @@ export function withLinks(text: string, locale: Locale): ReactNode[] {
   }
   out.push(text.slice(last));
   return out;
+}
+
+/** A BreadcrumbList "ProofQR > <name>" for the public page at `path` (without locale prefix). */
+export function breadcrumbJsonLd(locale: Locale, path: string, name: string) {
+  const crumbs: [string, string][] = [
+    [SITE_NAME, "/"],
+    [name, path],
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([n, p], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: n,
+      item: `${config.siteUrl}${localizePath(locale, p)}`,
+    })),
+  };
 }
 
 /** An FAQPage for a list of [question, answer] pairs; "[anchor](/path)" keeps only the anchor. */

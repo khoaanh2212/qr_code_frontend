@@ -114,6 +114,7 @@ export const vi = {
   },
   home: {
     title: "Tạo mã QR miễn phí",
+    metaTitle: "Tạo mã QR miễn phí có logo và theo dõi lượt quét",
     description: "Tạo mã QR miễn phí cho liên kết, Wi-Fi, danh thiếp, email và SMS. Không đăng ký, không hết hạn: tải PNG, SVG, PDF hoặc đếm lượt quét với tài khoản miễn phí.",
     intro:
       "Tạo mã QR cho liên kết, văn bản, Wi-Fi, danh thiếp, email, SMS và số điện thoại. Không cần tài khoản.",
