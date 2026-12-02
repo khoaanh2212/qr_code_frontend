@@ -460,7 +460,7 @@ describe("CodeForm", () => {
       expect(body.target_url).toBeUndefined();
       expect(body.page).toEqual({
         type: "links",
-        theme: { primary: "#0f766e", button: "#0f766e" },
+        theme: { primary: "#0b72d9", button: "#0b72d9" },
         content: { title: "Café Lan", links: [{ label: "Menu", url: "https://example.com/menu" }] },
       });
     });
@@ -484,7 +484,7 @@ describe("CodeForm", () => {
       await waitFor(() => expect(screen.getByText("PDF · 1 KB")).toBeTruthy());
       await click(w.skipDesign);
       const [body] = created() as Record<string, unknown>[];
-      expect(body.page).toEqual({ type: "pdf", theme: { primary: "#0f766e", button: "#0f766e" }, content: { pdf_upload_id: "pdf1", title: "Autumn menu" } });
+      expect(body.page).toEqual({ type: "pdf", theme: { primary: "#0b72d9", button: "#0b72d9" }, content: { pdf_upload_id: "pdf1", title: "Autumn menu" } });
     });
 
     it("names the missing fields of the page before going on, without calling the API", async () => {

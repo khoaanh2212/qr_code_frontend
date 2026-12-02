@@ -56,8 +56,8 @@ type Step = "destination" | "design";
 const SAMPLE_LINK = "https://example.com/AbCd1234";
 /** How long after a step change a click on a creating button is taken for a double click. */
 const STEP_GUARD_MS = 500;
-/** A hosted page's colors until the user picks others (the API's default page theme). */
-const DEFAULT_THEME = { primary: "#0f766e", button: "#0f766e" };
+/** A hosted page's colors until the user picks others (the brand Azure, as the API's sample pages). */
+const DEFAULT_THEME = { primary: "#0b72d9", button: "#0b72d9" };
 
 /**
  * "New dynamic code" in two steps: the destination (and a name), then the design beside a live
