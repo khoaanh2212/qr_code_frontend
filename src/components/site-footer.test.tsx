@@ -16,15 +16,15 @@ describe("SiteFooter", () => {
     }
     const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
     expect(href(vi.nav.pricing)).toBe("/vi/pricing");
-    expect(href(vi.barcode.linkLabel)).toBe("/vi/barcode-generator");
+    expect(href(vi.barcode.linkLabel)).toBe("/vi/tao-ma-vach");
     expect(href(vi.footer.reportAbuse)).toBe("/vi/report");
     expect(href(vi.legal.privacyTitle)).toBe("/vi/privacy");
     expect(href(vi.legal.termsTitle)).toBe("/vi/terms");
-    expect(href(vi.typePages.pages.wifi.linkLabel)).toBe("/vi/wifi-qr-code");
+    expect(href(vi.typePages.pages.wifi.linkLabel)).toBe("/vi/ma-qr-wifi");
     // Every page links the industry pages: internal links are how crawlers find and weigh them.
-    expect(href(vi.useCasePages.pages.restaurants.linkLabel)).toBe("/vi/qr-codes-for-restaurants");
-    expect(href(vi.useCasePages.pages.retail.linkLabel)).toBe("/vi/qr-codes-for-retail");
-    expect(href(vi.useCasePages.pages.realEstate.linkLabel)).toBe("/vi/qr-codes-for-real-estate");
+    expect(href(vi.useCasePages.pages.restaurants.linkLabel)).toBe("/vi/ma-qr-cho-nha-hang");
+    expect(href(vi.useCasePages.pages.retail.linkLabel)).toBe("/vi/ma-qr-cho-cua-hang");
+    expect(href(vi.useCasePages.pages.realEstate.linkLabel)).toBe("/vi/ma-qr-cho-bat-dong-san");
   });
 
   it("keeps every type link, the promise and the trademark notice", () => {

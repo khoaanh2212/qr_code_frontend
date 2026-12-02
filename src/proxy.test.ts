@@ -83,6 +83,29 @@ describe("proxy", () => {
     },
   );
 
+  it("serves a Vietnamese slug from the page's real route", () => {
+    const res = run("/vi/ma-qr-wifi?x=1");
+    const internal = new URL(res.headers.get("x-middleware-rewrite") ?? "");
+    expect(internal.pathname + internal.search).toBe("/vi/wifi-qr-code?x=1");
+    expect(res.headers.get("Content-Security-Policy")).not.toContain("nonce-");
+  });
+
+  it.each([
+    ["/vi/wifi-qr-code?x=1", "/vi/ma-qr-wifi?x=1"],
+    ["/vi/qr-codes-for-retail", "/vi/ma-qr-cho-cua-hang"],
+  ])("redirects the English slug %s to the Vietnamese URL %s", (path, want) => {
+    const res = run(path);
+    expect(res.status).toBe(308);
+    const location = new URL(res.headers.get("location") ?? "");
+    expect(location.pathname + location.search).toBe(want);
+  });
+
+  it.each(["/de/wifi-qr-code", "/vi/wifi-qr-code/opengraph-image-ncs8gh"])("passes %s through", (path) => {
+    const res = run(path);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-middleware-next")).toBe("1");
+  });
+
   it("still redirects an English page whose name only starts like an image", () => {
     expect(run("/en/opengraph-image-guide/more").status).toBe(308);
   });
