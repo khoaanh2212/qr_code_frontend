@@ -1851,7 +1851,7 @@ export const en = {
       columns: {
         name: "The code’s name, up to 100 characters. Only you see it.",
         target_url: "The page people reach when they scan. Starts with https://.",
-        fg: "Code color as a hex value, such as #0f766e.",
+        fg: "Code color as a hex value, such as #0b72d9.",
         bg: "Background color as a hex value, such as #ffffff.",
         module: "Pattern: square, rounded, dots, bars, small, hbars or diamond.",
         eye: "Eyes: square, rounded, circle or leaf.",
