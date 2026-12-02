@@ -1,6 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
+import { COOKIE_NOTICE_KEY, COOKIE_NOTICE_SEEN_SCRIPT } from "./cookie-notice-seen";
 import { LOCALES } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { loadLegal } from "@/i18n/messages/legal";
@@ -11,6 +15,7 @@ import { LegalFooter } from "./legal-footer";
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  delete document.documentElement.dataset.cookieNoticeSeen;
 });
 
 describe("legal pages", () => {
@@ -56,6 +61,26 @@ describe("CookieNotice", () => {
     render(<CookieNotice t={en.legal.cookies} locale="vi" />);
     await act(async () => {});
     expect(screen.queryByRole("region", { name: en.legal.cookies.title })).toBeNull();
+  });
+
+  // Drawn only after hydration, the notice pushed the whole page down (CLS 0.18 on mobile).
+  it("is in the server HTML, so a first visit never shifts the page after load", () => {
+    const html = renderToString(<CookieNotice t={en.legal.cookies} locale="vi" />);
+    expect(html).toContain("data-cookie-notice");
+    expect(html).toContain(en.legal.cookies.text);
+  });
+
+  it("is hidden before the first paint for a visitor who already understood it", () => {
+    const run = () => new Function(COOKIE_NOTICE_SEEN_SCRIPT)();
+    localStorage.removeItem(COOKIE_NOTICE_KEY);
+    delete document.documentElement.dataset.cookieNoticeSeen;
+    run();
+    expect(document.documentElement.dataset.cookieNoticeSeen).toBeUndefined();
+    localStorage.setItem(COOKIE_NOTICE_KEY, "ok");
+    run();
+    expect(document.documentElement.dataset.cookieNoticeSeen).toBe("");
+    const css = readFileSync(join(process.cwd(), "src/styles/globals.css"), "utf8");
+    expect(css).toMatch(/html\[data-cookie-notice-seen\] \[data-cookie-notice\]\s*\{\s*display: none;/);
   });
 });
 

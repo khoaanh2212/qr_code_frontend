@@ -6,34 +6,35 @@ import { Button } from "@/components/ui/button";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 
-const KEY = "proofqr:cookie-notice";
+import { COOKIE_NOTICE_KEY } from "./cookie-notice-seen";
 
 /**
  * The first-visit notice of which cookies the site sets (backend PLAN item 59, asked for like
  * qr-code-generator.com's). Every cookie is strictly necessary, so there is nothing to refuse:
- * "OK" only hides it, remembered in this browser. Drawn after mount (the choice lives in the
- * browser), so cached public pages stay the same for everyone. Not modal, and in the page's flow
- * above the header: it pushes the page down instead of covering fixed bars (the generator's
- * preview bar, the app's action bars), and keyboard users meet it first.
+ * "OK" only hides it, remembered in this browser. Not modal, and in the page's flow above the
+ * header: it pushes the page down instead of covering fixed bars (the generator's preview bar,
+ * the app's action bars), and keyboard users meet it first. It is in the server HTML, the same
+ * for everyone (cached public pages); COOKIE_NOTICE_SEEN_SCRIPT hides it before the first paint
+ * for a visitor who already understood it, so it never appears or vanishes after load.
  */
 export function CookieNotice({ t, locale }: { t: Messages["legal"]["cookies"]; locale: Locale }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const titleId = useId();
   useEffect(() => {
     let seen = false;
     try {
-      seen = localStorage.getItem(KEY) === "ok";
+      seen = localStorage.getItem(COOKIE_NOTICE_KEY) === "ok";
     } catch {
-      // Storage blocked: show it; "OK" then hides it for this page view.
+      // Storage blocked: keep it; "OK" then hides it for this page view.
     }
-    // The choice is only known in the browser: read once after mount.
+    // Already hidden by COOKIE_NOTICE_SEEN_SCRIPT; this drops it from the tree.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!seen) setOpen(true);
+    if (seen) setOpen(false);
   }, []);
   if (!open) return null;
   function accept() {
     try {
-      localStorage.setItem(KEY, "ok");
+      localStorage.setItem(COOKIE_NOTICE_KEY, "ok");
     } catch {
       // Storage blocked: hidden until the next page load.
     }
@@ -41,6 +42,7 @@ export function CookieNotice({ t, locale }: { t: Messages["legal"]["cookies"]; l
   }
   return (
     <section
+      data-cookie-notice
       aria-labelledby={titleId}
       className="border-b border-border bg-surface px-4 py-3"
     >

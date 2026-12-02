@@ -312,6 +312,11 @@ select:disabled {
   }
 }
 
+/* Set by COOKIE_NOTICE_SEEN_SCRIPT before the first paint: the notice was already understood. */
+html[data-cookie-notice-seen] [data-cookie-notice] {
+  display: none;
+}
+
 /* The header stays on top while scrolling: in-page links land below it. */
 html {
   scroll-padding-top: var(--header-h);
