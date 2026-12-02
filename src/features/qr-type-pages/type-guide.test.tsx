@@ -2,7 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { en } from "@/i18n/messages/en";
-import { TypeGuide, withLinks } from "./type-guide";
+import { faqJsonLd, TypeGuide, withLinks } from "./type-guide";
 
 afterEach(cleanup);
 
@@ -60,5 +60,15 @@ describe("links in the catalogs", () => {
     );
     expect(Object.values(targets[0]).filter(Boolean).length).toBeGreaterThan(0);
     for (const [i, t] of targets.entries()) expect(t, locales[i]).toEqual(targets[0]);
+  });
+});
+
+describe("faqJsonLd", () => {
+  it("builds an FAQPage and keeps link anchors as plain text", () => {
+    expect(faqJsonLd([["Is it free?", "Yes, see [pricing](/pricing)."]])).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [{ "@type": "Question", name: "Is it free?", acceptedAnswer: { "@type": "Answer", text: "Yes, see pricing." } }],
+    });
   });
 });

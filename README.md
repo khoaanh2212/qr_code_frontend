@@ -155,9 +155,10 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
    style anchors, and listed in the sitemap. Slugs are English in every language and never change
    once published (a rename needs a 308 redirect). Copy rules: claims must match what the API
    does (static content, nothing stored, no scan tracking); check facts in the backend encoders.
-   Later, once Search Console has data: localized slugs, a longer home page description,
-   structured data (needs a CSP-safe way to emit JSON-LD, since `dangerouslySetInnerHTML` is
-   banned).
+   Structured data (JSON-LD) done: `FAQPage` on every per-type page and the home FAQ,
+   `Organization` and `WebSite` on the home page, emitted by `src/components/json-ld.tsx` (the one
+   sanctioned `dangerouslySetInnerHTML`: catalog and config data only, `<`, `>`, `&` escaped).
+   Later, once Search Console has data: localized slugs, a longer home page description.
 5. ~~Google login~~ Done (backend items 18-21): "Continue with Google" on login and sign-up
    (`src/features/auth/google.tsx`, a link to the API, shown when `NEXT_PUBLIC_GOOGLE_LOGIN=true`),
    the failed-login message, and login methods on `/app/account/security` (password set or not,

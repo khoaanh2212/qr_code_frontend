@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 
@@ -28,6 +29,19 @@ export function withLinks(text: string, locale: Locale): ReactNode[] {
   return out;
 }
 
+/** An FAQPage for a list of [question, answer] pairs; "[anchor](/path)" keeps only the anchor. */
+export function faqJsonLd(items: readonly (readonly [string, string])[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a.replace(LINK, "$1") },
+    })),
+  };
+}
+
 /**
  * The text of one per-type page below the generator: how-to steps, details specific to the type
  * and its questions. All of it is server-rendered (the generator above it renders in the
@@ -40,7 +54,7 @@ export function TypeGuide({ page, faqTitle, locale }: { page: GuideText; faqTitl
     [page.q2, page.a2],
     [page.q3, page.a3],
     [page.q4, page.a4],
-  ];
+  ] as const;
   return (
     <div className="grid gap-10 border-t border-border pt-8 lg:grid-cols-2 lg:gap-12">
       <div className="flex flex-col gap-10">
@@ -71,6 +85,7 @@ export function TypeGuide({ page, faqTitle, locale }: { page: GuideText; faqTitl
         </section>
       </div>
       <section aria-labelledby="faq-heading" className="flex flex-col gap-4">
+        <JsonLd data={faqJsonLd(faq)} />
         <h2 id="faq-heading" className="text-lg font-semibold">
           {faqTitle}
         </h2>
