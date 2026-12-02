@@ -11,7 +11,7 @@ describe("SiteFooter", () => {
   it("groups the links under titled columns, localized to the page's language", () => {
     render(<SiteFooter locale="vi" t={vi} />);
     const footer = screen.getByRole("contentinfo");
-    for (const heading of [vi.home.types.staticTitle, vi.home.types.hostedTitle, vi.footer.product, vi.footer.legal]) {
+    for (const heading of [vi.home.types.staticTitle, vi.home.types.hostedTitle, vi.useCasePages.title, vi.footer.product, vi.footer.legal]) {
       expect(within(footer).getByRole("heading", { name: heading, level: 2 })).toBeTruthy();
     }
     const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
@@ -21,6 +21,10 @@ describe("SiteFooter", () => {
     expect(href(vi.legal.privacyTitle)).toBe("/vi/privacy");
     expect(href(vi.legal.termsTitle)).toBe("/vi/terms");
     expect(href(vi.typePages.pages.wifi.linkLabel)).toBe("/vi/wifi-qr-code");
+    // Every page links the industry pages: internal links are how crawlers find and weigh them.
+    expect(href(vi.useCasePages.pages.restaurants.linkLabel)).toBe("/vi/qr-codes-for-restaurants");
+    expect(href(vi.useCasePages.pages.retail.linkLabel)).toBe("/vi/qr-codes-for-retail");
+    expect(href(vi.useCasePages.pages.realEstate.linkLabel)).toBe("/vi/qr-codes-for-real-estate");
   });
 
   it("keeps every type link, the promise and the trademark notice", () => {

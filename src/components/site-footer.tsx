@@ -4,6 +4,7 @@ import { LogoMark } from "@/components/brand/logo";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { qrPageLinks, TYPE_PAGES } from "@/lib/qr/type-pages";
+import { USE_CASE_PAGES } from "@/lib/qr/use-case-pages";
 import { SITE_NAME } from "@/lib/site";
 
 // 44px targets on phones (PRODUCT.md), a tighter list once a pointer is likely.
@@ -62,6 +63,9 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
             </Column>
           </nav>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-1 lg:content-start">
+            <Column title={t.useCasePages.title}>
+              {list(USE_CASE_PAGES.map(({ slug, key }) => ({ path: `/${slug}`, label: t.useCasePages.pages[key].linkLabel })))}
+            </Column>
             <Column title={t.footer.product}>
               {list([
                 { path: "/pricing", label: t.nav.pricing },

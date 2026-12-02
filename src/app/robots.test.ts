@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { LOCALES, localizePath } from "@/i18n/config";
 import { TERMS_VERSION } from "@/lib/legal";
 import { QR_PAGE_PATHS } from "@/lib/qr/type-pages";
+import { USE_CASE_PATHS } from "@/lib/qr/use-case-pages";
 import { PRIVATE_PREFIXES } from "@/lib/security/csp";
 import robots from "./robots";
 import sitemap from "./sitemap";
@@ -23,10 +24,10 @@ describe("robots.txt", () => {
 });
 
 describe("sitemap", () => {
-  it("lists the home page, every per-type page, the barcode generator, pricing and the legal pages in every language with alternates", () => {
+  it("lists the home page, every per-type and industry page, the barcode generator, pricing and the legal pages in every language with alternates", () => {
     const entries = sitemap();
     const urls = entries.map((e) => new URL(e.url).pathname).sort();
-    const paths = ["/", ...QR_PAGE_PATHS, "/barcode-generator", "/pricing", "/privacy", "/terms"];
+    const paths = ["/", ...QR_PAGE_PATHS, ...USE_CASE_PATHS, "/barcode-generator", "/pricing", "/privacy", "/terms"];
     expect(urls).toEqual(LOCALES.flatMap((l) => paths.map((p) => localizePath(l, p))).sort());
     expect(urls).toContain("/vi/wifi-qr-code");
     expect(urls).toContain("/vi/pdf-qr-code");
