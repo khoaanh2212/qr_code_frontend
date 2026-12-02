@@ -17,7 +17,7 @@ export const vi = {
     cookies: {
       title: "Cookie",
       text: "Trang này chỉ dùng những cookie cần thiết để hoạt động: giữ bạn đăng nhập và bảo vệ biểu mẫu. Không có cookie quảng cáo hay theo dõi.",
-      more: "Tìm hiểu thêm",
+      more: "Tìm hiểu thêm về cookie",
       accept: "Đã hiểu",
     },
   },

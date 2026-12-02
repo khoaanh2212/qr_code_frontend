@@ -85,6 +85,12 @@ describe("CookieNotice", () => {
 });
 
 describe("translations", () => {
+  // A bare "Learn more" link says nothing out of context (Lighthouse SEO link-text).
+  it("name what the cookie notice's link leads to", async () => {
+    const { loadMessages } = await import("@/i18n/messages");
+    for (const locale of LOCALES) expect((await loadMessages(locale)).legal.cookies.more, locale).toMatch(/cookie/i);
+  });
+
   it("keep every slot a sentence fills with a link or a date", async () => {
     const { loadMessages } = await import("@/i18n/messages");
     for (const locale of LOCALES) {
