@@ -28,9 +28,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { HOSTED_PAGES, TYPE_PAGES } from "@/lib/qr/type-pages";
+import { faqJsonLd } from "@/features/qr-type-pages/type-guide";
 
 type T = Messages["home"];
 
@@ -154,6 +156,7 @@ export function HomeFaq({ t }: { t: T }) {
   ];
   return (
     <section aria-labelledby="home-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <JsonLd data={faqJsonLd(groups.flatMap(([, items]) => items))} />
       <h2 id="home-faq-heading" className="text-center text-3xl font-semibold tracking-tight">
         {f.title}
       </h2>

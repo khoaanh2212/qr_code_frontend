@@ -46,7 +46,8 @@ a page never keeps the other surface's Content Security Policy.
   (UI + logic of one feature), `src/lib` (framework-free code: API client, security, navigation) and
   `src/components` (design system).
 - Never use `dangerouslySetInnerHTML` (ESLint enforces it); emails, names and QR content are
-  user-controlled.
+  user-controlled. The one exception is `src/components/json-ld.tsx` (escaped structured data);
+  pass it catalog and config data only, never user content.
 - Redirect targets taken from the URL (`return_to`) go through `safeReturnTo`.
 - The session guard (`RequireSession`) is a convenience; the API authorizes every request. Server
   components under `/app` never fetch per-user data: their output is sent before the guard runs.
