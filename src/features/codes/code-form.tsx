@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { PlanLink } from "@/features/account/plan-link";
 import { FormAlert, TextLink } from "@/components/form/form-bits";
 import { Button } from "@/components/ui/button";
@@ -61,8 +61,10 @@ const DEFAULT_THEME = { primary: "#0b72d9", button: "#0b72d9" };
 
 /**
  * "New dynamic code" in two steps: the destination (and a name), then the design beside a live
- * preview. The code is created by the last button only ("Create dynamic code", or "Create with
- * the default design" on the first step), so leaving earlier leaves nothing behind. Afterwards
+ * preview. The code is created by the last button ("Create dynamic code", or "Create with the
+ * default design" on the first step), or by itself when the generator's Download with "Track
+ * scans" on sent the visitor here (the hand-off's `auto`); otherwise leaving earlier leaves
+ * nothing behind. Afterwards
  * the list greets the new code with its download dialog (`?ready=`). The actions sit in a bar
  * fixed to the bottom edge at every width; on narrow screens it also carries a thumbnail of the
  * preview that jumps to it.
@@ -134,6 +136,19 @@ export function CodeForm({
   const formId = useId();
 
   const contrastOk = lookScannable(look);
+
+  // The generator's Download with "Track scans" on: make the code as soon as the bot check passes,
+  // once (after qr-code-generator.com, where sign-up ends in the dashboard with the code).
+  const autoCreate = useRef(handoff?.auto === true);
+  const [autoPending, setAutoPending] = useState(handoff?.auto === true);
+  const createNow = useEffectEvent(() => void create(look));
+  useEffect(() => {
+    if (!autoCreate.current || !token || !workspace) return;
+    autoCreate.current = false;
+    createNow();
+    // create() is busy from here; its outcome (a redirect or an error) is shown as usual.
+    setAutoPending(false);
+  }, [token, workspace]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -510,6 +525,11 @@ export function CodeForm({
           onToken={setToken}
         />
       </div>
+      {(autoPending || (busy && step === "destination")) && (
+        <p role="status" className="text-sm font-medium">
+          {w.autoCreating}
+        </p>
+      )}
       <FormAlert message={alert} />
       {alert && error?.limit && <PlanLink label={t.errors.limitLink} />}
 

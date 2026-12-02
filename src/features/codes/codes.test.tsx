@@ -206,6 +206,14 @@ describe("CodeForm", () => {
     expect(created()).toEqual([]);
   });
 
+  it("creates the generator's tracked code by itself once the check passes (after sign-up, like the reference)", async () => {
+    serveCreate();
+    saveHandoff({ url: "https://example.com/menu", auto: true });
+    renderForm();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/app?ready=c1"));
+    expect(created()).toEqual([{ name: "", target_url: "https://example.com/menu", design: { fg: "#000000", bg: "#ffffff" }, captcha_token: "dev-token" }]);
+  });
+
   it("creates with the default design straight from the first step", async () => {
     serveCreate();
     renderForm();

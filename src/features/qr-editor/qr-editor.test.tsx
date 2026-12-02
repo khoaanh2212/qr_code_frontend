@@ -140,23 +140,26 @@ describe("QrEditor", () => {
     expect(await screen.findByAltText(t.preview.alt)).toBeTruthy();
   });
 
-  it("tracks a website's scans through a dynamic code: the switch trades the download for it", async () => {
+  it("tracks a website's scans like the reference: Download stays, and a visitor is asked to sign up with the code in view", async () => {
     render(<QrEditor t={t} locale="vi" />);
     const input = await screen.findByLabelText(/Website address/);
     fireEvent.change(input, { target: { value: "https://example.com/menu" } });
     await settle();
     const track = screen.getByRole("switch", { name: t.trackScans });
     expect(track.getAttribute("aria-checked")).toBe("false");
-    expect(screen.getByRole("button", { name: /Download/ })).toBeTruthy();
-    expect(screen.queryByRole("link", { name: t.trackScansContinue })).toBeNull();
 
     fireEvent.click(track);
     expect(track.getAttribute("aria-checked")).toBe("true");
-    expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
-    const link = screen.getByRole("link", { name: t.trackScansContinue });
-    expect(link.getAttribute("href")).toBe("/vi/app/codes/new");
-    fireEvent.click(link);
+    fireEvent.click(screen.getByRole("button", { name: /Download/ }));
+    // The generator gives way to the sign-up prompt, the code still in view.
+    expect(screen.getByRole("heading", { name: t.signupPrompt.title })).toBeTruthy();
+    expect(screen.queryByLabelText(/Website address/)).toBeNull();
+    expect(screen.getByText("https://example.com/menu")).toBeTruthy();
+    const back = encodeURIComponent("/vi/app/codes/new");
+    expect(screen.getByRole("link", { name: t.signupPrompt.signup }).getAttribute("href")).toBe(`/vi/register?return_to=${back}`);
+    expect(screen.getByRole("link", { name: t.signupPrompt.login }).getAttribute("href")).toBe(`/vi/login?return_to=${back}`);
     expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}")).toEqual({
+      auto: true,
       url: "https://example.com/menu",
       fg: "#000000",
       bg: "#ffffff",
@@ -176,10 +179,33 @@ describe("QrEditor", () => {
         logoIcon: "",
       },
     });
-    sessionStorage.clear();
 
-    fireEvent.click(track);
-    expect(screen.getByRole("button", { name: /Download/ })).toBeTruthy();
+    // Back to the generator, as it was, and no hand-off left to create a code later.
+    fireEvent.click(screen.getByRole("button", { name: t.signupPrompt.back }));
+    expect(sessionStorage.getItem("proofqr:dynamic-handoff")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /Download/ }));
+    expect((screen.getByLabelText(/Website address/) as HTMLInputElement).value).toBe("https://example.com/menu");
+    expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("makes a signed-in visitor's tracked code straight away, in the dashboard", async () => {
+    localStorage.setItem("proofqr:signed-in", "1");
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    try {
+      render(<QrEditor t={t} locale="en" />);
+      fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "https://example.com/menu" } });
+      await settle();
+      fireEvent.click(screen.getByRole("switch", { name: t.trackScans }));
+      fireEvent.click(screen.getByRole("button", { name: /Download/ }));
+      expect(assign).toHaveBeenCalledWith("/app/codes/new");
+      expect(screen.queryByRole("heading", { name: t.signupPrompt.title })).toBeNull();
+      expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}")).toMatchObject({ auto: true, url: "https://example.com/menu" });
+    } finally {
+      vi.unstubAllGlobals();
+      localStorage.clear();
+      sessionStorage.clear();
+    }
   });
 
   it("starts every type with scan tracking off, and toggles from its label too", async () => {
@@ -217,7 +243,8 @@ describe("QrEditor", () => {
     render(<QrEditor t={t} locale="en" initialType="social" />);
     fireEvent.change(await screen.findByLabelText(new RegExp(t.fields.social.username.label)), { target: { value: "@proofqr" } });
     fireEvent.click(screen.getByRole("switch", { name: t.trackScans }));
-    fireEvent.click(screen.getByRole("link", { name: t.trackScansContinue }));
+    await settle();
+    fireEvent.click(screen.getByRole("button", { name: /Download/ }));
     expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}").url).toBe("https://www.instagram.com/proofqr/");
     sessionStorage.clear();
   });

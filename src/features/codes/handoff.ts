@@ -15,6 +15,8 @@ export interface Handoff {
   opens?: string;
   fg?: string;
   bg?: string;
+  /** Create the code as soon as the form can (the generator's Download with "Track scans" on). */
+  auto?: boolean;
   /** Pattern, eyes and frame of the generator's design. */
   style?: Partial<Omit<CodeLook, "fg" | "bg" | "margin">>;
 }
@@ -41,11 +43,11 @@ export function readHandoff(): Handoff | null {
     if (!raw) return null;
     const v: unknown = JSON.parse(raw);
     if (!v || typeof v !== "object" || typeof (v as Handoff).url !== "string") return null;
-    const { url, opens, fg, bg, style } = v as Handoff;
+    const { url, opens, fg, bg, style, auto } = v as Handoff;
     const hex = (c: unknown) => (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : undefined);
     const look = style && typeof style === "object" ? safeLook(style) : {};
     const pageType = typeof opens === "string" && /^[a-z][a-z_]{0,31}$/.test(opens) ? opens : undefined;
-    return { url: url.slice(0, 2048), ...(pageType ? { opens: pageType } : {}), fg: hex(fg), bg: hex(bg), style: look };
+    return { url: url.slice(0, 2048), ...(pageType ? { opens: pageType } : {}), ...(auto === true ? { auto } : {}), fg: hex(fg), bg: hex(bg), style: look };
   } catch {
     return null;
   }

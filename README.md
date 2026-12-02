@@ -170,7 +170,8 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
 6. ~~Dynamic codes~~ Done (backend items 35-37, `src/features/codes`): the dashboard at `/app`
    lists the current workspace's codes; `/app/codes/new` creates one (Turnstile), prefilled when
    the generator's "Track scans" switch (website and social types) hands over the destination and colors through
-   sessionStorage; `/app/codes/{id}` shows the code image and short link (copy, PNG/SVG download),
+   sessionStorage, and its Download then creates the code by itself (after sign-up or login when
+   nobody is signed in, like qr-code-generator.com); `/app/codes/{id}` shows the code image and short link (copy, PNG/SVG download),
    edits destination and name, pauses and resumes, shows 30 days of scans as a bar chart (with a
    table view) plus top countries and devices, and deletes after a confirmation. Locked codes are
    read-only. Custom date ranges come later; team workspaces came with item 32.
@@ -418,9 +419,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     in a phone frame (the marketing CSP frames only `{api}/v1/page-types/`, sandboxed) and
     "Create this page for free", which opens "New code" on that type (the type travels in the
     sessionStorage hand-off, checked against `GET /v1/page-types` there). A website or social profile has a
-    "Track scans" switch instead of the old "Make it dynamic" link: on, the static download gives
-    way to a tracked (dynamic) code made with the same content and look; a social profile opens
-    as its preset. A video page's player
+    "Track scans" switch instead of the old "Make it dynamic" link: on, Download (no format or
+    size options) makes a tracked (dynamic) code with the same content and look: a signed-in
+    browser goes to "New code", which creates it once the bot check passes; otherwise the
+    generator gives way to a sign-up prompt with the code in view, and sign-up or login returns
+    to "New code" (`return_to`). A social profile opens as its preset. A video page's player
     stays blank in the live preview (the sandboxed frame runs no script, nor do frames inside it);
     the type's sample and the page itself play it.
 29. Legal pages, consent and cookie notice (backend PLAN item 59b, `src/features/legal`):

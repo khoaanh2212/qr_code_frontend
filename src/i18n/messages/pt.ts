@@ -802,8 +802,14 @@ export const pt = {
     urlExamples: ["https://www.meu-site.com.br/", "https://www.meu-site.com.br/cardapio", "https://www.meu-site.com.br/evento", "https://www.meu-site.com.br/avaliacoes", "https://www.meu-site.com.br/contato"],
     trackScans: "Acompanhar leituras",
     trackScansHelp: "Conte cada leitura e mude para onde o código leva depois de imprimir. Requer uma conta grátis.",
-    trackScansContinue: "Continuar com um código rastreado",
-    trackScansNote: "Seu conteúdo e seu design vão junto. Um código estático baixado não é rastreado.",
+    signupPrompt: {
+      title: "Cadastre-se para baixar seu QR Code",
+      text: "Um código rastreado fica na sua conta grátis. Cadastre-se ou entre e nós o criamos para você, com este conteúdo e design.",
+      signup: "Cadastre-se grátis",
+      login: "Já tenho uma conta",
+      back: "Voltar ao gerador",
+      yourCode: "Seu código",
+    },
     pagePromo: {
       intro: "Uma página móvel que hospedamos para você. Edite quando quiser, mesmo depois de imprimir o código.",
       benefitEdit: "Mude o conteúdo sem reimprimir",
@@ -1572,6 +1578,7 @@ export const pt = {
       bulkRateLimited: "Muitas alterações de uma vez. Tente o restante novamente em {seconds} segundos.",
     },
     wizard: {
+      autoCreating: "Criando seu código rastreado…",
       steps: "Etapas",
       stepDestination: "Destino",
       stepDesign: "Design",
