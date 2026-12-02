@@ -449,6 +449,34 @@ describe("QrEditor", () => {
     expect(document.activeElement).not.toBe(await wifiType());
   });
 
+  it("carries the field errors already shown and the download format and size", async () => {
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    const input = await screen.findByLabelText(/Website address/);
+    fireEvent.change(input, { target: { value: "ftp://example.com" } });
+    fireEvent.blur(input);
+    expect(screen.getByText(t.validation.url)).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "svg" }));
+    fireEvent.change(screen.getByLabelText(t.download.size), { target: { value: "2048" } });
+    fireEvent.click(await wifiType());
+    cleanup();
+
+    nav.pathname = "/vi/ma-qr-wifi";
+    render(<QrEditor t={t} locale="vi" initialType="wifi" />);
+    await screen.findByLabelText(/Network name/);
+    await settle();
+    expect((screen.getByRole("radio", { name: "svg" }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText(t.download.size) as HTMLInputElement).value).toBe("2048");
+    fireEvent.click(await typeTab("url"));
+    cleanup();
+
+    nav.pathname = "/vi/ma-qr-link";
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
+    await screen.findByLabelText(/Website address/);
+    await settle();
+    // The address was left wrong on the first visit: its message is still there.
+    expect(screen.getByText(t.validation.url)).toBeTruthy();
+  });
+
   it("keeps a page's own type when a tab leaves it, and shows the latest work when the page comes back", async () => {
     // Next keeps a page it leaves mounted but hidden (Activity) and shows it again on return.
     const page = (type: string, mode: "visible" | "hidden") => (
@@ -463,6 +491,7 @@ describe("QrEditor", () => {
     const { rerender } = render(page("url", "visible"));
     fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "example.com" } });
     fireEvent.click(await typeTab("wifi", pageEl("url")));
+    const urlPage = within(pageEl("url"));
     expect(current(await typeTab("url", pageEl("url")))).toBe(true);
 
     nav.pathname = "/vi/ma-qr-wifi";
@@ -474,6 +503,9 @@ describe("QrEditor", () => {
     );
     await within(pageEl("wifi")).findByLabelText(/Network name/);
     await settle(); // the page has taken over the work handed to it
+    const wifiPage = within(pageEl("wifi"));
+    fireEvent.click(wifiPage.getByRole("radio", { name: "svg" }));
+    fireEvent.change(wifiPage.getByLabelText(t.download.size), { target: { value: "2048" } });
     fireEvent.click(within(pageEl("wifi")).getByRole("tab", { name: t.designTabs.frame }));
     fireEvent.click(within(pageEl("wifi")).getByRole("radio", { name: t.design.styles.frames.box }));
     fireEvent.click(await typeTab("url", pageEl("wifi")));
@@ -486,8 +518,9 @@ describe("QrEditor", () => {
       </>,
     );
     await settle();
-    const urlPage = within(pageEl("url"));
     expect(current(await typeTab("url", pageEl("url")))).toBe(true);
+    expect((urlPage.getByRole("radio", { name: "svg" }) as HTMLInputElement).checked).toBe(true);
+    expect((urlPage.getByLabelText(t.download.size) as HTMLInputElement).value).toBe("2048");
     expect((urlPage.getByLabelText(/Website address/) as HTMLInputElement).value).toBe("example.com");
     fireEvent.click(urlPage.getByRole("tab", { name: t.designTabs.frame }));
     expect((urlPage.getByRole("radio", { name: t.design.styles.frames.box }) as HTMLInputElement).checked).toBe(true);

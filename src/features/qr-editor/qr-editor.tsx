@@ -20,7 +20,7 @@ import { DesignPanel } from "./design-panel";
 import { errorText } from "./error-text";
 import { ContentFields, fieldText, initialData } from "./fields";
 import { MobilePreviewBar } from "./mobile-preview-bar";
-import { PreviewPanel, type Blocker } from "./preview-panel";
+import { DEFAULT_CHOICE, PreviewPanel, type Blocker } from "./preview-panel";
 import { SignupPrompt } from "./signup-prompt";
 import { carry, clearCarried, peekCarried } from "./tab-carry";
 import { TypePicker } from "./type-picker";
@@ -140,15 +140,16 @@ function Editor({
     () => types.find((x) => x.type === (initialType ?? carried?.type))?.type ?? types[0].type,
   );
   const [dataByType, setDataByType] = useState<Record<string, QrData>>(() => carried?.dataByType ?? {});
-  const [touched, setTouched] = useState<Record<string, true>>({});
+  const [touched, setTouched] = useState<Record<string, true>>(() => carried?.touched ?? {});
   const [design, setDesign] = useState<QrDesign>(() => carried?.design ?? DEFAULT_DESIGN);
+  const [download, setDownload] = useState(() => carried?.download ?? DEFAULT_CHOICE);
   const [track, setTrack] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
   // The latest work, for the tab handler without re-creating it (and the memoized tabs) per keystroke.
-  const work = useRef({ dataByType, design });
+  const work = useRef({ dataByType, touched, design, download });
   useEffect(() => {
-    work.current = { dataByType, design };
-  }, [dataByType, design]);
+    work.current = { dataByType, touched, design, download };
+  }, [dataByType, touched, design, download]);
   // Runs on mount and whenever Next shows this page again (it keeps a page it leaves mounted but
   // hidden): the work done on the other pages since then comes along.
   useEffect(() => {
@@ -157,7 +158,9 @@ function Editor({
     clearCarried();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- taken once from outside React (tab-carry) when the page shows
     setDataByType(latest.dataByType);
+    setTouched(latest.touched);
     setDesign(latest.design);
+    setDownload(latest.download);
     // A type page is its type; the home page shows the type that was picked.
     if (!initialType && types.some((x) => x.type === latest.type)) setTypeName(latest.type);
     setTrack(false);
@@ -407,6 +410,8 @@ function Editor({
                 buildRenderRequest({ type: qrType.type, data, design, format, size }, { post: true })
               }
               onTrackedDownload={trackable && track ? startTracked : undefined}
+              choice={download}
+              onChoice={setDownload}
             />
           </aside>
 
