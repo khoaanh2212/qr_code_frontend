@@ -802,8 +802,14 @@ export const fr = {
     urlExamples: ["https://www.mon-site-web.fr/", "https://www.mon-site-web.fr/menu", "https://www.mon-site-web.fr/evenement", "https://www.mon-site-web.fr/avis", "https://www.mon-site-web.fr/contact"],
     trackScans: "Suivre les scans",
     trackScansHelp: "Comptez chaque scan et changez la destination du code après l’impression. Nécessite un compte gratuit.",
-    trackScansContinue: "Continuer avec un code suivi",
-    trackScansNote: "Votre contenu et votre design suivent. Un code statique téléchargé n’est pas suivi.",
+    signupPrompt: {
+      title: "Inscrivez-vous pour télécharger votre QR code",
+      text: "Un code suivi se trouve dans votre compte gratuit. Inscrivez-vous ou connectez-vous et nous le créons pour vous, avec ce contenu et ce design.",
+      signup: "Inscription gratuite",
+      login: "J’ai déjà un compte",
+      back: "Retour au générateur",
+      yourCode: "Votre code",
+    },
     pagePromo: {
       intro: "Une page mobile que nous hébergeons pour vous. Modifiable à tout moment, même après l’impression du code.",
       benefitEdit: "Changez le contenu sans réimprimer",
@@ -1572,6 +1578,7 @@ export const fr = {
       bulkRateLimited: "Trop de modifications à la fois. Réessayez le reste dans {seconds} secondes.",
     },
     wizard: {
+      autoCreating: "Création de votre code suivi…",
       steps: "Étapes",
       stepDestination: "Destination",
       stepDesign: "Design",

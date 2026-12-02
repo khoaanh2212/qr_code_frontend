@@ -809,8 +809,14 @@ export const en = {
     urlExamples: ["https://www.my-website.com/", "https://www.my-website.com/menu", "https://www.my-website.com/event", "https://www.my-website.com/reviews", "https://www.my-website.com/contact"],
     trackScans: "Track scans",
     trackScansHelp: "Count every scan and change where the code leads after printing. Needs a free account.",
-    trackScansContinue: "Continue with a tracked code",
-    trackScansNote: "Your content and design go along. A downloaded static code is not tracked.",
+    signupPrompt: {
+      title: "Sign up to download your QR code",
+      text: "A tracked code lives in your free account. Sign up or log in and we create it for you, with this content and design.",
+      signup: "Sign up for free",
+      login: "I have an account",
+      back: "Back to the generator",
+      yourCode: "Your code",
+    },
     pagePromo: {
       intro: "A mobile page we host for you. Edit it any time, even after the code is printed.",
       benefitEdit: "Change the content without reprinting",
@@ -1624,6 +1630,7 @@ export const en = {
     },
     /** The two steps of creating a dynamic code: destination, then design with a preview. */
     wizard: {
+      autoCreating: "Creating your tracked code…",
       steps: "Steps",
       stepDestination: "Destination",
       stepDesign: "Design",

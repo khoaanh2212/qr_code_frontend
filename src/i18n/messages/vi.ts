@@ -802,8 +802,14 @@ export const vi = {
     urlExamples: ["https://www.ten-mien-cua-ban.vn/", "https://www.ten-mien-cua-ban.vn/thuc-don", "https://www.ten-mien-cua-ban.vn/su-kien", "https://www.ten-mien-cua-ban.vn/danh-gia", "https://www.ten-mien-cua-ban.vn/lien-he"],
     trackScans: "Theo dõi lượt quét",
     trackScansHelp: "Đếm mọi lượt quét và đổi nơi mã dẫn tới sau khi in. Cần có tài khoản miễn phí.",
-    trackScansContinue: "Tiếp tục với mã có theo dõi",
-    trackScansNote: "Nội dung và thiết kế sẽ được mang theo. Mã tĩnh tải xuống thì không được theo dõi.",
+    signupPrompt: {
+      title: "Đăng ký để tải mã QR của bạn",
+      text: "Mã có theo dõi lượt quét nằm trong tài khoản miễn phí của bạn. Đăng ký hoặc đăng nhập, chúng tôi sẽ tạo mã với đúng nội dung và thiết kế này.",
+      signup: "Đăng ký miễn phí",
+      login: "Tôi đã có tài khoản",
+      back: "Quay lại trình tạo mã",
+      yourCode: "Mã của bạn",
+    },
     pagePromo: {
       intro: "Một trang di động do chúng tôi lưu trữ cho bạn. Sửa bất cứ lúc nào, kể cả sau khi đã in mã.",
       benefitEdit: "Đổi nội dung mà không cần in lại",
@@ -1572,6 +1578,7 @@ export const vi = {
       bulkRateLimited: "Bạn thay đổi quá nhiều cùng lúc. Hãy thử phần còn lại sau {seconds} giây.",
     },
     wizard: {
+      autoCreating: "Đang tạo mã có theo dõi của bạn…",
       steps: "Các bước",
       stepDestination: "Đích đến",
       stepDesign: "Thiết kế",
