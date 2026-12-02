@@ -11,31 +11,24 @@ import { StylePicker } from "./style-picker";
 
 type T = Messages["generator"];
 
-// Frame first, then logo, like the reference generator (qr-code-generator.com).
-const TABS = ["frame", "logo", "colors", "shape", "more"] as const;
+// The reference generator's three tabs (qr-code-generator.com): frame, logo, then color & shape.
+const TABS = ["frame", "logo", "colorShape"] as const;
 type Tab = (typeof TABS)[number];
+
+const COLOR_SHAPE_FIELDS = [
+  "fg", "bg", "gradient", "fg2", "gradient_angle", "gradient_stops",
+  "module", "eye_frame", "eye_ball", "eye_color", "eye_ball_color",
+  "ecc", "margin", "size",
+];
 
 /** The tab that holds each design field, so a field the server refused is shown, not hidden. */
 const TAB_OF_FIELD: Record<string, Tab> = {
-  fg: "colors",
-  bg: "colors",
-  gradient: "colors",
-  fg2: "colors",
-  gradient_angle: "colors",
-  gradient_stops: "colors",
-  module: "shape",
-  eye_frame: "shape",
-  eye_ball: "shape",
-  eye_color: "shape",
-  eye_ball_color: "shape",
+  ...Object.fromEntries(COLOR_SHAPE_FIELDS.map((f) => [f, "colorShape" as const])),
   frame: "frame",
   frame_text: "frame",
   frame_color: "frame",
   logo: "logo",
   logo_icon: "logo",
-  ecc: "more",
-  margin: "more",
-  size: "more",
 };
 
 export function DesignPanel({
@@ -45,6 +38,7 @@ export function DesignPanel({
   contrastOk,
   error,
   captionAction,
+  frameExtra,
 }: {
   t: T;
   design: QrDesign;
@@ -54,6 +48,8 @@ export function DesignPanel({
   error?: { field: string; message: string };
   /** Under the frame caption (e.g. a sign-in link when the caption needs an account). */
   captionAction?: ReactNode;
+  /** At the top of the Frame tab (the generator's design templates). Memoize it: the panel is. */
+  frameExtra?: ReactNode;
 }) {
   const ids = { ecc: useId(), margin: useId(), logo: useId(), logoHelp: useId(), logoError: useId(), tabs: useId() };
   const [tab, setTab] = useState<Tab>(() => (error && TAB_OF_FIELD[error.field]) || "frame");
@@ -65,7 +61,7 @@ export function DesignPanel({
     const errorTab = TAB_OF_FIELD[error.field];
     if (errorTab) setTab(errorTab);
   }
-  // Kept here, not in the style picker, so it survives the Shape tab being closed.
+  // Kept here, not in the style picker, so it survives the Color & Shape tab being closed.
   const [perEye, setPerEye] = useState(false);
   const tabRefs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({});
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -133,7 +129,7 @@ export function DesignPanel({
             tabIndex={tab === name ? 0 : -1}
             onClick={() => setTab(name)}
             onKeyDown={onTabKey}
-            className="-mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:text-foreground aria-selected:border-accent aria-selected:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            className="-mb-px inline-flex min-h-11 grow basis-0 items-center justify-center border-b-2 border-transparent px-2 text-center text-sm font-medium text-muted transition-colors duration-150 hover:text-foreground aria-selected:border-accent aria-selected:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
           >
             {t.designTabs[name]}
           </button>
@@ -147,23 +143,28 @@ export function DesignPanel({
         tabIndex={0}
         className="flex flex-col gap-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        {tab === "colors" && (
-          <ColorFields t={t} value={design} onChange={(update) => onChange((d) => ({ ...d, ...update(d) }))} />
-        )}
-        {(tab === "shape" || tab === "frame") && (
+        {tab === "frame" && frameExtra}
+        {(tab === "colorShape" || tab === "frame") && (
           <StylePicker
             t={t}
             design={design}
             onChange={onChange}
             error={error}
             captionAction={captionAction}
-            part={tab}
+            part={tab === "frame" ? "frame" : "shape"}
             perEye={perEye}
             onPerEyeChange={setPerEye}
           />
         )}
+        {tab === "colorShape" && (
+          <ColorFields t={t} value={design} onChange={(update) => onChange((d) => ({ ...d, ...update(d) }))} />
+        )}
         {tab === "logo" && (
           <>
+            {/* Built-in icons first, then the upload, as on the reference. */}
+            {!design.logo && (
+              <LogoIconPicker t={t} value={design.logoIcon} onPick={(logoIcon) => onChange((d) => ({ ...d, logoIcon }))} />
+            )}
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium">{t.design.logo}</span>
               {design.logo ? (
@@ -220,12 +221,9 @@ export function DesignPanel({
                 </p>
               )}
             </div>
-            {!design.logo && (
-              <LogoIconPicker t={t} value={design.logoIcon} onPick={(logoIcon) => onChange((d) => ({ ...d, logoIcon }))} />
-            )}
           </>
         )}
-        {tab === "more" && (
+        {tab === "colorShape" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor={ids.ecc} className="text-sm font-medium">

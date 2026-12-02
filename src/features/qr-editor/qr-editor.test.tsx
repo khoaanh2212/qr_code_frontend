@@ -75,12 +75,12 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
   it("keeps the design options' state across a collapse", async () => {
     render(<QrEditor t={t} locale="en" />);
     await screen.findByLabelText(/Website address/);
-    fireEvent.click(screen.getByRole("tab", { name: t.designTabs.shape }));
+    fireEvent.click(screen.getByRole("tab", { name: t.designTabs.colorShape }));
     fireEvent.click(screen.getByRole("checkbox", { name: t.design.perEye }));
     const design = screen.getByRole("button", { name: t.sections.design });
     fireEvent.click(design);
     fireEvent.click(design);
-    expect(screen.getByRole("tab", { name: t.designTabs.shape }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: t.designTabs.colorShape }).getAttribute("aria-selected")).toBe("true");
     expect((screen.getByRole("checkbox", { name: t.design.perEye }) as HTMLInputElement).checked).toBe(true);
   });
 

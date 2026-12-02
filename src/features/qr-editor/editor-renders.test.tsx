@@ -56,7 +56,7 @@ describe("QrEditor rendering", () => {
     render(<QrEditor t={en.generator} locale="en" />);
     const input = await screen.findByLabelText(/Website address/);
     // The style picker draws on the Shape tab (the design options sit in tabs).
-    fireEvent.click(screen.getByRole("tab", { name: en.generator.designTabs.shape }));
+    fireEvent.click(screen.getByRole("tab", { name: en.generator.designTabs.colorShape }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(10);
     });

@@ -909,11 +909,9 @@ export const pt = {
     },
     designTabs: {
       label: "Opções de design",
-      colors: "Cores",
-      shape: "Forma",
       frame: "Moldura",
       logo: "Logo",
-      more: "Mais",
+      colorShape: "Cor e forma",
     },
     design: {
       fg: "Cor do código",

@@ -909,11 +909,9 @@ export const vi = {
     },
     designTabs: {
       label: "Tùy chọn thiết kế",
-      colors: "Màu sắc",
-      shape: "Hình dạng",
       frame: "Khung",
       logo: "Logo",
-      more: "Nâng cao",
+      colorShape: "Màu & hình dạng",
     },
     design: {
       fg: "Màu mã",

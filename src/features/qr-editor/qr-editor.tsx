@@ -235,6 +235,13 @@ function Editor({
       [qrType.type]: { ...(prev[qrType.type] ?? initialData(qrType)), [name]: value },
     }));
 
+  // In the Frame tab, as a memoized node: the design panel is memoized too.
+  const templatesControl = useMemo(
+    () =>
+      templates && <GeneratorTemplates t={templates} locale={locale} currentDesign={currentTemplateDesign} onApply={applyTemplateDesign} />,
+    [templates, locale, currentTemplateDesign, applyTemplateDesign],
+  );
+
   return (
     // After qr-code-generator.com's home: the type row, then a Content card and a Design card
     // (each collapses) beside the preview. Siblings, not cards inside a card.
@@ -277,15 +284,8 @@ function Editor({
         className="min-w-0 lg:col-start-1 lg:row-start-3"
         forceOpen={Boolean(designError) || !contrastOk}
       >
-        {templates && (
-          <GeneratorTemplates
-            t={templates}
-            locale={locale}
-            currentDesign={currentTemplateDesign}
-            onApply={applyTemplateDesign}
-          />
-        )}
         <DesignPanelMemo
+          frameExtra={templatesControl}
           t={t}
           design={design}
           onChange={setDesign}
