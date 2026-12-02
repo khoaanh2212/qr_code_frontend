@@ -10,13 +10,13 @@ afterEach(cleanup);
 
 describe("TypePicker", () => {
   it("names the GS1 product type in words, not its API name", () => {
-    render(<TypePicker t={en.generator} types={[{ type: "gs1", fields: [] }]} value="gs1" onChange={() => {}} />);
-    expect(screen.getByRole("radio", { name: "Product (GS1)" })).toBeTruthy();
+    render(<TypePicker t={en.generator} types={[{ type: "gs1", fields: [] }]} value="gs1" hrefs={{ gs1: "/" }} onPick={() => {}} />);
+    expect(screen.getByRole("link", { name: "Product (GS1)" })).toBeTruthy();
   });
 
   it("names the static vCard type \"vCard\"", () => {
-    render(<TypePicker t={en.generator} types={[{ type: "vcard", fields: [] }]} value="vcard" onChange={() => {}} />);
-    expect(screen.getByRole("radio", { name: "vCard" })).toBeTruthy();
+    render(<TypePicker t={en.generator} types={[{ type: "vcard", fields: [] }]} value="vcard" hrefs={{ vcard: "/vcard-qr-code" }} onPick={() => {}} />);
+    expect(screen.getByRole("link", { name: "vCard" }).getAttribute("aria-current")).toBe("page");
   });
 
   it("labels every GS1 field in every language", async () => {
