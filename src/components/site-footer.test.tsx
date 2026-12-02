@@ -11,7 +11,7 @@ describe("SiteFooter", () => {
   it("groups the links under titled columns, localized to the page's language", () => {
     render(<SiteFooter locale="vi" t={vi} />);
     const footer = screen.getByRole("contentinfo");
-    for (const heading of [vi.typePages.allTypes, vi.footer.product, vi.footer.legal]) {
+    for (const heading of [vi.home.types.staticTitle, vi.home.types.hostedTitle, vi.footer.product, vi.footer.legal]) {
       expect(within(footer).getByRole("heading", { name: heading, level: 2 })).toBeTruthy();
     }
     const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
@@ -27,6 +27,11 @@ describe("SiteFooter", () => {
     render(<SiteFooter locale="en" t={en} />);
     const types = screen.getByRole("navigation", { name: en.typePages.allTypes });
     expect(within(types).getAllByRole("link")).toHaveLength(21);
+    // Split in two short lists after the reference footer, static codes first.
+    const lists = within(types).getAllByRole("list");
+    expect(lists.map((l) => within(l).getAllByRole("link").length)).toEqual([7, 14]);
+    expect(within(lists[0]).getByRole("link", { name: en.typePages.pages.url.linkLabel })).toBeTruthy();
+    expect(within(lists[1]).getByRole("link", { name: en.hostedPages.pages.pdf.linkLabel })).toBeTruthy();
     expect(screen.getByText(en.footer.staticForever)).toBeTruthy();
     expect(screen.getByText(en.legal.trademark)).toBeTruthy();
   });

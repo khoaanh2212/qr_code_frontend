@@ -201,6 +201,13 @@ title in Signal Teal Dark, with three promises below it; use cases are Signal Te
 call to sign up is a Signal Teal band with a white button. The generator keeps its white panel, so
 the QR code still sits on white. No user counts, customer logos or photos: there are none to show.
 
+**The Footer Exception (user's decision, 2026-12-02).** The public footer follows qr-code-generator.com's
+footer layout: a full-width Ink band, the mark and promise on the left, short link columns with small
+capital titles in Signal Teal Dark (static codes; hosted pages in two sub-columns; product and legal
+stacked in one column), links in Paper at 75%, and the QR Code trademark notice under a faint rule.
+No social icons, badges or language picker: there are no accounts or certifications to show, and the
+header already carries the language.
+
 ## Typography
 
 **Body Font:** Geist (with Arial, Helvetica, sans-serif), self-hosted through `next/font`.
