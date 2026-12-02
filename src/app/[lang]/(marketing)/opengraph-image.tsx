@@ -28,7 +28,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
         <div style={{ position: "relative", width: 48 * u, height: 48 * u, display: "flex", flexShrink: 0 }}>
           <div style={box(10.5, 10.5, 27, 27, ink)} />
           <div style={box(14.36, 14.36, 19.28, 19.28, "#fafaf9")} />
-          <div style={box(18.21, 18.21, 11.58, 11.58, "#0f766e")} />
+          <div style={box(18.21, 18.21, 11.58, 11.58, "#0b72d9")} />
           <div style={box(3, 3, 8, 2.5, ink)} />
           <div style={box(3, 3, 2.5, 8, ink)} />
           <div style={box(37, 3, 8, 2.5, ink)} />
@@ -41,7 +41,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>{SITE_NAME}</div>
           <div style={{ fontSize: 40, color: "#57534e", lineHeight: 1.25 }}>{t.home.title}</div>
-          <div style={{ fontSize: 28, color: "#0f766e" }}>{t.footer.staticForever}</div>
+          <div style={{ fontSize: 28, color: "#0b72d9" }}>{t.footer.staticForever}</div>
         </div>
       </div>
     ),

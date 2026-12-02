@@ -54,7 +54,7 @@ export function PagePromo({
           <Link
             href={localizePath(locale, "/app/codes/new")}
             onClick={() => saveHandoff({ url: "", opens: type })}
-            className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent/90"
+            className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-strong"
           >
             {p.create}
           </Link>

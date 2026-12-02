@@ -1,7 +1,7 @@
 import { SITE_NAME } from "@/lib/site";
 
 /**
- * The ProofQR mark (DESIGN.md "Brand mark"): a QR finder pattern with a Signal Teal centre,
+ * The ProofQR mark (DESIGN.md "Brand mark"): a QR finder pattern with a Signal Blue centre,
  * framed by four crop marks. Ink follows `currentColor` and the gaps are transparent, so the
  * mark works on paper and on dark grounds alike.
  */

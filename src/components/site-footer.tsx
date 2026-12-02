@@ -8,12 +8,12 @@ import { SITE_NAME } from "@/lib/site";
 
 // 44px targets on phones (PRODUCT.md), a tighter list once a pointer is likely.
 const LINK =
-  "inline-flex min-h-11 items-center text-background/75 underline-offset-4 transition-colors duration-150 hover:text-background hover:underline focus-visible:outline-[#2dd4bf] lg:min-h-8";
+  "inline-flex min-h-11 items-center text-white/85 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline focus-visible:outline-white lg:min-h-8";
 
 function Column({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h2 className="text-xs font-bold tracking-widest text-[#2dd4bf] uppercase">{title}</h2>
+      <h2 className="text-xs font-bold tracking-widest text-white uppercase">{title}</h2>
       {children}
     </div>
   );
@@ -21,7 +21,7 @@ function Column({ title, children, className = "" }: { title: string; children: 
 
 /**
  * Footer of the public pages, laid out after qr-code-generator.com's footer (DESIGN.md "The
- * Footer Exception"): an Ink band with the mark and promise, the type pages split into static
+ * Footer Exception"): an Azure Strong band with the mark and promise, the type pages split into static
  * codes and hosted pages (the one navigation landmark for them, so crawlers and screen readers
  * find them once), product and legal stacked in one column, and QR Code's trademark notice below.
  */
@@ -41,15 +41,15 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
   return (
     // pb-28 below lg: every public page has the generator, whose fixed mobile preview bar
     // would otherwise cover the end of the footer.
-    <footer className="bg-foreground text-sm text-background">
+    <footer className="bg-accent-strong text-sm text-white">
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-28 lg:pb-10">
         <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_3fr_1fr]">
           <div>
-            <Link href={localizePath(locale, "/")} className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight">
+            <Link href={localizePath(locale, "/")} className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight [--accent:#ffffff]">
               <LogoMark />
               {SITE_NAME}
             </Link>
-            <p className="mt-2 max-w-xs text-pretty text-background/75">{t.footer.staticForever}</p>
+            <p className="mt-2 max-w-xs text-pretty text-white/85">{t.footer.staticForever}</p>
           </div>
           {/* Lists fill column by column; on phones each list takes the full width in two columns.
               The row counts fit 7 static and 14 hosted pages: a new page adds a column, so revisit them. */}
@@ -77,7 +77,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
             </Column>
           </div>
         </div>
-        <p className="mt-10 border-t border-background/15 pt-5 text-xs text-background/60">{t.legal.trademark}</p>
+        <p className="mt-10 border-t border-white/25 pt-5 text-xs text-white/85">{t.legal.trademark}</p>
       </div>
     </footer>
   );

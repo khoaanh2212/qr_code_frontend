@@ -256,7 +256,7 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
               <Link
                 href={newHref}
                 title={t.newCode}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90 max-sm:w-11 max-sm:rounded-full sm:px-4"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong max-sm:w-11 max-sm:rounded-full sm:px-4"
               >
                 <Plus aria-hidden="true" className="size-4 max-sm:size-5" />
                 <span className="max-sm:sr-only">{t.newCode}</span>

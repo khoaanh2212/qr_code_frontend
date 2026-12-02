@@ -171,7 +171,7 @@ export const DEFAULT_DESIGN: QrDesign = {
   frameColor: "",
   logoIcon: "",
   gradient: "",
-  fg2: "#0f766e",
+  fg2: "#0b72d9",
   gradientAngle: 0,
   gradientStops: null,
   transparent: false,

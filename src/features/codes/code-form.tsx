@@ -56,7 +56,7 @@ type Step = "destination" | "design";
 const SAMPLE_LINK = "https://example.com/AbCd1234";
 /** How long after a step change a click on a creating button is taken for a double click. */
 const STEP_GUARD_MS = 500;
-/** A hosted page's colors until the user picks others (ProofQR's own teal). */
+/** A hosted page's colors until the user picks others (the API's default page theme). */
 const DEFAULT_THEME = { primary: "#0f766e", button: "#0f766e" };
 
 /**

@@ -8,10 +8,12 @@ colors:
   rule: "#d6d3d1"
   control-edge: "#78716c"
   sheet: "#ffffff"
-  signal-teal: "#0f766e"
+  signal-blue: "#0b72d9"
   on-signal: "#ffffff"
-  signal-wash: "#e6f4f1"
-  masthead: "#e7f0ee"
+  signal-blue-strong: "#095cb0"
+  signal-wash: "#e8f1fb"
+  navy: "#0b3a6e"
+  masthead: "#e8eff7"
   stop-red: "#b91c1c"
   caution-amber: "#92400e"
   paper-dark: "#0c0a09"
@@ -20,10 +22,10 @@ colors:
   rule-dark: "#44403c"
   control-edge-dark: "#8a837c"
   sheet-dark: "#1c1917"
-  signal-teal-dark: "#2dd4bf"
-  on-signal-dark: "#042f2e"
-  signal-wash-dark: "#0f2e2b"
-  masthead-dark: "#141f1d"
+  signal-blue-dark: "#38bdf8"
+  on-signal-dark: "#082f49"
+  signal-wash-dark: "#0c2238"
+  masthead-dark: "#121a22"
   stop-red-dark: "#fca5a5"
   caution-amber-dark: "#fcd34d"
 typography:
@@ -77,7 +79,7 @@ spacing:
   2xl: "40px"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-teal}"
+    backgroundColor: "{colors.signal-blue}"
     textColor: "{colors.on-signal}"
     rounded: "{rounded.control}"
     padding: "0 16px"
@@ -139,7 +141,7 @@ category look outright: no ad banners, pop-ups, blinking upgrade buttons or fake
 decorative purple gradients, glassmorphism or neon glow.
 
 **Key Characteristics:**
-- Warm paper ground, deep ink text, one signal teal for action and state.
+- Warm paper ground, deep ink text, one signal blue for action and state.
 - Standard web controls, firm borders (3:1 or better), 44 px touch targets on phones.
 - Flat surfaces separated by rules and tone; shadows only for what floats above content.
 - A proof frame with crop marks whose color carries the state of what it holds.
@@ -147,14 +149,14 @@ decorative purple gradients, glassmorphism or neon glow.
 
 ## Colors
 
-A restrained warm-stone palette with a single teal signal; every color has a light and a dark value
+A restrained warm-stone palette with a single blue signal; every color has a light and a dark value
 and both are tokens.
 
 ### Primary
-- **Signal Teal** (`signal-teal`, dark `signal-teal-dark`): the only accent. Primary buttons, the
+- **Signal Blue** (`signal-blue`, dark `signal-blue-dark`): the only accent. Primary buttons, the
   selected type tile's border, focus rings, text selection, the caret, checkbox and slider fill,
   the "saved" check. It means "act here" or "this is ready".
-- **On Signal** (`on-signal`, dark `on-signal-dark`): text and icons placed on Signal Teal.
+- **On Signal** (`on-signal`, dark `on-signal-dark`): text and icons placed on Signal Blue.
 - **Signal Wash** (`signal-wash`, dark `signal-wash-dark`): the quiet fill of a selected tile; the
   only tinted surface.
 
@@ -165,7 +167,7 @@ nothing uses them now, and `:root` declares `color-scheme: light`.
 ### Neutral
 - **Paper** (`paper`, dark `paper-dark`): the page ground. Warm, never pure white.
 - **Sheet** (`sheet`, dark `sheet-dark`): panels, inputs and tiles that sit on the paper.
-- **Masthead** (`masthead`, dark `masthead-dark`): the header band, a teal-tinted paper that gives
+- **Masthead** (`masthead`, dark `masthead-dark`): the header band, a blue-tinted paper that gives
   the shell its color without competing with the signal.
 - **Ink** (`ink`, dark `ink-dark`): headings, body text, values.
 - **Ink Muted** (`ink-muted`, dark `ink-muted-dark`): help text, captions, the spec line; 6:1 or
@@ -181,8 +183,9 @@ nothing uses them now, and `:root` declares `color-scheme: light`.
   contrast, incomplete content) and the crop marks of a proof that cannot print yet.
 
 ### Named Rules
-**The One Signal Rule.** Signal Teal is the only accent. It marks the primary action of an area and
-state, never decoration; there is at most one teal button in view per area.
+**The One Signal Rule.** Signal Blue is the only accent. As text it sits on Paper or Sheet only (4.5:1);
+on Signal Wash or the Masthead it is for icons and edges (3:1). It marks the primary action of an area and
+state, never decoration; there is at most one blue button in view per area.
 
 **The Two Edges Rule.** Rule color outlines structure; Control Edge outlines what responds to
 input. A border that looks interactive must be interactive.
@@ -190,21 +193,22 @@ input. A border that looks interactive must be interactive.
 **The Paper Rule.** The QR code always sits on white. A proof is never shown on a dark tile.
 
 **The Pricing Exception (user's decision, 2026-12-01).** `/pricing` follows qr-code-generator.com's
-pricing look, in ProofQR's own colours: each plan card has a tinted header block (Signal Teal Soft on
-the most popular plan, a 4% ink tint on the others), every plan's button is Signal Teal, the yearly
-saving is a soft-teal pill, and the Enterprise note is a Signal Teal band with white text. Nothing
+pricing look, in ProofQR's own colours: each plan card has a tinted header block (Signal Blue Soft on
+the most popular plan, a 4% ink tint on the others), every plan's button is Signal Blue, the yearly
+saving is a soft-blue pill, and the Enterprise note is a Signal Blue band with white text. Nothing
 else on the site takes these tints; their logo, fonts, wording and illustrations are never used.
 
 **The Home Exception (user's decision, 2026-12-01).** The home page follows qr-code-generator.com's
-home the same way: the generator sits on a full-width Ink band (`mx-[calc(50%-50vw)]`), inside a Paper card, under a small capital
-title in Signal Teal Dark, with three promises below it; use cases are Signal Teal Soft tiles; the
-call to sign up is a Signal Teal band with a white button. The generator keeps its white panel, so
+home the same way: the generator sits on a full-width Navy band (2026-12-02: Ink read as too dark) (`mx-[calc(50%-50vw)]`), inside a Paper card, under a small capital
+title in Signal Blue Dark, with three promises below it; use cases are Signal Blue Soft tiles; the
+call to sign up is a Signal Blue band with a white button. The generator keeps its white panel, so
 the QR code still sits on white. No user counts, customer logos or photos: there are none to show.
 
 **The Footer Exception (user's decision, 2026-12-02).** The public footer follows qr-code-generator.com's
-footer layout: a full-width Ink band, the mark and promise on the left, short link columns with small
-capital titles in Signal Teal Dark (static codes; hosted pages in two sub-columns; product and legal
-stacked in one column), links in Paper at 75%, and the QR Code trademark notice under a faint rule.
+footer layout: a full-width Signal Blue Strong band (the reference's brand-blue footer; Ink read as
+too dark), the mark (white centre) and promise on the left, short link columns with small white
+capital titles (static codes; hosted pages in two sub-columns; product and legal
+stacked in one column), links in white at 85%, and the QR Code trademark notice under a faint rule.
 No social icons, badges or language picker: there are no accounts or certifications to show, and the
 header already carries the language.
 
@@ -226,7 +230,7 @@ reserved for measured values, so a number set in mono always means "exact".
 - **Label** (500, 0.875rem, 1.43): field labels, tile labels, buttons in compact places.
 - **Caption** (400, 0.75rem, 1.33): help text and field errors under inputs.
 - **Spec** (Geist Mono 400, 0.75rem, tabular numerals): measurements and codes (`PNG · 1024 × 1024 px`,
-  `#0F766E`).
+  `#0B72D9`).
 
 ### Named Rules
 **The Measured Mono Rule.** Monospace appears only for values that are measured or exact (sizes,
@@ -260,7 +264,7 @@ large figure (the title size, tabular numerals), set in Ink with its unit in mut
 Below 640px the same parts stack and the code grows to 9rem on a tinted panel in the middle.
 
 A guided flow (creating a code) names its steps in a row under the title: a numbered disc and a
-label each, the current one in Signal Teal, the others outlined. Its actions live in a bar fixed to
+label each, the current one in Signal Blue, the others outlined. Its actions live in a bar fixed to
 the bottom edge at every width (Surface, a Rule line above, the primary action last), and the page
 keeps room below so nothing ends under it. The design step is the tool-page grid: options left, the
 proof right in the 22rem column that stays in view; below 1024px the proof comes first and the bar
@@ -268,7 +272,7 @@ shows it as a 44px thumbnail that jumps back to it.
 
 A report page (a code's insights) is built from Surface panels with a Rule outline and 20px
 padding, 16px apart: what the thing is, then its figures, then its charts two abreast from 1024px.
-A figure is the display size with tabular numerals under a muted label. Charts use Signal Teal for
+A figure is the display size with tabular numerals under a muted label. Charts use Signal Blue for
 the main series and its 35% tint for the secondary one, never a second hue; every chart has its
 numbers as a table behind a toggle.
 
@@ -298,23 +302,24 @@ proof.
 ### Buttons
 Firm and unambiguous.
 - **Shape:** gently rounded (6px).
-- **Primary:** Signal Teal fill, On Signal text, 600 weight, 48px tall, with a leading icon when it
+- **Primary:** Signal Blue fill, On Signal text, 600 weight, 48px tall, with a leading icon when it
   starts a file action (download). One per area.
 - **Secondary:** sheet fill, Control Edge border, ink text, 44px tall; hover adds a 5% ink tint.
-- **Hover / Focus / Disabled:** hover lowers opacity to 90% (150ms); focus shows a 2px Signal Teal
+- **Hover / Focus / Disabled:** a Signal Blue fill darkens to Signal Blue Strong on hover (opacity would take white text below
+  4.5:1), other buttons lower opacity to 90% (150ms); focus shows a 2px Signal Blue
   outline offset 2px; disabled drops to 40% opacity with a not-allowed cursor, and the reason is
   always written next to it.
 
 ### Type Tiles
 The row of QR types: icon above label, the familiar pattern of the category.
 - **Style:** sheet fill, Rule border, Ink Muted label, 20px Lucide icon at 1.75 stroke.
-- **Selected:** Signal Teal border, Signal Wash fill, Ink label. Native radios underneath, so arrow
+- **Selected:** Signal Blue border, Signal Wash fill, Ink label. Native radios underneath, so arrow
   keys move between types.
 - **Phones:** one horizontally scrolling row with snap points; seven equal columns from 640px.
 
 ### Inputs / Fields
 - **Style:** sheet fill, Control Edge border, 6px radius, 44px tall, 1rem text.
-- **Focus:** the global 2px Signal Teal outline; the caret is Signal Teal.
+- **Focus:** the global 2px Signal Blue outline; the caret is Signal Blue.
 - **Error:** Stop Red border and a Stop Red caption under the field saying exactly what is wrong;
   shown once, at the field, after the user leaves it.
 - **Help:** an Ink Muted caption under the field, linked with `aria-describedby`.
@@ -324,14 +329,14 @@ Two or three mutually exclusive options (PNG / SVG): a Control Edge outline arou
 the selected segment is Ink filled with Paper text, set in the spec voice.
 
 ### Navigation
-- **Masthead:** the teal-tinted band at the top; product name left, language menu and account
+- **Masthead:** the blue-tinted band at the top; product name left, language menu and account
   links right, every target 44px tall.
 - **Language menu:** a disclosure (languages icon, current language, chevron) opening a Float list
   of real links, each in its own language.
 
 ### Brand mark
 The ProofQR mark is the proof frame in miniature: a QR finder pattern (7 × 7 modules, one-module
-ring, 3 × 3 centre) whose centre is Signal Teal, inside four crop marks.
+ring, 3 × 3 centre) whose centre is Signal Blue, inside four crop marks.
 - **Component:** `LogoMark` / `Logo` (mark + name, 600 weight, tight tracking) in
   `src/components/brand/logo.tsx`; ink follows `currentColor`, gaps are transparent, so it works on
   paper and dark grounds. Headers show the full logo; it links home (public) or to the dashboard
@@ -340,7 +345,7 @@ ring, 3 × 3 centre) whose centre is Signal Teal, inside four crop marks.
   so they survive 16 px), `src/app/apple-icon.tsx` (180 px),
   `src/app/[lang]/(marketing)/opengraph-image.tsx` (1200 × 630, mark + name + the page's promise in
   its language).
-- **Rules:** never redraw it as a scannable code, never add modules, keep the teal centre the only
+- **Rules:** never redraw it as a scannable code, never add modules, keep the blue centre the only
   color, and keep it at least 16 px (the crop marks drop below that).
 
 ### Print Proof (signature)
@@ -356,7 +361,7 @@ The preview of the code.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep Signal Teal for the primary action and for state; one teal button per area.
+- **Do** keep Signal Blue for the primary action and for state; one blue button per area.
 - **Do** outline every control with Control Edge (`#78716c` / `#8a837c`) and every structure with Rule.
 - **Do** make touch targets at least 44px tall on phones.
 - **Do** set measured values (sizes, hex colors, codes) in Geist Mono with tabular numerals.

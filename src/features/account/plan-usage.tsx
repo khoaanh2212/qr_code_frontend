@@ -127,7 +127,7 @@ export function PlanUsageView({ t, billing, locale, workspaceId }: { t: T; billi
                 </span>
               </div>
               {/* A drawn meter: the native one takes the browser's own green. Usage is state, so the
-                  fill is Signal Teal; an enforced limit reached turns it to the danger colour. A
+                  fill is Signal Blue; an enforced limit reached turns it to the danger colour. A
                   limit of 0 has nothing to measure: the text above says it. */}
               {limit !== null && limit > 0 && (
                 <div

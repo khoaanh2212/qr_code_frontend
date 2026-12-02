@@ -20,10 +20,10 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
     [Download, t.promises.formats],
   ];
   return (
-    <section aria-labelledby="home-title" className="-mt-8 mx-[calc(50%-50vw)] bg-foreground text-background sm:-mt-10">
+    <section aria-labelledby="home-title" className="-mt-8 mx-[calc(50%-50vw)] bg-navy text-white sm:-mt-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-12">
         <header className="flex flex-col items-center gap-3 text-center">
-          <h1 id="home-title" className="text-sm font-bold tracking-widest text-[#2dd4bf] uppercase">
+          <h1 id="home-title" className="text-sm font-bold tracking-widest text-[#38bdf8] uppercase">
             {t.title}
           </h1>
           <p className="max-w-2xl text-lg text-pretty">{t.intro}</p>
@@ -33,7 +33,7 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
         <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3 pt-2">
           {promises.map(([Icon, text]) => (
             <li key={text} className="flex items-center gap-2 text-sm font-medium">
-              <Icon aria-hidden="true" className="size-5 text-[#2dd4bf]" />
+              <Icon aria-hidden="true" className="size-5 text-[#38bdf8]" />
               {text}
             </li>
           ))}
@@ -118,7 +118,7 @@ export function QrBasics({ t }: { t: T }) {
   );
 }
 
-/** What a free account adds, on a Signal Teal band, with the way in. */
+/** What a free account adds, on a Signal Blue band, with the way in. */
 export function CtaBand({ t, locale }: { t: T; locale: Locale }) {
   return (
     <section aria-labelledby="cta-heading" className="flex flex-col items-center gap-4 rounded-lg bg-accent px-6 py-10 text-center text-accent-foreground sm:px-10">

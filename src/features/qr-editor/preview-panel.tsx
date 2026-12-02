@@ -225,7 +225,7 @@ export function PreviewPanel({
               setBusy(false);
             }
           }}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Download aria-hidden="true" className="size-4" />
           {busy ? t.download.working : format(t.download.button, { format: fmt.toUpperCase() })}

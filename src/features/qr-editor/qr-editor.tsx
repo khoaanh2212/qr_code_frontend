@@ -466,7 +466,7 @@ function TrackedCode({ t, href, ready, onFollow }: { t: T; href: string; ready: 
         <Link
           href={href}
           onClick={onFollow}
-          className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent/90"
+          className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-strong"
         >
           {t.trackScansContinue}
         </Link>

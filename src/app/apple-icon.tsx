@@ -22,7 +22,7 @@ export default function AppleIcon() {
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#fafaf9" }}>
         <div style={mark(10.5, 10.5, 27, 27, ink)} />
         <div style={mark(14.36, 14.36, 19.28, 19.28, "#fafaf9")} />
-        <div style={mark(18.21, 18.21, 11.58, 11.58, "#0f766e")} />
+        <div style={mark(18.21, 18.21, 11.58, 11.58, "#0b72d9")} />
         {/* Crop marks: two bars per corner. */}
         <div style={mark(4, 4, crop, t, ink)} />
         <div style={mark(4, 4, t, crop, ink)} />

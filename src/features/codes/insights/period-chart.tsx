@@ -15,7 +15,7 @@ export function periodLabel(p: Period, locale: Locale): string {
 }
 
 /**
- * Scans per period as bars: the unique scans in Signal Teal with the repeated ones stacked above
+ * Scans per period as bars: the unique scans in Signal Blue with the repeated ones stacked above
  * in its soft tint, named by a legend. Hovering a bar shows its numbers; the same numbers are
  * available as a table for keyboards and screen readers, so the bars themselves are hidden from
  * assistive technology.
