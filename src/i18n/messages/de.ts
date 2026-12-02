@@ -114,7 +114,7 @@ export const de = {
   },
   home: {
     title: "Kostenloser QR-Code-Generator",
-    description: "Erstelle kostenlose QR-Codes für Links, WLAN, Kontakte und mehr.",
+    description: "Erstelle kostenlose QR-Codes für Links, WLAN, Kontakte, E-Mail und SMS. Ohne Anmeldung, ohne Ablauf: PNG, SVG oder PDF laden oder Scans mit Gratis-Konto messen.",
     intro:
       "Erstelle QR-Codes für Links, Text, WLAN, Kontakte, E-Mail, SMS und Telefonnummern. Kein Konto nötig.",
     promises: {

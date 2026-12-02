@@ -114,7 +114,7 @@ export const pt = {
   },
   home: {
     title: "Gerador de QR Code grátis",
-    description: "Crie QR Codes grátis para links, Wi-Fi, contatos e muito mais.",
+    description: "Crie QR Codes grátis para links, Wi-Fi, contatos, e-mail e SMS. Sem cadastro e sem validade: baixe PNG, SVG ou PDF, ou acompanhe os scans com uma conta grátis.",
     intro:
       "Crie QR Codes para links, texto, Wi-Fi, contatos, e-mail, SMS e números de telefone. Sem precisar de conta.",
     promises: {
