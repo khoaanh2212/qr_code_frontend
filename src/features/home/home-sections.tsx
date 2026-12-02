@@ -33,10 +33,8 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
           </h1>
           <p className="max-w-2xl text-lg text-pretty">{t.intro}</p>
         </header>
-        {/* The whole generator on a light card in a translucent frame, as on the reference: its type row and preview never sit on the dark band. */}
-        <div className="rounded-2xl bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur-sm">
-          <div className="rounded-xl bg-background p-4 text-foreground sm:p-6">{children}</div>
-        </div>
+        {/* The generator brings its own frame, type tabs and white card (QrEditor). */}
+        {children}
         <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3 pt-2">
           {promises.map(([Icon, text]) => (
             <li key={text} className="flex items-center gap-2 text-sm font-medium">

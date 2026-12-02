@@ -205,8 +205,9 @@ call to sign up is a Signal Blue band with a white button. (2026-12-02, after th
 site header sits on the Navy band in white at the top of the home page and turns into the light
 Masthead over the first 6rem of scrolling (a CSS scroll timeline; without one it stays light); the
 band carries cover art of soft shapes two shades lighter than Navy, drawn from ProofQR's own marks
-(crop corner, rounded finder ring, starburst, pills); the generator card sits in a translucent
-frame. Header account links are pills everywhere: "Log in" outlined in the text colour, "Sign up"
+(crop corner, rounded finder ring, starburst, pills); the generator (home and per-type pages) is a
+Navy Soft (`#1f5089`) frame holding a straight tab strip of the free types (capitals in white, the
+chosen one filled Navy with a white edge) over a white card. Header account links are pills everywhere: "Log in" outlined in the text colour, "Sign up"
 filled Signal Blue. The generator keeps its white panel, so
 the QR code still sits on white. No user counts, customer logos or photos: there are none to show.
 

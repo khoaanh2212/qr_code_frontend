@@ -24,6 +24,8 @@
   --accent-soft: #e8f1fb;
   /* The home hero band, after the reference's deep blue. */
   --navy: #0b3a6e;
+  /* The generator's frame, a step lighter than Navy: its type tabs sit on it, the chosen one in Navy. */
+  --navy-soft: #1f5089;
   --header: #e8eff7;
   --danger: #b91c1c;
   --on-danger: #ffffff;
@@ -42,6 +44,7 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
   --color-header: var(--header);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
