@@ -254,6 +254,61 @@ select:disabled {
   accent-color: var(--accent);
 }
 
+/*
+ * Home page header, after qr-code-generator.com: at the top it sits on the hero's Navy band in
+ * white, and it turns into the light header over the first 6rem of scrolling. Scroll-driven, so
+ * no script; browsers without scroll timelines keep the light header.
+ */
+/* The header's focus ring follows its ground: white on Navy, Signal Blue on the light Masthead. */
+@property --header-focus {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0b72d9;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--header-focus);
+}
+
+@supports (animation-timeline: scroll()) {
+  :root:has(#home-hero) .site-header {
+    animation: header-settle linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 6rem;
+  }
+}
+
+/* The ground fades; text and focus ring switch at once at 45%, where both read (>= 3.6:1), so
+   there is never grey text on a grey ground. */
+@keyframes header-settle {
+  0% {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    box-shadow: none;
+  }
+  0%,
+  45% {
+    color: #ffffff;
+    --header-focus: #ffffff;
+  }
+  45.01%,
+  100% {
+    color: var(--foreground);
+    --header-focus: var(--accent);
+  }
+  100% {
+    background-color: var(--header);
+    border-color: var(--border);
+  }
+}
+
+/* Reduced motion: the light header throughout, no scroll-linked change. */
+@media (prefers-reduced-motion: reduce) {
+  :root:has(#home-hero) .site-header {
+    animation: none;
+  }
+}
+
 /* The header stays on top while scrolling: in-page links land below it. */
 html {
   scroll-padding-top: var(--header-h);

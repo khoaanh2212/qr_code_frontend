@@ -201,7 +201,13 @@ else on the site takes these tints; their logo, fonts, wording and illustrations
 **The Home Exception (user's decision, 2026-12-01).** The home page follows qr-code-generator.com's
 home the same way: the generator sits on a full-width Navy band (2026-12-02: Ink read as too dark) (`mx-[calc(50%-50vw)]`), inside a Paper card, under a small capital
 title in Signal Blue Dark, with three promises below it; use cases are Signal Blue Soft tiles; the
-call to sign up is a Signal Blue band with a white button. The generator keeps its white panel, so
+call to sign up is a Signal Blue band with a white button. (2026-12-02, after the reference's header:) the
+site header sits on the Navy band in white at the top of the home page and turns into the light
+Masthead over the first 6rem of scrolling (a CSS scroll timeline; without one it stays light); the
+band carries cover art of soft shapes two shades lighter than Navy, drawn from ProofQR's own marks
+(crop corner, rounded finder ring, starburst, pills); the generator card sits in a translucent
+frame. Header account links are pills everywhere: "Log in" outlined in the text colour, "Sign up"
+filled Signal Blue. The generator keeps its white panel, so
 the QR code still sits on white. No user counts, customer logos or photos: there are none to show.
 
 **The Footer Exception (user's decision, 2026-12-02).** The public footer follows qr-code-generator.com's

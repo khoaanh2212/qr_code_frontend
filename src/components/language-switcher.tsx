@@ -35,7 +35,7 @@ export function switchLocaleUrl(target: Locale, pathname: string, search: string
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   return (
     <details className="relative text-sm">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-2 hover:bg-foreground/5">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-2 hover:bg-current/10">
         <span className="sr-only">{label}: </span>
         <Languages aria-hidden="true" className="size-4" />
         {/* Phones show the language code, wider screens its name. */}
@@ -43,9 +43,9 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
           {locale}
         </span>
         <span className="sr-only sm:not-sr-only">{LOCALE_NAMES[locale]}</span>
-        <ChevronDown aria-hidden="true" className="size-3.5 text-muted" />
+        <ChevronDown aria-hidden="true" className="size-3.5 opacity-70 max-sm:hidden" />
       </summary>
-      <nav aria-label={label} className="absolute right-0 z-30 mt-1 min-w-44 rounded-md border border-border bg-surface py-1 shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
+      <nav aria-label={label} className="absolute right-0 z-30 mt-1 min-w-44 rounded-md border border-border bg-surface py-1 text-foreground shadow-[0_8px_24px_rgb(0_0_0/0.12)]">
         <ul>
           {LOCALES.map((l) => (
             <li key={l}>
