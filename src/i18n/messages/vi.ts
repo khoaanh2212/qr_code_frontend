@@ -1675,6 +1675,10 @@ export const vi = {
       filters: "Bộ lọc",
       filtersActive: "Bộ lọc, {count} đang bật",
       filtersTitle: "Bộ lọc và thư mục",
+      weekly: {
+        title: "Lượt quét tuần này",
+        since: "Từ {date}",
+      },
       overview: {
         title: "Tổng quan",
         codes: "Mã QR động",

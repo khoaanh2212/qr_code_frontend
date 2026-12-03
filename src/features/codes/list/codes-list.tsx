@@ -21,7 +21,7 @@ import { FolderNav, type FolderActions } from "../folders/folder-nav";
 import { MoveDialog, type PendingMove } from "../folders/move-dialog";
 import { useFolderEditing } from "../folders/use-folder-editing";
 import { useFolders } from "../folders/use-folders";
-import { PlanOverview, usePlanSnapshot } from "./plan-overview";
+import { PlanOverview, usePlanSnapshot, WeeklyScans } from "./plan-overview";
 import { CodeCard } from "./code-card";
 import { CodesToolbar, SelectionBar, statusOptions } from "./codes-toolbar";
 import { ReadyDialog } from "./ready-dialog";
@@ -452,6 +452,7 @@ export function CodesList({
         <aside className="hidden border-r border-border px-3 lg:col-start-1 lg:row-start-1 lg:block">
           {/* The column runs the height of the page; its content stays in view and scrolls on its own. */}
           <div className="sticky top-[var(--header-h)] flex max-h-[calc(100dvh-var(--header-h))] min-h-[calc(100dvh-var(--header-h))] flex-col gap-6 overflow-y-auto py-6">
+            {plan && <WeeklyScans t={l.weekly} locale={locale} snapshot={plan} />}
             {folderNav()}
             {/* The plan at the column's foot, as on qr-code-generator.com. */}
             {plan && (
@@ -465,6 +466,11 @@ export function CodesList({
 
       {/* Below `lg`: the folder column as a panel, with the status filter phones have no room for. */}
       <Drawer open={panelOpen && Boolean(hasCodes && ws)} title={l.filtersTitle} closeLabel={l.closePanel} onClose={() => setPanelOpen(false)}>
+        {plan && (
+          <div className="px-3">
+            <WeeklyScans t={l.weekly} locale={locale} snapshot={plan} />
+          </div>
+        )}
         <Select
           className="px-3"
           label={l.statusFilter}

@@ -1675,6 +1675,10 @@ export const pt = {
       filters: "Filtros",
       filtersActive: "Filtros, {count} ativos",
       filtersTitle: "Filtros e pastas",
+      weekly: {
+        title: "Leituras esta semana",
+        since: "Desde {date}",
+      },
       overview: {
         title: "Visão geral",
         codes: "QR codes dinâmicos",

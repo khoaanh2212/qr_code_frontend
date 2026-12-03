@@ -5,7 +5,7 @@ import { format } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { sessionApi } from "@/lib/api";
 import type { WorkspaceDetail } from "@/lib/api/types";
-import { PlanOverview, usePlanSnapshot } from "./plan-overview";
+import { PlanOverview, usePlanSnapshot, WeeklyScans } from "./plan-overview";
 
 const t = en.codes.list.overview;
 
@@ -107,6 +107,35 @@ describe("PlanOverview", () => {
   it("shows nothing when the workspace cannot be read", async () => {
     vi.spyOn(sessionApi, "request").mockRejectedValue(new Error("down"));
     const { container } = render(<Overview workspaceId="w1" />);
+    await vi.waitFor(() => expect(sessionApi.request).toHaveBeenCalled());
+    expect(container.textContent).toBe("");
+  });
+});
+
+describe("WeeklyScans", () => {
+  const w = en.codes.list.weekly;
+  function Weekly() {
+    const snapshot = usePlanSnapshot("w1", 0);
+    return snapshot ? <WeeklyScans t={w} locale="en" snapshot={snapshot} /> : null;
+  }
+
+  it("shows this week's scans and the day the week started", async () => {
+    const base = detail().workspace;
+    vi.spyOn(sessionApi, "request").mockResolvedValue({ workspace: { ...base, usage: { ...base.usage, scans_this_week: 1234, week_start: "2026-11-30" } } });
+    render(<Weekly />);
+    const box = await screen.findByRole("region", { name: w.title });
+    expect(within(box).getByText("1,234")).toBeTruthy();
+    expect(within(box).getByText(format(w.since, { date: "Monday, Nov 30" }))).toBeTruthy();
+  });
+
+  it.each([
+    ["an older API leaves the week out", undefined],
+    ["the week's start is not a date", "soon"],
+  ])("shows nothing when %s", async (_, week_start) => {
+    const base = detail().workspace;
+    const usage = week_start ? { ...base.usage, scans_this_week: 5, week_start } : base.usage;
+    vi.spyOn(sessionApi, "request").mockResolvedValue({ workspace: { ...base, usage } });
+    const { container } = render(<Weekly />);
     await vi.waitFor(() => expect(sessionApi.request).toHaveBeenCalled());
     expect(container.textContent).toBe("");
   });
