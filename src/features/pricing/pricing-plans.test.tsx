@@ -12,10 +12,10 @@ const limits = (codes: number, scans: number | null, members: number, storage: n
   codes, scans_per_month: scans, members, storage_bytes: storage, templates, scan_retention_months: 13, api_requests_per_month: api,
 });
 const plans: PlanOffer[] = [
-  { plan: "free", price_month_usd_cents: null, limits: limits(1, 10000, 1, 26214400, 3, 0) },
-  { plan: "starter", price_month_usd_cents: 500, limits: limits(2, 10000, 1, 536870912, 10, 0) },
-  { plan: "advanced", price_month_usd_cents: 1000, limits: limits(50, null, 2, 5368709120, 50, 3000) },
-  { plan: "professional", price_month_usd_cents: 3000, limits: limits(250, null, 5, 21474836480, 200, 10000) },
+  { plan: "free", price_month_usd_cents: null, price_year_usd_cents: null, limits: limits(1, 10000, 1, 26214400, 3, 0) },
+  { plan: "starter", price_month_usd_cents: 500, price_year_usd_cents: 5000, limits: limits(2, 10000, 1, 536870912, 10, 0) },
+  { plan: "advanced", price_month_usd_cents: 1000, price_year_usd_cents: 10000, limits: limits(50, null, 2, 5368709120, 50, 3000) },
+  { plan: "professional", price_month_usd_cents: 3000, price_year_usd_cents: null, limits: limits(250, null, 5, 21474836480, 200, 10000) },
 ];
 
 afterEach(() => {
@@ -42,18 +42,48 @@ describe("Pricing (USD, backend PLAN item 69)", () => {
     expect(within(advanced).getAllByText("50")).toHaveLength(2); // codes and templates
     expect(within(advanced).getAllByText(t.unlimited).length).toBeGreaterThan(0);
     expect(within(card(t.names.professional)).getByText("10,000")).toBeTruthy();
-    expect(screen.queryByRole("radio")).toBeNull(); // no yearly price yet: no period to choose
+    // Professional has no yearly price: no period to choose on its card.
+    expect(within(card(t.names.professional)).queryByRole("radio")).toBeNull();
+    expect(within(starter).getAllByRole("radio")).toHaveLength(2);
   });
 
-  it("leads each card to sign-up (no online payment yet), and offers the free plan", async () => {
+  it("leads each card to the plan page with the plan and the monthly period, and offers the free plan", async () => {
     vi.spyOn(publicApi, "request").mockResolvedValue({ plans });
     render(<PricingPlans t={t} locale="vi" />);
     await screen.findByRole("article", { name: t.names.starter });
     const ctas = screen.getAllByRole("link", { name: t.cta });
-    expect(ctas).toHaveLength(3);
-    for (const a of ctas) expect(a.getAttribute("href")).toBe("/vi/register");
+    expect(ctas.map((a) => a.getAttribute("href"))).toEqual([
+      "/vi/app/account/plan?buy=starter&period=month",
+      "/vi/app/account/plan?buy=advanced&period=month",
+      "/vi/app/account/plan?buy=professional&period=month",
+    ]);
     expect(screen.getAllByText(t.paymentNote)).toHaveLength(1);
     expect(screen.getByText(format(t.free.text, { codes: "1" }))).toBeTruthy();
+  });
+
+  it("switches a card to the yearly price, its saving and a yearly link", () => {
+    render(<PricingPlans t={t} locale="en" initialPlans={plans} />);
+    const starter = card(t.names.starter);
+    const group = within(starter).getByRole("group", { name: t.group });
+    expect(within(group).getByRole("radio", { name: t.monthly })).toHaveProperty("checked", true);
+    fireEvent.click(within(group).getByRole("radio", { name: t.yearly }));
+    expect(within(starter).getByText(headline(/^\$50$/u))).toBeTruthy();
+    expect(within(starter).getByText(t.perYear)).toBeTruthy();
+    expect(within(starter).getByText(t.billedYearly)).toBeTruthy();
+    // 12 x $5 = $60 against $50: 16.6%, floored, never overstated.
+    expect(within(starter).getByText(format(t.save, { percent: "16" }))).toBeTruthy();
+    expect(within(starter).getByRole("link", { name: t.cta }).getAttribute("href")).toBe("/app/account/plan?buy=starter&period=year");
+    // The other cards keep their own period.
+    expect(within(card(t.names.advanced)).getByRole("link", { name: t.cta }).getAttribute("href")).toBe("/app/account/plan?buy=advanced&period=month");
+  });
+
+  it("shows a plan sold by the year only with its yearly price and no switch", () => {
+    const yearOnly = plans.map((p) => (p.plan === "starter" ? { ...p, price_month_usd_cents: null } : p));
+    render(<PricingPlans t={t} locale="en" initialPlans={yearOnly} />);
+    const starter = card(t.names.starter);
+    expect(within(starter).queryByRole("radio")).toBeNull();
+    expect(within(starter).getByText(headline(/^\$50$/u))).toBeTruthy();
+    expect(within(starter).getByRole("link", { name: t.cta }).getAttribute("href")).toBe("/app/account/plan?buy=starter&period=year");
   });
 
   it("offers a retry when the plans cannot be loaded", async () => {
@@ -80,7 +110,11 @@ describe("Pricing (USD, backend PLAN item 69)", () => {
 
   it("shows no card for a missing or malformed price (an older API), never $NaN", () => {
     const old = plans.map((p) =>
-      p.plan === "starter" ? ({ ...p, price_month_usd_cents: undefined } as unknown as PlanOffer) : p.plan === "advanced" ? ({ ...p, price_month_usd_cents: "1000" } as unknown as PlanOffer) : p,
+      p.plan === "starter"
+        ? ({ ...p, price_month_usd_cents: undefined, price_year_usd_cents: undefined } as unknown as PlanOffer)
+        : p.plan === "advanced"
+          ? ({ ...p, price_month_usd_cents: "1000", price_year_usd_cents: Number.NaN } as unknown as PlanOffer)
+          : p,
     );
     render(<PricingPlans t={t} locale="en" initialPlans={old} />);
     expect(screen.getAllByRole("article")).toHaveLength(1);
@@ -88,7 +122,7 @@ describe("Pricing (USD, backend PLAN item 69)", () => {
   });
 
   it("skips a plan without a price, and a list without the free plan", () => {
-    const unsold = plans.filter((p) => p.plan !== "free").map((p) => (p.plan === "professional" ? { ...p, price_month_usd_cents: null } : p));
+    const unsold = plans.filter((p) => p.plan !== "free").map((p) => (p.plan === "professional" ? { ...p, price_month_usd_cents: null, price_year_usd_cents: null } : p));
     render(<PricingPlans t={t} locale="en" initialPlans={unsold} />);
     expect(screen.getAllByRole("article")).toHaveLength(2);
     expect(screen.queryByRole("heading", { name: t.free.title })).toBeNull();

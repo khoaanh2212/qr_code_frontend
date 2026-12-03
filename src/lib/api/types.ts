@@ -98,17 +98,33 @@ export interface Webhook {
   disabled_at: string | null;
 }
 
-/** A plan as GET /v1/plans lists it: its monthly price in US cents, null when it has none (free). */
+/** A plan as GET /v1/plans lists it: its prices in US cents, null when not sold for that period. */
 export interface PlanOffer {
   plan: string;
   price_month_usd_cents: number | null;
+  price_year_usd_cents: number | null;
   limits: PlanLimits;
 }
 
-/** GET /v1/workspaces/{wid}: the workspace with its plan's limits and its usage. */
+export type BillingPeriod = "month" | "year";
+
+/** A workspace's Polar subscription (backend PLAN item 69a). */
+export interface Subscription {
+  plan: string;
+  /** null for a Polar product the API no longer knows. */
+  period: BillingPeriod | null;
+  /** Polar's status: active, trialing and past_due are live; a newer API may send others. */
+  status: string;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
+}
+
+/** GET /v1/workspaces/{wid}: the workspace with its plan's limits, its usage and its subscription. */
 export interface WorkspaceDetail extends Workspace {
   limits: PlanLimits;
   usage: WorkspaceUsage;
+  /** null when the workspace never subscribed; older APIs leave it out. */
+  subscription?: Subscription | null;
 }
 
 export interface MeResponse {

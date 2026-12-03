@@ -1,13 +1,15 @@
 "use client";
 
 import { RotateCw } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { CheckoutConfirm, SubscriptionSummary } from "@/features/account/billing";
 import { PlanLink } from "@/features/account/plan-link";
 import { useWorkspace, redirectToLogin } from "@/features/auth/require-session";
 import { format, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError, sessionApi } from "@/lib/api";
-import type { WorkspaceDetail } from "@/lib/api/types";
+import type { Subscription, WorkspaceDetail } from "@/lib/api/types";
 
 type T = Messages["account"]["plan"];
 type Meter = {
@@ -22,6 +24,15 @@ type Meter = {
 };
 type State = { kind: "loading" } | { kind: "ready"; workspace: WorkspaceDetail } | { kind: "error" };
 
+/** Polar statuses that still hold the plan (the API refuses a second checkout for them). */
+const LIVE = ["active", "trialing", "past_due"];
+const isLive = (s: Subscription | null | undefined): s is Subscription => !!s && LIVE.includes(s.status);
+/** Back from Polar the webhook lands a few seconds later: read the workspace every 2 s, ten times at most. */
+const POLL_MS = 2000;
+const POLLS = 10;
+/** Drops ?buy, ?period and ?checkout; Next.js syncs useSearchParams with history.replaceState. */
+const clearQuery = () => window.history.replaceState(null, "", window.location.pathname);
+
 /** The plan and usage of the workspace the app works in (the switcher's choice). */
 export function PlanUsage({ t, locale }: { t: T; locale: Locale }) {
   const workspace = useWorkspace();
@@ -33,11 +44,32 @@ export function PlanUsage({ t, locale }: { t: T; locale: Locale }) {
 /**
  * The plan's name and one meter per limit (backend PLAN items 60, 61): codes, scans this month,
  * file storage, templates, members. A full meter says what that means; scans never stop codes.
+ * Also the Polar subscription (item 69b): `?buy=<plan>&period=<month|year>` from the pricing page
+ * asks for a confirmation before the checkout, `?checkout=done` waits for the webhook.
  */
 export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale; workspaceId: string }) {
   const uid = useId();
+  const params = useSearchParams();
+  const buy = params.get("buy");
+  const period = params.get("period");
+  const buyPeriod = period === "month" || period === "year" ? period : null;
+  const done = params.get("checkout") === "done";
   const [attempt, setAttempt] = useState(0);
+  const [polls, setPolls] = useState(0);
   const [state, setState] = useState<State>({ kind: "loading" });
+  const subscription = state.kind === "ready" ? state.workspace.subscription : null;
+  const waiting = done && state.kind === "ready" && !isLive(subscription);
+  const arrived = done && isLive(subscription);
+
+  useEffect(() => {
+    if (!waiting || polls >= POLLS) return;
+    const id = setTimeout(() => setPolls((n) => n + 1), POLL_MS);
+    return () => clearTimeout(id);
+  }, [waiting, polls]);
+
+  useEffect(() => {
+    if (arrived) clearQuery();
+  }, [arrived]);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -49,10 +81,11 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
       .catch((error: unknown) => {
         if (abort.signal.aborted) return;
         if (error instanceof ApiError && error.status === 401) return redirectToLogin();
-        setState({ kind: "error" });
+        // A failed poll after ?checkout=done keeps the page; the next poll tries again.
+        setState((prev) => (prev.kind === "ready" ? prev : { kind: "error" }));
       });
     return () => abort.abort();
-  }, [workspaceId, attempt]);
+  }, [workspaceId, attempt, polls]);
 
   if (state.kind === "loading") {
     return (
@@ -95,6 +128,8 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
       : []),
   ];
   const planName = Object.hasOwn(t.names, plan) ? t.names[plan as keyof T["names"]] : plan;
+  const role = state.workspace.role;
+  const canBuy = role === "owner" || role === "admin";
 
   return (
     <section aria-labelledby={`${uid}-title`} className="flex max-w-2xl flex-col gap-6">
@@ -104,6 +139,22 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
         </h2>
         <p className="text-sm">{format(t.current, { plan: planName })}</p>
       </div>
+      {waiting && (
+        <p role="status" className="text-sm font-medium">
+          {polls >= POLLS ? t.checkout.late : t.checkout.done}
+        </p>
+      )}
+      {buy && buyPeriod && !done &&
+        (isLive(subscription) ? (
+          <p className="text-sm">{t.checkout.exists}</p>
+        ) : !canBuy ? (
+          <p className="text-sm">{t.checkout.notAdmin}</p>
+        ) : (
+          <CheckoutConfirm key={`${buy}-${buyPeriod}`} t={t} locale={locale} workspaceId={workspaceId} plan={buy} period={buyPeriod} onCancel={clearQuery} />
+        ))}
+      {isLive(subscription) && (
+        <SubscriptionSummary t={t} locale={locale} workspaceId={workspaceId} subscription={subscription} canManage={canBuy} />
+      )}
       <ul className="flex flex-col gap-5">
         {rows.map((r) => {
           const id = `${uid}-${r.key}`;
@@ -156,6 +207,19 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
         })}
       </ul>
       <PlanLink label={t.seePricing} path="/pricing" />
+      {/* The subscription rules Polar applies (backend PLAN item 69): bigger plans at once, smaller
+          ones at the next renewal, a cancelled plan to the end of the paid period. */}
+      <section aria-labelledby={`${uid}-rules`} className="flex flex-col gap-2 border-t border-border pt-4">
+        <h3 id={`${uid}-rules`} className="text-sm font-semibold">
+          {t.rules.title}
+        </h3>
+        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-pretty text-muted">
+          <li>{t.rules.upgrade}</li>
+          <li>{t.rules.downgrade}</li>
+          <li>{t.rules.cancel}</li>
+          <li>{t.rules.limits}</li>
+        </ul>
+      </section>
     </section>
   );
 }

@@ -17,7 +17,7 @@ describe("pricing extras", () => {
   it("lists the billing questions with their answers in the HTML", () => {
     render(<PricingFaq t={en.pricing} />);
     expect(screen.getByRole("heading", { name: en.pricing.faq.title })).toBeTruthy();
-    expect(document.querySelectorAll("details")).toHaveLength(3);
-    expect(screen.getByText(en.pricing.faq.a2)).toBeTruthy();
+    expect(document.querySelectorAll("details")).toHaveLength(7);
+    for (const a of [en.pricing.faq.a2, en.pricing.faq.a4, en.pricing.faq.a5, en.pricing.faq.a6]) expect(screen.getByText(a)).toBeTruthy();
   });
 });
