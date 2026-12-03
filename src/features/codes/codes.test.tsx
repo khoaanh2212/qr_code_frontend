@@ -622,6 +622,8 @@ describe("code pages", () => {
       await showInsights();
       expect(screen.getByText(t.pages.noFolder)).toBeTruthy();
       moreActions();
+      // The move is offered once the page's folders have loaded.
+      await screen.findByRole("menuitem", { name: t.folders.move });
       await pick(t.folders.move);
       const dialog = screen.getByRole("dialog");
       fireEvent.change(within(dialog).getByRole("combobox"), { target: { value: "f1" } });
