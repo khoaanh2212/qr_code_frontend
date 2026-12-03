@@ -1,33 +1,14 @@
 import {
-  AppWindow,
-  AtSign,
   Barcode,
-  Briefcase,
-  CalendarDays,
   ChevronDown,
-  Contact,
   Download,
   FileText,
-  Images,
-  Link as LinkIcon,
-  ListTree,
-  Mail,
-  MessageSquare,
-  MessageSquareText,
   MousePointerClick,
-  Music,
   PenLine,
-  Phone,
-  Star,
-  Ticket,
-  Type,
-  UtensilsCrossed,
-  Video,
-  Wifi,
-  IdCard,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { PAGE_TYPE_ICONS, STATIC_TYPE_ICONS } from "@/components/type-icons";
 import { JsonLd } from "@/components/json-ld";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -75,24 +56,6 @@ export function HowItWorks({ t }: { t: T }) {
   );
 }
 
-const STATIC_ICONS: Record<string, LucideIcon> = { url: LinkIcon, text: Type, wifi: Wifi, vcard: Contact, email: Mail, sms: MessageSquare, phone: Phone };
-const PAGE_ICONS: Record<string, LucideIcon> = {
-  pdf: FileText,
-  menu: UtensilsCrossed,
-  app: AppWindow,
-  contact: IdCard,
-  links: ListTree,
-  social: AtSign,
-  coupon: Ticket,
-  event: CalendarDays,
-  images: Images,
-  audio: Music,
-  video: Video,
-  business: Briefcase,
-  feedback: MessageSquareText,
-  rating: Star,
-};
-
 /** Every kind of code, as a grid of tiles leading to its page: free static codes, then hosted pages. */
 export function TypesGrid({ t, locale }: { t: Pick<Messages, "home" | "typePages" | "hostedPages" | "pages">; locale: Locale }) {
   const g = t.home.types;
@@ -100,7 +63,7 @@ export function TypesGrid({ t, locale }: { t: Pick<Messages, "home" | "typePages
     {
       title: g.staticTitle,
       intro: g.staticIntro,
-      tiles: TYPE_PAGES.map(({ slug, type }) => ({ path: `/${slug}`, label: t.typePages.pages[type].linkLabel, Icon: STATIC_ICONS[type] ?? Barcode })),
+      tiles: TYPE_PAGES.map(({ slug, type }) => ({ path: `/${slug}`, label: t.typePages.pages[type].linkLabel, Icon: STATIC_TYPE_ICONS[type] ?? Barcode })),
     },
     {
       title: g.hostedTitle,
@@ -109,7 +72,7 @@ export function TypesGrid({ t, locale }: { t: Pick<Messages, "home" | "typePages
         path: `/${slug}`,
         label: t.hostedPages.pages[page].linkLabel,
         help: t.pages.types[page].help,
-        Icon: PAGE_ICONS[page] ?? FileText,
+        Icon: PAGE_TYPE_ICONS[page] ?? FileText,
       })),
     },
   ];
