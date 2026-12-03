@@ -13,5 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PlanPage() {
   const locale = await getLocale();
   const t = await getMessages();
-  return <PlanUsage t={t.account.plan} billing={t.account.billing} locale={locale} />;
+  return <PlanUsage t={t.account.plan} locale={locale} />;
 }
