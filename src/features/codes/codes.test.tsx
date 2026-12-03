@@ -66,6 +66,7 @@ const stats: CodeStats = {
   devices: [{ value: "mobile", scans: 3 }],
   os: [],
   browsers: [],
+  link_clicks: [],
 };
 
 let request: MockInstance<typeof sessionApi.request>;

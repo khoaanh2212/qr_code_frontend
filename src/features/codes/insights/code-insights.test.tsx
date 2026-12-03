@@ -58,6 +58,7 @@ const stats = (over: Partial<CodeStats> = {}): CodeStats => ({
     { value: "android", scans: 4 },
   ],
   browsers: [{ value: "safari", scans: 6 }],
+  link_clicks: [],
   ...over,
 });
 
@@ -253,6 +254,14 @@ describe("CodeInsights", () => {
     await screen.findByRole("group", { name: i.totalScans });
     fireEvent.click(screen.getByRole("button", { name: i.downloadCsv }));
     expect(screen.getAllByRole("menuitem").map((el) => el.textContent)).toEqual([i.overTime, t.countries, i.cities, t.devices, i.os, i.browsers]);
+  });
+
+  it("offers a page's link clicks once its links were clicked", async () => {
+    serve(() => stats({ link_clicks: [{ url: "https://example.com/menu", clicks: 3 }] }));
+    show();
+    await screen.findByRole("group", { name: i.totalScans });
+    await exportTable(i.linkClicks);
+    expect(exportCalls().at(-1)?.[0]).toMatch(/&dataset=links$/);
   });
 
   it("says why a download did not happen, and saves nothing", async () => {

@@ -1734,6 +1734,7 @@ export const fr = {
       periodTip: "{period} : {count} scans, {unique} uniques",
       os: "Systèmes d’exploitation",
       browsers: "Navigateurs",
+      linkClicks: "Clics sur les liens",
       cities: "Villes",
       cityCountry: "{city}, {country}",
       other: "Autre",

@@ -1734,6 +1734,7 @@ export const vi = {
       periodTip: "{period}: {count} lượt quét, {unique} không trùng",
       os: "Hệ điều hành",
       browsers: "Trình duyệt",
+      linkClicks: "Lượt nhấn liên kết",
       cities: "Thành phố",
       cityCountry: "{city}, {country}",
       other: "Khác",

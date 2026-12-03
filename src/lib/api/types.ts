@@ -349,7 +349,7 @@ export interface CountEntry {
 export type StatsBucket = "day" | "week" | "month";
 
 /** One table of a statistics export (GET .../stats/export?dataset=). */
-export type StatsDataset = "series" | "countries" | "cities" | "devices" | "os" | "browsers";
+export type StatsDataset = "series" | "countries" | "cities" | "devices" | "os" | "browsers" | "links";
 
 /** A city scans came from; `country` is ISO 3166 alpha-2, "" when unknown (names repeat across countries). */
 export interface CityEntry {
@@ -377,6 +377,8 @@ export interface CodeStats {
   devices: CountEntry[];
   os: CountEntry[];
   browsers: CountEntry[];
+  /** A page code's clicks per link, most clicked first; empty for a redirect. */
+  link_clicks: { url: string; clicks: number }[];
 }
 
 /** A second login step the account has (backend model.MFAMethod), in the API's order. */
