@@ -1,53 +1,12 @@
 "use client";
 
-import {
-  AppWindow,
-  AtSign,
-  Briefcase,
-  CalendarDays,
-  Contact,
-  FileText,
-  Globe,
-  Images,
-  Link as LinkIcon,
-  MessageSquareText,
-  Music,
-  Share2,
-  Star,
-  Ticket,
-  UtensilsCrossed,
-  Video,
-  type LucideIcon,
-} from "lucide-react";
+import { Globe } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-
-/** The links a code can open ("url", "social"). */
-const LINK_ICONS: Record<string, LucideIcon> = {
-  url: Globe,
-  social: AtSign,
-};
-
-/** The hosted page types (values "page:<type>"). */
-const PAGE_ICONS: Record<string, LucideIcon> = {
-  social: Share2,
-  links: LinkIcon,
-  contact: Contact,
-  business: Briefcase,
-  pdf: FileText,
-  coupon: Ticket,
-  app: AppWindow,
-  event: CalendarDays,
-  images: Images,
-  menu: UtensilsCrossed,
-  audio: Music,
-  video: Video,
-  feedback: MessageSquareText,
-  rating: Star,
-};
+import { PAGE_TYPE_ICONS, STATIC_TYPE_ICONS } from "@/components/type-icons";
 
 /** The icon of what a code opens (a website, a social profile or a hosted page type). */
 export function OpensIcon({ value, className }: { value: string; className?: string }) {
-  const Icon = (value.startsWith("page:") ? PAGE_ICONS[value.slice(5)] : LINK_ICONS[value]) ?? Globe;
+  const Icon = (value.startsWith("page:") ? PAGE_TYPE_ICONS[value.slice(5)] : STATIC_TYPE_ICONS[value]) ?? Globe;
   return <Icon aria-hidden="true" className={className} strokeWidth={1.5} />;
 }
 
@@ -96,7 +55,7 @@ export function OpensPicker({
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {options.map((o) => {
-          const Icon = (o.value.startsWith("page:") ? PAGE_ICONS[o.value.slice(5)] : LINK_ICONS[o.value]) ?? Globe;
+          const Icon = (o.value.startsWith("page:") ? PAGE_TYPE_ICONS[o.value.slice(5)] : STATIC_TYPE_ICONS[o.value]) ?? Globe;
           const helpId = `${ids.name}-${o.value}-help`;
           return (
             <label

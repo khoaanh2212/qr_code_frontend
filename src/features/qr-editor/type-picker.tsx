@@ -1,35 +1,12 @@
 "use client";
 
-import {
-  AtSign,
-  Barcode,
-  Contact,
-  Link,
-  Mail,
-  MessageSquare,
-  Phone,
-  QrCode,
-  Type,
-  Wifi,
-  type LucideIcon,
-} from "lucide-react";
+import { QrCode, type LucideIcon } from "lucide-react";
 import NextLink from "next/link";
 import type { MouseEvent } from "react";
 import type { Messages } from "@/i18n/messages";
 import type { QrType } from "@/lib/qr/types";
+import { STATIC_TYPE_ICONS } from "@/components/type-icons";
 import { lookup } from "./fields";
-
-const ICONS: Record<string, LucideIcon> = {
-  url: Link,
-  text: Type,
-  wifi: Wifi,
-  vcard: Contact,
-  email: Mail,
-  sms: MessageSquare,
-  phone: Phone,
-  social: AtSign,
-  gs1: Barcode,
-};
 
 export const PILL =
   "inline-flex min-h-11 shrink-0 cursor-pointer snap-start items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-150 hover:border-foreground/40 hover:text-foreground has-checked:border-accent has-checked:bg-accent-soft has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent";
@@ -64,7 +41,7 @@ export function TypePicker({
       {/* Phones scroll the strip sideways (no orphan row), wider screens wrap it. */}
       <ul className="-my-1 flex snap-x gap-1 overflow-x-auto py-1 sm:flex-wrap sm:overflow-visible">
         {types.map(({ type }) => {
-          const Icon = lookup<LucideIcon>(ICONS, type) ?? QrCode;
+          const Icon = lookup<LucideIcon>(STATIC_TYPE_ICONS, type) ?? QrCode;
           return (
             <li key={type} className="flex">
               <NextLink
