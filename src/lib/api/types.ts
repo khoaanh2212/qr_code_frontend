@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 import type {
   AuthenticationResponseJSON,
   PublicKeyCredentialCreationOptionsJSON,
@@ -16,6 +17,8 @@ export interface User {
   /** False for an account created through Google: it sets a password through the reset email. */
   has_password: boolean;
   created_at: string;
+  /** The language of the account's emails and the pages they link to. */
+  language: Locale;
 }
 
 /** A linked login (Google). The provider's own user id is never sent. */

@@ -141,8 +141,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
    secrets never land in URLs), contrast check, logo upload, PNG/SVG download.
 2. ~~Auth pages~~ Done (`src/features/auth`): sign-up with Turnstile and a check-email screen,
    login with `return_to`, email verification and password reset (tokens read from the URL
-   fragment, then removed), forgot password, logout. Emails still link to English pages until the
-   backend stores the user's language (backend PLAN, later work).
+   fragment, then removed), forgot password, logout. Sign-up sends the page's language, and the
+   profile page has an "Email language" choice (saved on change): emails and the pages they link
+   to follow it (backend PLAN item 71).
 3. ~~Account pages~~ Done (`src/features/account`, `/app/account`): profile and display name,
    password change, account deletion, logged-in devices. Not in the API yet (backend PLAN):
    email change, personal data export, time zone, usage counters.

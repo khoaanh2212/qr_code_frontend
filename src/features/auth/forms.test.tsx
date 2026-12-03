@@ -112,7 +112,7 @@ describe("RegisterForm", () => {
     await submit(t.registerSubmit);
     expect(request).toHaveBeenCalledWith("/v1/auth/register", {
       method: "POST",
-      body: { email: "new@example.com", password: "long-enough-password", captcha_token: "dev-token", terms_version: TERMS_VERSION },
+      body: { email: "new@example.com", password: "long-enough-password", captcha_token: "dev-token", terms_version: TERMS_VERSION, language: "en" },
     });
     expect(screen.getByText(t.checkEmailTitle)).toBeTruthy();
     expect(screen.getByText(/new@example\.com/)).toBeTruthy();

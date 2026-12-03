@@ -63,7 +63,7 @@ function renderAs(role: WorkspaceRole, userId: string, email: string) {
       locale="en"
       workspace={workspace(role)}
       workspaces={[own, workspace(role)]}
-      me={{ id: userId, email, display_name: "", role: "user", email_verified: true, has_password: true, created_at: "2026-01-01T00:00:00Z" }}
+      me={{ id: userId, email, display_name: "", role: "user", email_verified: true, has_password: true, created_at: "2026-01-01T00:00:00Z", language: "en" }}
     />,
   );
 }
