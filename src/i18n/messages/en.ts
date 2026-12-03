@@ -1794,6 +1794,7 @@ export const en = {
       periodTip: "{period}: {count} scans, {unique} unique",
       os: "Operating systems",
       browsers: "Browsers",
+      linkClicks: "Link clicks",
       cities: "Cities",
       cityCountry: "{city}, {country}",
       other: "Other",

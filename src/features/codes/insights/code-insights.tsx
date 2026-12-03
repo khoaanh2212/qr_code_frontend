@@ -152,6 +152,7 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
     { dataset: "devices", label: t.devices },
     { dataset: "os", label: i.os },
     { dataset: "browsers", label: i.browsers },
+    ...(stats?.link_clicks.length ? [{ dataset: "links" as const, label: i.linkClicks }] : []),
   ];
   // A city under its country's name ("Paris" is in France and in Texas); rows that read the same
   // are added up, like the other lists.
