@@ -30,6 +30,8 @@
   --danger: #b91c1c;
   --on-danger: #ffffff;
   --warning: #92400e;
+  /* A bar running out (a plan near its end): a graphic beside its own icon and text, never text. */
+  --caution: #f59e0b;
 }
 
 @theme inline {
@@ -49,6 +51,7 @@
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
   --color-warning: var(--warning);
+  --color-caution: var(--caution);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

@@ -16,6 +16,7 @@ colors:
   masthead: "#e8eff7"
   stop-red: "#b91c1c"
   caution-amber: "#92400e"
+  caution-bar: "#f59e0b"
   paper-dark: "#0c0a09"
   ink-dark: "#f5f5f4"
   ink-muted-dark: "#a8a29e"

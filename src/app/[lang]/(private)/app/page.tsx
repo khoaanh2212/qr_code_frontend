@@ -7,5 +7,5 @@ export const instant = false;
 export default async function DashboardPage() {
   const locale = await getLocale();
   const t = await getMessages();
-  return <CodesList t={t.codes} auth={t.auth} templatesLabel={t.templates.manage} locale={locale} />;
+  return <CodesList t={t.codes} auth={t.auth} templatesLabel={t.templates.manage} planNames={t.account.plan.names} locale={locale} />;
 }
