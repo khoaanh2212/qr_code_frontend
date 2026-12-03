@@ -7,7 +7,7 @@ import { ApiError, sessionApi } from "@/lib/api";
 import type { WorkspaceDetail } from "@/lib/api/types";
 import { formatBytes, PlanUsageView } from "./plan-usage";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/vi/app/account/plan" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/vi/app/account/plan", useSearchParams: () => new URLSearchParams() }));
 
 const t = en.account.plan;
 

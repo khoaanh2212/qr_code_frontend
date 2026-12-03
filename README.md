@@ -444,16 +444,21 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     limit from `GET /v1/workspaces/{wid}` (codes, scans this month, file storage, templates,
     members); only the limits the API enforces (codes, storage, templates) say "limit reached".
     Where the API refuses for a limit (`code_limit_reached`, `template_limit_reached`,
-    `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`); the
-    pricing page sells the paid plans once online payment opens (backend PLAN item 69).
+    `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`), and
+    the paid plans are bought there (item 31).
 31. Pricing page, part one (backend PLAN item 63, `src/features/pricing`): `/pricing` in the six
     languages after qr-code-generator.com's pricing (three paid cards, the middle one most
     popular, then the free plan), linked from the marketing header (footer on narrow screens) and
     the plan and usage page. Plans and their monthly USD prices (`price_month_usd_cents`; user's
     decision 2026-12-03: USD only, the payOS/VietQR checkout was removed) come from
     `GET /v1/plans`: the server renders them into the page (revalidated every five minutes) and
-    the browser loads them when the build had no API. Until a payment provider is chosen
-    (backend PLAN item 69) every card leads to sign-up.
+    the browser loads them when the build had no API. ~~Polar checkout~~ Done (backend PLAN item
+    69b, `src/features/account/billing.tsx`): a Monthly/Yearly switch per card (yearly price and
+    floored saving), JSON-LD with one offer per period; each card links to
+    `/app/account/plan?buy=<plan>&period=<month|year>`, where owners and admins confirm the plan,
+    price and rules before `POST /v1/workspaces/{wid}/checkout` sends them to Polar. The plan page
+    shows the subscription with "Manage subscription" (Polar's portal) and, back from Polar with
+    `?checkout=done`, reads the workspace every 2 s for up to 20 s until the webhook lands.
 
 32. ~~Teams~~ Done (backend PLAN item 66b, `src/features/team`, `src/features/app-shell/workspace-switcher.tsx`):
     an account that belongs to more than one workspace picks the one it works in from a select in
