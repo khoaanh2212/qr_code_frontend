@@ -118,6 +118,14 @@ describe("CodeInsights", () => {
     expect(list(t.countries)).toEqual(["Vietnam7", `${t.unknown}3`]); // what the API left out is "Unknown"
     expect(list(t.devices)).toEqual([`${t.deviceNames.mobile}10`]);
     expect(list(i.browsers)).toEqual(["Safari6", `${t.unknown}4`]);
+    expect(screen.queryByRole("region", { name: i.linkClicks })).toBeNull(); // no clicks, no list
+  });
+
+  it("lists a page's link clicks without the scheme", async () => {
+    serve(() => stats({ link_clicks: [{ url: "https://example.com/menu", clicks: 3 }, { url: "mailto:hi@example.com", clicks: 1 }] }));
+    show();
+    const region = await screen.findByRole("region", { name: i.linkClicks });
+    expect(within(region).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["example.com/menu3", "mailto:hi@example.com1"]);
   });
 
   it("names a page code's destination as a hosted page", async () => {

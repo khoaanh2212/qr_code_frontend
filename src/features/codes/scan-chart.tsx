@@ -40,7 +40,9 @@ export function TopList({
         {top.map((e) => (
           <li key={e.value} className="flex flex-col gap-1 text-sm">
             <span className="flex justify-between gap-3">
-              <span className="truncate">{label(e.value)}</span>
+              <span className="truncate" title={label(e.value)}>
+                {label(e.value)}
+              </span>
               <span className="text-muted tabular-nums">{nf.format(e.scans)}</span>
             </span>
             <span aria-hidden="true" className="h-1 rounded-full bg-foreground/5">
