@@ -14,10 +14,10 @@ describe("pricing extras", () => {
     expect(screen.getByRole("link", { name: en.pricing.enterprise.cta }).getAttribute("href")).toBe(`mailto:${SALES_EMAIL}`);
   });
 
-  it("lists the seven billing questions with their answers in the HTML", () => {
+  it("lists the billing questions with their answers in the HTML", () => {
     render(<PricingFaq t={en.pricing} />);
     expect(screen.getByRole("heading", { name: en.pricing.faq.title })).toBeTruthy();
-    expect(document.querySelectorAll("details")).toHaveLength(7);
-    expect(screen.getByText(en.pricing.faq.a5)).toBeTruthy();
+    expect(document.querySelectorAll("details")).toHaveLength(3);
+    expect(screen.getByText(en.pricing.faq.a2)).toBeTruthy();
   });
 });

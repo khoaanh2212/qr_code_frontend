@@ -34,10 +34,6 @@ export function PricingFaq({ t }: { t: T }) {
   const items = [
     [f.q1, f.a1],
     [f.q2, f.a2],
-    [f.q3, f.a3],
-    [f.q4, f.a4],
-    [f.q5, f.a5],
-    [f.q6, f.a6],
     [f.q7, f.a7],
   ];
   return (

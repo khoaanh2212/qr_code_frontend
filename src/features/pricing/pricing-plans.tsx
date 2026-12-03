@@ -17,13 +17,18 @@ const PAID: readonly Paid[] = ["starter", "advanced", "professional"];
 const POPULAR: Paid = "advanced";
 
 /**
- * The plans and prices (backend PLAN item 63), laid out after qr-code-generator.com's pricing:
- * three paid cards, the middle one marked most popular, the starter card with its own
- * monthly/yearly switch (the others are sold by the year only), then the free plan. Prices and
- * limits come from the public GET /v1/plans, read in the browser: the marketing page stays a
- * prerendered file. Each card leads to the plan page with that plan and period chosen, where payOS takes the
- * payment (item 62).
+ * The plans and prices, laid out after qr-code-generator.com's pricing: three paid cards, the
+ * middle one marked most popular, then the free plan. Prices (monthly, in US dollars; user's
+ * decision 2026-12-03) and limits come from the public GET /v1/plans, read in the browser: the
+ * marketing page stays a prerendered file. There is no online payment yet (backend PLAN item 69):
+ * each card leads to sign-up.
  */
+/** A plan's monthly price in cents, or null: a missing or malformed price (an older API) is no price. */
+function priceOf(plan: PlanOffer): number | null {
+  const cents: unknown = plan.price_month_usd_cents;
+  return typeof cents === "number" && Number.isFinite(cents) && cents > 0 ? cents : null;
+}
+
 /** A plan list as GET /v1/plans sends it: anything else is an error, not a crash. */
 function isPlanList(v: unknown): v is PlanOffer[] {
   return (
@@ -95,8 +100,8 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
       <div className="grid gap-6 lg:grid-cols-3">
         {PAID.map((name) => {
           const plan = byName.get(name);
-          // A plan sold for no period has nothing to buy: no card.
-          return plan && (plan.price_month_vnd !== null || plan.price_year_vnd !== null) ? (
+          // A plan without a price has nothing to sell: no card.
+          return plan && priceOf(plan) !== null ? (
             <PlanCard key={name} t={t} locale={locale} name={name} plan={plan} />
           ) : null;
         })}
@@ -123,13 +128,11 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
 }
 
 function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid; plan: PlanOffer }) {
-  const ids = { title: useId(), period: useId() };
-  const sellsMonth = plan.price_month_vnd !== null;
-  const sellsYear = plan.price_year_vnd !== null;
-  const [period, setPeriod] = useState<"year" | "month">(sellsYear ? "year" : "month");
-  const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "VND" }).format(n);
+  const titleId = useId();
+  const money = (cents: number) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
   const count = (n: number) => new Intl.NumberFormat(locale).format(n);
-  const price = period === "year" ? plan.price_year_vnd : plan.price_month_vnd;
+  const price = priceOf(plan);
   const popular = name === POPULAR;
   const l = plan.limits;
   const rows: { label: string; value: string }[] = [
@@ -140,21 +143,17 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
     { label: t.rows.templates, value: count(l.templates) },
     ...(l.api_requests_per_month > 0 ? [{ label: t.rows.api, value: count(l.api_requests_per_month) }] : []),
   ];
-  // Whole numbers: floating point could floor 10% to 9%. Rounded down, never overstated.
-  const twelveMonths = (plan.price_month_vnd ?? 0) * 12;
-  const yearlySaving =
-    plan.price_month_vnd && plan.price_year_vnd ? Math.floor(((twelveMonths - plan.price_year_vnd) * 100) / twelveMonths) : 0;
 
   return (
     <article
-      aria-labelledby={ids.title}
+      aria-labelledby={titleId}
       className={`flex flex-col rounded-lg border-2 bg-surface ${popular ? "border-accent" : "border-border"}`}
     >
-      {/* Name, tagline and period in a tinted block inside the card, as on the reference layout
+      {/* Name and tagline in a tinted block inside the card, as on the reference layout
           (user's decision, 2026-12-01: the pricing page follows its look, in ProofQR's colours). */}
       <header className={`m-2 flex flex-col gap-1 rounded-md p-4 ${popular ? "bg-accent-soft" : "bg-foreground/[0.04]"}`}>
         <div className="flex items-start justify-between gap-3">
-          <h2 id={ids.title} className="text-lg font-bold tracking-wide uppercase">
+          <h2 id={titleId} className="text-lg font-bold tracking-wide uppercase">
             {t.names[name]}
           </h2>
           {popular && (
@@ -162,59 +161,23 @@ function PlanCard({ t, locale, name, plan }: { t: T; locale: Locale; name: Paid;
           )}
         </div>
         <p className="text-sm text-muted">{t.taglines[name]}</p>
-      {sellsMonth && sellsYear ? (
-        <fieldset className="mt-3 flex rounded-full border border-control bg-surface p-0.5">
-          <legend className="sr-only">{t.group}</legend>
-          {(["year", "month"] as const).map((p) => (
-            <label
-              key={p}
-              className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full text-sm font-medium has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
-            >
-              <input
-                type="radio"
-                name={ids.period}
-                value={p}
-                checked={period === p}
-                onChange={() => setPeriod(p)}
-                className="sr-only"
-              />
-              {p === "year" ? t.yearly : t.monthly}
-            </label>
-          ))}
-        </fieldset>
-      ) : sellsYear ? (
-        <p className="mt-3 flex min-h-11 items-center text-sm font-medium text-muted">{t.yearOnly}</p>
-      ) : null}
       </header>
 
       <div className="flex flex-1 flex-col gap-5 p-6">
       {price !== null && (
-        // The month's share leads, the amount actually charged follows: how plans compare at a glance.
-        <div aria-live="polite" className="flex flex-col items-center gap-1 text-center">
+        <div className="flex flex-col items-center gap-1 text-center">
           <p className="flex items-baseline gap-1">
-            <span className="text-4xl font-semibold tracking-tight tabular-nums">
-              {/* The year's price over twelve months is rounded: "about", the exact charge follows. */}
-              {period === "year" && <span aria-hidden="true">≈&nbsp;</span>}
-              {money(period === "year" ? Math.round(price / 12) : price)}
-            </span>
+            <span className="text-4xl font-semibold tracking-tight tabular-nums">{money(price)}</span>
             <span className="text-sm text-muted">{t.perMonth}</span>
           </p>
-          {period === "year" ? (
-            <p className="text-sm text-muted tabular-nums">{format(t.billedYearly, { amount: money(price) })}</p>
-          ) : (
-            <p className="text-sm text-muted">{t.billedMonthly}</p>
-          )}
-          {yearlySaving > 0 && (
-            <p className="mt-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-strong">{format(t.save, { percent: String(yearlySaving) })}</p>
-          )}
         </div>
       )}
 
       <Link
-        // Signed out, the plan page sends the visitor to log in (or sign up) and back here.
-        href={`${localizePath(locale, "/app/account/plan")}?buy=${name}&period=${period}`}
+        // No online payment yet (backend PLAN item 69): every plan starts as a free account.
+        href={localizePath(locale, "/register")}
         // Three cards, one action: the plan's name tells the links apart.
-        aria-describedby={ids.title}
+        aria-describedby={titleId}
         className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-4 font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong"
       >
         {t.cta}

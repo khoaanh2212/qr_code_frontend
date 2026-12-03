@@ -445,14 +445,15 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     members); only the limits the API enforces (codes, storage, templates) say "limit reached".
     Where the API refuses for a limit (`code_limit_reached`, `template_limit_reached`,
     `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`); the
-    pricing page takes its place in item 63 (payOS, backend PLAN item 62).
+    pricing page sells the paid plans once online payment opens (backend PLAN item 69).
 31. Pricing page, part one (backend PLAN item 63, `src/features/pricing`): `/pricing` in the six
     languages after qr-code-generator.com's pricing (three paid cards, the middle one most
-    popular, a monthly/yearly switch on the starter card, then the free plan), linked from the
-    marketing header (footer on narrow screens) and the plan and usage page. Plans and VND
-    prices come from `GET /v1/plans`: the server renders them into the page (revalidated every
-    five minutes) and the browser loads them when the build had no API. Buying opens with
-    payOS (backend item 62): until then every card leads to sign-up.
+    popular, then the free plan), linked from the marketing header (footer on narrow screens) and
+    the plan and usage page. Plans and their monthly USD prices (`price_month_usd_cents`; user's
+    decision 2026-12-03: USD only, the payOS/VietQR checkout was removed) come from
+    `GET /v1/plans`: the server renders them into the page (revalidated every five minutes) and
+    the browser loads them when the build had no API. Until a payment provider is chosen
+    (backend PLAN item 69) every card leads to sign-up.
 
 32. ~~Teams~~ Done (backend PLAN item 66b, `src/features/team`, `src/features/app-shell/workspace-switcher.tsx`):
     an account that belongs to more than one workspace picks the one it works in from a select in
@@ -518,13 +519,12 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     are visitors' text and are only ever rendered as text. With it come the public pages
     `/feedback-qr-code` and `/rating-qr-code` (`HOSTED_PAGES`), in the six languages.
 40. ~~Pricing page after qr-code-generator.com~~ Done (user's decision, 2026-12-01; DESIGN.md "The
-    Pricing Exception"): plan cards with a tinted header block (name in capitals, tagline, the
-    starter's yearly/monthly switch), the month's share of the price leading with the amount billed
-    under it, a saving pill, a Signal Blue button on every plan, limits as value boxes, then the
-    free plan, an Enterprise band that opens an email to `SALES_EMAIL` (a placeholder in
-    `src/lib/site.ts`, like `PRIVACY_EMAIL`), and seven billing questions that follow the backend's
-    rules (prepaid, manual renewal with reminders, back to free at the end, another plan only after
-    the paid period). Their logo, fonts, wording and illustrations are not used.
+    Pricing Exception"): plan cards with a tinted header block (name in capitals, tagline), the
+    monthly price (2026-12-03: USD, no yearly switch or saving pill until yearly prices
+    exist), a Signal Blue button on every plan, limits as value boxes, then the free plan, an
+    Enterprise band that opens an email to `SALES_EMAIL` (a placeholder in `src/lib/site.ts`,
+    like `PRIVACY_EMAIL`), and three billing questions (the prepaid-renewal ones went with
+    payOS on 2026-12-03). Their logo, fonts, wording and illustrations are not used.
 41. ~~Home page after qr-code-generator.com, part 1~~ Done (user's decision, 2026-12-01; DESIGN.md
     "The Home Exception", `src/features/home`): the generator on a full-width Ink band under a small
     capital title, three promises that are true today (no user counts or customer logos: there are

@@ -195,7 +195,7 @@ input. A border that looks interactive must be interactive.
 **The Pricing Exception (user's decision, 2026-12-01).** `/pricing` follows qr-code-generator.com's
 pricing look, in ProofQR's own colours: each plan card has a tinted header block (Signal Blue Soft on
 the most popular plan, a 4% ink tint on the others), every plan's button is Signal Blue, the yearly
-saving is a soft-blue pill, and the Enterprise note is a Signal Blue band with white text. Nothing
+saving (when yearly prices return) is a soft-blue pill, and the Enterprise note is a Signal Blue band with white text. Nothing
 else on the site takes these tints; their logo, fonts, wording and illustrations are never used.
 
 **The Home Exception (user's decision, 2026-12-01).** The home page follows qr-code-generator.com's
