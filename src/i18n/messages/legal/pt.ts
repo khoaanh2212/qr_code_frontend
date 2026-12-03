@@ -26,6 +26,13 @@ export const legal: LegalContent = {
         ],
       },
       {
+        id: "visits",
+        heading: "Se você visita nosso site",
+        paragraphs: [
+          "Nossas páginas públicas (a página inicial, os preços, as políticas e similares) contam as visitas como totais diários anônimos por página. Só o endereço da página é enviado, sem a consulta; nenhum cookie é definido, nenhum endereço IP ou identificador de dispositivo é armazenado, e bots são ignorados. Se o seu navegador envia Do Not Track ou Global Privacy Control, nada é contado.",
+        ],
+      },
+      {
         id: "retention",
         heading: "Por quanto tempo guardamos",
         paragraphs: [

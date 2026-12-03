@@ -26,6 +26,13 @@ export const legal: LegalContent = {
         ],
       },
       {
+        id: "visits",
+        heading: "Nếu bạn truy cập trang web của chúng tôi",
+        paragraphs: [
+          "Các trang công khai (trang chủ, bảng giá, các chính sách và những trang tương tự) đếm lượt truy cập dưới dạng tổng ẩn danh theo ngày cho từng trang. Chỉ địa chỉ trang được gửi đi, không kèm tham số truy vấn; không đặt cookie, không lưu địa chỉ IP hay mã định danh thiết bị, và bỏ qua bot. Nếu trình duyệt của bạn gửi Do Not Track hoặc Global Privacy Control, chúng tôi không đếm gì cả.",
+        ],
+      },
+      {
         id: "retention",
         heading: "Chúng tôi giữ dữ liệu bao lâu",
         paragraphs: [
