@@ -70,6 +70,10 @@ export interface WorkspaceUsage {
   scans_this_month: number;
   /** Requests made with API keys this month (backend PLAN item 67); older APIs leave it out. */
   api_requests_this_month?: number;
+  /** Scans of all the workspace's codes this UTC week (from Monday); older APIs leave it out. */
+  scans_this_week?: number;
+  /** The Monday that week started, "YYYY-MM-DD" (UTC); sent with `scans_this_week`. */
+  week_start?: string;
 }
 
 /** A workspace's API key as its owner and admins see it (backend PLAN item 67): never its secret. */

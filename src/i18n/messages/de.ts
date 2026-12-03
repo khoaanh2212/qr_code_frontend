@@ -1675,6 +1675,10 @@ export const de = {
       filters: "Filter",
       filtersActive: "Filter, {count} aktiv",
       filtersTitle: "Filter und Ordner",
+      weekly: {
+        title: "Scans diese Woche",
+        since: "Seit {date}",
+      },
       overview: {
         title: "Übersicht",
         codes: "Dynamische QR-Codes",

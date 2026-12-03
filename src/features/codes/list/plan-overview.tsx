@@ -9,6 +9,7 @@ import { sessionApi } from "@/lib/api";
 import type { WorkspaceDetail } from "@/lib/api/types";
 
 type T = Messages["codes"]["list"]["overview"];
+type W = Messages["codes"]["list"]["weekly"];
 type Names = Messages["account"]["plan"]["names"];
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -135,6 +136,28 @@ export function PlanOverview({ t, names, locale, snapshot }: { t: T; names: Name
       >
         {ws.plan === "free" ? t.upgrade : t.manage}
       </Link>
+    </section>
+  );
+}
+
+/**
+ * This week's scans of all the workspace's codes, at the top of the folder column (the counterpart
+ * of the overview at its foot, after qr-code-generator.com's "Weekly Scans"). Nothing from an API
+ * that does not send the week yet.
+ */
+export function WeeklyScans({ t, locale, snapshot }: { t: W; locale: Locale; snapshot: PlanSnapshot }) {
+  const id = useId();
+  const { scans_this_week: scans, week_start: start } = snapshot.ws.usage;
+  const day = Date.parse(`${start}T00:00:00Z`);
+  if (scans === undefined || Number.isNaN(day)) return null;
+  const since = new Intl.DateTimeFormat(locale, { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" }).format(day);
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-1 rounded-md border border-border p-3 text-sm">
+      <h2 id={id} className="font-semibold">
+        {t.title}
+      </h2>
+      <span className="text-2xl font-semibold tabular-nums">{new Intl.NumberFormat(locale).format(scans)}</span>
+      <span className="text-muted">{format(t.since, { date: since })}</span>
     </section>
   );
 }
