@@ -292,6 +292,17 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
             <Panel className={narrow}>
               <TopList title={i.browsers} limit={8} entries={rankByLabel(stats.browsers, scans, (v) => familyName(BROWSER_NAMES, v, i.other, t.unknown))} locale={locale} label={(name) => name} />
             </Panel>
+            {stats.link_clicks.length > 0 && (
+              <Panel className="lg:col-span-6">
+                <TopList
+                  title={i.linkClicks}
+                  limit={8}
+                  entries={stats.link_clicks.map((l) => ({ value: l.url, scans: l.clicks }))}
+                  locale={locale}
+                  label={(url) => url.replace(/^https?:\/\//, "")}
+                />
+              </Panel>
+            )}
           </div>
         )}
         </div>

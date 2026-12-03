@@ -312,8 +312,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     a legend and a table behind it) and ranked lists: countries, cities, devices, operating
     systems, browsers. Cities (backend PLAN item 56) show under their country's name, since
     names repeat across countries; the list is left out while the API reports none (it needs
-    the backend's `SCAN_CITY_HEADER`), and the other lists then sit two by two. "Download CSV"
-    is a menu of six tables (scans over time in the grouping shown, countries, cities, devices,
+    the backend's `SCAN_CITY_HEADER`), and the other lists then sit two by two. A page code's link clicks follow
+    as a full-width list (the 8 most clicked, scheme left out) once its links were clicked.
+    "Download CSV" is a menu of six tables (scans over time in the grouping shown, countries, cities, devices,
     operating systems, browsers, plus a page code's link clicks once its links were clicked),
     each downloaded from the API's export
     (`GET .../stats/export`, `exportCodeStats`): the API escapes formula-like cells and limits
