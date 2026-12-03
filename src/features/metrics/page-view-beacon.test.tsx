@@ -7,16 +7,17 @@ import { PageViewBeacon } from "./page-view-beacon";
 const nav = vi.hoisted(() => ({ path: "/vi/pricing" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.path }));
 
-const send = vi.fn(() => true);
+const send = vi.fn<typeof fetch>(() => Promise.resolve(new Response(null, { status: 204 })));
+const bodies = () => send.mock.calls.map(([, init]) => init?.body);
 
 beforeEach(() => {
   nav.path = "/vi/pricing";
-  Object.defineProperty(navigator, "sendBeacon", { value: send, configurable: true });
+  vi.stubGlobal("fetch", send);
 });
 afterEach(() => {
   cleanup();
   send.mockClear();
-  Reflect.deleteProperty(navigator, "sendBeacon");
+  vi.unstubAllGlobals();
   Reflect.deleteProperty(navigator, "globalPrivacyControl");
   Reflect.deleteProperty(navigator, "doNotTrack");
 });
@@ -25,7 +26,10 @@ describe("PageViewBeacon", () => {
   it("sends the pathname only, once per page", () => {
     window.history.replaceState(null, "", "/vi/pricing?ref=mail#plans");
     const { rerender } = render(<PageViewBeacon />);
-    expect(send).toHaveBeenCalledExactlyOnceWith(`${config.apiBaseUrl}/v1/metrics/views`, JSON.stringify({ path: "/vi/pricing" }));
+    expect(send).toHaveBeenCalledExactlyOnceWith(
+      `${config.apiBaseUrl}/v1/metrics/views`,
+      expect.objectContaining({ method: "POST", body: JSON.stringify({ path: "/vi/pricing" }), credentials: "omit", keepalive: true }),
+    );
     rerender(<PageViewBeacon />);
     expect(send).toHaveBeenCalledTimes(1);
   });
@@ -34,7 +38,7 @@ describe("PageViewBeacon", () => {
     const { rerender } = render(<PageViewBeacon />);
     nav.path = "/vi/faq";
     rerender(<PageViewBeacon />);
-    expect(send).toHaveBeenLastCalledWith(expect.any(String), JSON.stringify({ path: "/vi/faq" }));
+    expect(bodies().at(-1)).toBe(JSON.stringify({ path: "/vi/faq" }));
   });
 
   it("skips the app and auth pages", () => {
@@ -57,8 +61,9 @@ describe("PageViewBeacon", () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it("does nothing without sendBeacon", () => {
-    Reflect.deleteProperty(navigator, "sendBeacon");
+  it("ignores a failed request", async () => {
+    send.mockRejectedValueOnce(new TypeError("offline"));
     expect(() => render(<PageViewBeacon />)).not.toThrow();
+    await Promise.resolve();
   });
 });
