@@ -19,6 +19,7 @@ const user = {
   email_verified: false,
   has_password: true,
   created_at: "2026-11-01T10:00:00Z",
+  language: "en" as const,
 };
 const captcha = { siteKey: null, nonce: null, devToken: "dev-token" };
 
@@ -62,6 +63,22 @@ describe("Profile", () => {
     fireEvent.change(screen.getByLabelText(t.nameLabel), { target: { value: "  An Nguyen " } });
     await click(t.save);
     expect(request).toHaveBeenCalledWith("/v1/me", { method: "PATCH", body: { display_name: "An Nguyen" } });
+    expect(screen.getByText(t.saved)).toBeTruthy();
+  });
+});
+
+describe("Profile email language", () => {
+  it("saves the language of the account's emails as soon as it is chosen", async () => {
+    withSession(<Profile t={t} auth={auth} locale="en" captcha={captcha} />);
+    const select = (await screen.findByLabelText(t.emailLanguageLabel)) as HTMLSelectElement;
+    expect(select.value).toBe("en");
+    request.mockImplementation(async (path, opts) => {
+      if (path === "/v1/me" && opts?.method === "PATCH") return { user: { ...user, language: "vi" } };
+      return { user };
+    });
+    await act(async () => void fireEvent.change(select, { target: { value: "vi" } }));
+    expect(request).toHaveBeenCalledWith("/v1/me", { method: "PATCH", body: { language: "vi" } });
+    expect(select.value).toBe("vi");
     expect(screen.getByText(t.saved)).toBeTruthy();
   });
 });

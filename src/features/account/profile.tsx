@@ -3,13 +3,14 @@
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { TextField } from "@/components/ui/text-field";
 import { redirectToLogin, useSetUser, useUser } from "@/features/auth/require-session";
 import type { CaptchaConfig } from "@/features/auth/captcha";
 import { authFailure } from "@/features/auth/form-rules";
 import { FormAlert } from "@/components/form/form-bits";
 import { Captcha } from "@/features/auth/captcha";
-import { format, type Locale } from "@/i18n/config";
+import { format, LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError } from "@/lib/api";
 import { resendVerification } from "@/features/auth/api";
@@ -50,6 +51,7 @@ export function Profile({ t, auth, locale, captcha }: { t: T; auth: AuthT; local
         </dl>
       </Section>
       <DisplayNameForm t={t} auth={auth} />
+      <EmailLanguageForm t={t} auth={auth} />
     </>
   );
 }
@@ -171,6 +173,44 @@ function DisplayNameForm({ t, auth }: { t: T; auth: AuthT }) {
           <SavedNote message={saved} />
         </div>
       </form>
+    </Section>
+  );
+}
+
+const LANGUAGE_OPTIONS = LOCALES.map((l) => ({ value: l, label: LOCALE_NAMES[l] }));
+
+/** The language of the account's emails (backend PLAN item 71), saved as soon as it is chosen. */
+function EmailLanguageForm({ t, auth }: { t: T; auth: AuthT }) {
+  const user = useUser();
+  const setUser = useSetUser();
+  const [alert, setAlert] = useState<string>();
+  const [saved, setSaved] = useState<string>();
+  // Only the latest choice's answer is shown: two quick changes can answer out of order.
+  const latest = useRef(0);
+
+  async function change(language: Locale) {
+    const id = ++latest.current;
+    setAlert(undefined);
+    setSaved(undefined);
+    try {
+      const res = await updateProfile({ language });
+      if (id !== latest.current) return;
+      setUser(res.user);
+      setSaved(t.saved);
+    } catch (err) {
+      if (id !== latest.current) return;
+      if (err instanceof ApiError && err.status === 401) return redirectToLogin();
+      setAlert(authFailure(err, auth).message);
+    }
+  }
+
+  return (
+    <Section title={t.emailLanguageTitle} description={t.emailLanguageHelp}>
+      <div className="flex flex-col gap-4">
+        <Select stacked label={t.emailLanguageLabel} value={user.language ?? "en" /* a session read before the API sent it */} options={LANGUAGE_OPTIONS} onChange={change} className="max-w-xs" />
+        <FormAlert message={alert} />
+        <SavedNote message={saved} />
+      </div>
     </Section>
   );
 }

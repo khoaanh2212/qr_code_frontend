@@ -1,9 +1,10 @@
+import type { Locale } from "@/i18n/config";
 import { sessionApi } from "@/lib/api";
 import type { MeResponse } from "@/lib/api/types";
 
 // The caller's own account (/v1/me), in one place.
 
-export function updateProfile(body: { display_name: string }) {
+export function updateProfile(body: { display_name: string } | { language: Locale }) {
   return sessionApi.request<MeResponse>("/v1/me", { method: "PATCH", body });
 }
 

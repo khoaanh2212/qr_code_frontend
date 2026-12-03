@@ -45,8 +45,9 @@ export function RegisterForm({ t, locale, captcha }: { t: AuthMessages; locale: 
 
     setBusy(true);
     try {
-      // Creating the account accepts the terms shown with the form (backend PLAN item 59).
-      const body: Record<string, string> = { email: email.trim(), password, captcha_token: token, terms_version: TERMS_VERSION };
+      // Creating the account accepts the terms shown with the form (backend PLAN item 59); its
+      // emails come in the language of this page (item 71).
+      const body: Record<string, string> = { email: email.trim(), password, captcha_token: token, terms_version: TERMS_VERSION, language: locale };
       if (name.trim()) body.display_name = name.trim();
       await register(body);
       setSentTo(email.trim());
