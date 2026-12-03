@@ -446,6 +446,11 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     Where the API refuses for a limit (`code_limit_reached`, `template_limit_reached`,
     `storage_quota_exceeded`), the message is followed by a link to that page (`PlanLink`), and
     the paid plans are bought there (item 31).
+    The codes list's folder column ends with a plan Overview (after qr-code-generator.com's;
+    `src/features/codes/list/plan-overview.tsx`, also in the phone filters drawer): codes and
+    this month's scans against the plan, the plan, "Renews in / Ends in" with a bar of the period
+    left that turns amber (`--caution`) with a warning icon in the last 7 days or when a
+    cancelled plan ends, and Upgrade (free) or Manage plan.
 31. Pricing page, part one (backend PLAN item 63, `src/features/pricing`): `/pricing` in the six
     languages after qr-code-generator.com's pricing (three paid cards, the middle one most
     popular, then the free plan), linked from the marketing header (footer on narrow screens) and

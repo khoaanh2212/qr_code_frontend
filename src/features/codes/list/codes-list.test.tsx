@@ -107,7 +107,7 @@ afterEach(() => {
 const show = (locale: "en" | "vi" = "en") =>
   render(
     <RequireSession messages={en.session}>
-      <CodesList t={t} auth={en.auth} templatesLabel="Manage templates" locale={locale} />
+      <CodesList t={t} auth={en.auth} templatesLabel="Manage templates" planNames={en.account.plan.names} locale={locale} />
     </RequireSession>,
   );
 const card = (name: string) => screen.getByRole("article", { name });
@@ -246,7 +246,9 @@ describe("CodesList greeting a new code", () => {
     show();
     await screen.findByRole("article", { name: "Menu" });
     expect(screen.queryByRole("dialog")).toBeNull();
-    expect(request.mock.calls.map(([path]) => path).filter((path) => path !== "/v1/me" && path !== FOLDERS && path !== LIST)).toEqual([]);
+    // The page's own reads (the plan overview reads the workspace) are not about the value.
+    const own = new Set(["/v1/me", FOLDERS, LIST, "/v1/workspaces/w1"]);
+    expect(request.mock.calls.map(([path]) => path).filter((path) => !own.has(path))).toEqual([]);
   });
 
   it("shows no dialog on an ordinary visit", async () => {

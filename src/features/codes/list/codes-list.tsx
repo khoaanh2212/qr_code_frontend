@@ -21,6 +21,7 @@ import { FolderNav, type FolderActions } from "../folders/folder-nav";
 import { MoveDialog, type PendingMove } from "../folders/move-dialog";
 import { useFolderEditing } from "../folders/use-folder-editing";
 import { useFolders } from "../folders/use-folders";
+import { PlanOverview, usePlanSnapshot } from "./plan-overview";
 import { CodeCard } from "./code-card";
 import { CodesToolbar, SelectionBar, statusOptions } from "./codes-toolbar";
 import { ReadyDialog } from "./ready-dialog";
@@ -56,7 +57,19 @@ const SEARCH_DELAY_MS = 300;
  * a panel ("Filters" in the toolbar) that also carries the status filter, which the toolbar drops
  * on phones; phones always get the list layout, whatever was chosen on a wider screen.
  */
-export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: AuthMessages; templatesLabel: string; locale: Locale }) {
+export function CodesList({
+  t,
+  auth,
+  templatesLabel,
+  planNames,
+  locale,
+}: {
+  t: T;
+  auth: AuthMessages;
+  templatesLabel: string;
+  planNames: Messages["account"]["plan"]["names"];
+  locale: Locale;
+}) {
   const l = t.list;
   const f = t.folders;
   const workspace = useWorkspace();
@@ -120,12 +133,19 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
   }, [panelOpen]);
 
   const codes = state.kind === "ready" ? state.codes : NO_CODES;
+  // One read for the column and the phone drawer, again after an action here changed codes.
+  const [planVersion, setPlanVersion] = useState(0);
+  const plan = usePlanSnapshot(ws, planVersion);
   const next = state.kind === "ready" ? state.next : null;
   const shown = codes; // the API's answer, in its order
   const shownIds = useMemo(() => shown.map((c) => c.id), [shown]);
   const selection = useSelection(shownIds);
   const selected = shown.filter((c) => selection.ids.has(c.id));
-  const actions = useCodeActions({ workspaceId: ws, locale, t, update, remove, select: selection.set, onCodesChanged: refreshFolders });
+  const codesChanged = useCallback(() => {
+    refreshFolders();
+    setPlanVersion((v) => v + 1);
+  }, [refreshFolders]);
+  const actions = useCodeActions({ workspaceId: ws, locale, t, update, remove, select: selection.set, onCodesChanged: codesChanged });
   const { announce, move } = actions;
 
   // Folders: viewers only filter; editors manage them and move codes (only when there is a folder
@@ -431,7 +451,15 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
       {withColumn && (
         <aside className="hidden border-r border-border px-3 lg:col-start-1 lg:row-start-1 lg:block">
           {/* The column runs the height of the page; its content stays in view and scrolls on its own. */}
-          <div className="sticky top-[var(--header-h)] max-h-[calc(100dvh-var(--header-h))] overflow-y-auto py-6">{folderNav()}</div>
+          <div className="sticky top-[var(--header-h)] flex max-h-[calc(100dvh-var(--header-h))] min-h-[calc(100dvh-var(--header-h))] flex-col gap-6 overflow-y-auto py-6">
+            {folderNav()}
+            {/* The plan at the column's foot, as on qr-code-generator.com. */}
+            {plan && (
+              <div className="mt-auto">
+                <PlanOverview t={l.overview} names={planNames} locale={locale} snapshot={plan} />
+              </div>
+            )}
+          </div>
         </aside>
       )}
 
@@ -445,6 +473,11 @@ export function CodesList({ t, auth, templatesLabel, locale }: { t: T; auth: Aut
           onChange={(status) => changeQuery({ ...query, status })}
         />
         {folderNav()}
+        {plan && (
+          <div className="px-3">
+            <PlanOverview t={l.overview} names={planNames} locale={locale} snapshot={plan} />
+          </div>
+        )}
       </Drawer>
 
       {readyId && ws && (
