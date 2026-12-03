@@ -535,5 +535,6 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     per-type page (free static codes, then the hosted pages, with their icons) in place of the
     chip list, and twelve questions in three groups. Copy follows the code: a logo switches the
     code to the highest error correction (there is no logo-size warning), EPS refuses uploaded
-    logos and JPG has no transparency, scans per plan come from `plan_limits`. Later: one shared
-    icon map for the types (the generator, the opens picker and the home grid each have one).
+    logos and JPG has no transparency, scans per plan come from `plan_limits`. The types' icons
+    come from one map (`src/components/type-icons.ts`) for the generator, the opens picker and
+    the home grid, one distinct icon per type.
