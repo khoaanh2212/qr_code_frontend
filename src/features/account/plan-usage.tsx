@@ -156,6 +156,19 @@ export function PlanUsageView({ t, locale, workspaceId }: { t: T; locale: Locale
         })}
       </ul>
       <PlanLink label={t.seePricing} path="/pricing" />
+      {/* The subscription rules Polar applies (backend PLAN item 69): bigger plans at once, smaller
+          ones at the next renewal, a cancelled plan to the end of the paid period. */}
+      <section aria-labelledby={`${uid}-rules`} className="flex flex-col gap-2 border-t border-border pt-4">
+        <h3 id={`${uid}-rules`} className="text-sm font-semibold">
+          {t.rules.title}
+        </h3>
+        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-pretty text-muted">
+          <li>{t.rules.upgrade}</li>
+          <li>{t.rules.downgrade}</li>
+          <li>{t.rules.cancel}</li>
+          <li>{t.rules.limits}</li>
+        </ul>
+      </section>
     </section>
   );
 }

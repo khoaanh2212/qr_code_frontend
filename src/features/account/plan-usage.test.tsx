@@ -40,6 +40,15 @@ describe("Plan and usage (backend PLAN item 61)", () => {
     expect(screen.getByRole("meter", { name: t.meters.scans })).toBeTruthy();
   });
 
+  it("explains how plan changes work (Polar subscriptions, backend PLAN item 69)", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(detail());
+    render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
+    const rules = await screen.findByRole("region", { name: t.rules.title });
+    for (const line of [t.rules.upgrade, t.rules.downgrade, t.rules.cancel, t.rules.limits]) {
+      expect(rules.textContent).toContain(line);
+    }
+  });
+
   it("says when a limit is reached", async () => {
     vi.spyOn(sessionApi, "request").mockResolvedValue(detail({ templates: 50 }));
     render(<PlanUsageView t={t} locale="en" workspaceId="w1" />);
