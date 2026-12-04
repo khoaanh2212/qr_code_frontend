@@ -13,7 +13,8 @@ type T = Messages["codes"];
 
 /** What a folder list lets the person do. Absent for viewers (they only filter). */
 export interface FolderActions {
-  onCreate: () => void;
+  /** Absent on a plan without folders (free): existing ones can still be renamed and deleted. */
+  onCreate?: () => void;
   onRename: (folder: Folder) => void;
   onDelete: (folder: Folder) => void;
 }
@@ -104,7 +105,7 @@ export function FolderNav({ t, folders, selected, onSelect, actions, className =
           </li>
         ))}
       </ul>
-      {actions && (
+      {actions?.onCreate && (
         <button
           type="button"
           onClick={actions.onCreate}

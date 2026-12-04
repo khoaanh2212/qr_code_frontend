@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, CircleX, FileUp, FolderOpen, Info, Plus, QrCode, SearchX, Shapes } from "lucide-react";
+import { CircleCheck, CircleX, FileUp, FolderOpen, Info, Plus, QrCode, SearchX, Shapes, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Drawer } from "@/components/ui/drawer";
 import { EmptyState } from "@/components/ui/empty-state";
+import { isFreePlan, UpgradePrompt } from "@/features/account/upgrade-prompt";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWorkspace } from "@/features/auth/require-session";
@@ -151,6 +152,8 @@ export function CodesList({
   // Folders: viewers only filter; editors manage them and move codes (only when there is a folder
   // to move into).
   const canEdit = workspace?.role !== "viewer";
+  // The free plan makes static codes only: no new code, import or folder (codes from an earlier plan stay).
+  const free = isFreePlan(workspace);
   const canMove = canEdit && folders.folders.length > 0;
   const changeQuery = useCallback((next: CodeQuery) => {
     setFolderGone(false); // the note was about the previous choice
@@ -183,7 +186,7 @@ export function CodesList({
       action(...args);
     };
   const folderActions: FolderActions | undefined = canEdit
-    ? { onCreate: leavingPanel(editing.startCreate), onRename: leavingPanel(editing.startRename), onDelete: leavingPanel(editing.askDelete) }
+    ? { onCreate: free ? undefined : leavingPanel(editing.startCreate), onRename: leavingPanel(editing.startRename), onDelete: leavingPanel(editing.askDelete) }
     : undefined;
   const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
   const [editingLink, setEditingLink] = useState<DynamicCode | null>(null);
@@ -262,7 +265,7 @@ export function CodesList({
               <Shapes aria-hidden="true" className="size-4" />
               <span className="max-sm:sr-only">{templatesLabel}</span>
             </Link>
-            {canEdit && (
+            {canEdit && !free && (
               <Link
                 href={localizePath(locale, "/app/codes/import")}
                 title={t.imports.entry}
@@ -272,7 +275,17 @@ export function CodesList({
                 <span className="max-sm:sr-only">{t.imports.entry}</span>
               </Link>
             )}
-            {hasCodes && (
+            {hasCodes && free && (
+              <Link
+                href={localizePath(locale, "/pricing")}
+                title={t.upgrade.cta}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent font-semibold text-accent-foreground transition-opacity duration-150 hover:bg-accent-strong max-sm:w-11 max-sm:rounded-full sm:px-4"
+              >
+                <Sparkles aria-hidden="true" className="size-4 max-sm:size-5" />
+                <span className="max-sm:sr-only">{t.upgrade.cta}</span>
+              </Link>
+            )}
+            {hasCodes && !free && (
               <Link
                 href={newHref}
                 title={t.newCode}
@@ -320,7 +333,8 @@ export function CodesList({
             </Button>
           </div>
         )}
-        {state.kind === "ready" && !hasCodes && (
+        {state.kind === "ready" && !hasCodes && free && <UpgradePrompt t={t.upgrade} locale={locale} />}
+        {state.kind === "ready" && !hasCodes && !free && (
           <EmptyState icon={QrCode} title={t.empty} action={<ButtonLink href={newHref}>{t.newCode}</ButtonLink>}>
             {t.emptyIntro}
           </EmptyState>

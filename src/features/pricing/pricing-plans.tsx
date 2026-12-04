@@ -113,7 +113,7 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
             {t.free.title}
           </h2>
           <p className="max-w-prose text-pretty text-muted">
-            {format(t.free.text, { codes: new Intl.NumberFormat(locale).format(free.limits.codes) })}
+            {t.free.text}
           </p>
           <Link
             href={localizePath(locale, "/register")}

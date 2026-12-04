@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import { RequireSession } from "@/features/auth/require-session";
-import { format } from "@/i18n/config";
+import { format, localizePath } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { plural } from "@/i18n/plural";
 import { ApiError, sessionApi } from "@/lib/api";
@@ -184,6 +184,35 @@ describe("CodesList card shortcuts", () => {
     show();
     await screen.findByRole("article", { name: "Menu" });
     expect(screen.queryByRole("link", { name: t.imports.entry })).toBeNull();
+  });
+
+  describe("on the free plan (static codes only)", () => {
+    const asFree = (codes: ListedCode[]) => {
+      serve({ [LIST]: { codes, next_cursor: null } });
+      const served = request.getMockImplementation()!;
+      const free = { ...me, workspaces: [{ ...me.workspaces[0]!, plan: "free" }] };
+      request.mockImplementation(async (path, opts) => (path === "/v1/me" ? free : served(path, opts)));
+    };
+
+    it("offers the plans and a free static code instead of a new dynamic code", async () => {
+      asFree([]);
+      show("vi");
+      expect(await screen.findByRole("heading", { name: t.upgrade.title })).toBeTruthy();
+      expect(screen.getByRole("link", { name: t.upgrade.cta }).getAttribute("href")).toBe(localizePath("vi", "/pricing"));
+      expect(screen.getByRole("link", { name: t.upgrade.static }).getAttribute("href")).toBe("/vi");
+      expect(screen.queryByRole("link", { name: t.newCode })).toBeNull();
+      expect(screen.queryByRole("link", { name: t.imports.entry })).toBeNull();
+    });
+
+    it("keeps codes from an earlier plan but offers no new code, import or folder", async () => {
+      asFree([code({})]);
+      show();
+      await screen.findByRole("article", { name: "Menu" });
+      expect(screen.queryByRole("link", { name: t.newCode })).toBeNull();
+      expect(screen.queryByRole("link", { name: t.imports.entry })).toBeNull();
+      expect(screen.queryByRole("button", { name: t.folders.newFolder })).toBeNull();
+      expect(screen.getAllByRole("link", { name: t.upgrade.cta })[0]!.getAttribute("href")).toBe("/pricing");
+    });
   });
 
   it("shows the list on a phone whatever layout was chosen on a wider screen", async () => {

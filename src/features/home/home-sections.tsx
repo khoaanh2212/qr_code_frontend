@@ -123,7 +123,7 @@ export function QrBasics({ t }: { t: T }) {
   );
 }
 
-/** What a free account adds, on a Signal Blue band, with the way in. */
+/** What a paid plan adds, on a Signal Blue band, with the way to the plans. */
 export function CtaBand({ t, locale }: { t: T; locale: Locale }) {
   return (
     <section aria-labelledby="cta-heading" className="flex flex-col items-center gap-4 rounded-lg bg-accent px-6 py-10 text-center text-accent-foreground sm:px-10">
@@ -132,7 +132,7 @@ export function CtaBand({ t, locale }: { t: T; locale: Locale }) {
       </h2>
       <p className="max-w-2xl text-pretty">{t.cta.text}</p>
       <Link
-        href={localizePath(locale, "/register")}
+        href={localizePath(locale, "/pricing")}
         className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-5 font-semibold text-foreground hover:bg-surface/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
       >
         {t.cta.button}

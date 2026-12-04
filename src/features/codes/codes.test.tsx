@@ -149,6 +149,19 @@ describe("CodeForm", () => {
   const targetField = () => screen.findByRole("textbox", { name: new RegExp(t.target) }) as Promise<HTMLInputElement>;
   const step = () => screen.getByRole("list", { name: w.steps }).querySelector('[aria-current="step"]')?.textContent;
 
+  it("offers the plans instead of the form on the free plan, the generator's hand-off included", async () => {
+    saveHandoff({ url: "https://example.com/promo", auto: true });
+    request.mockImplementation(async (path) => {
+      if (path === "/v1/me") return { ...me, workspaces: [{ ...me.workspaces[0]!, plan: "free" }] };
+      throw new Error(`unexpected ${path}`);
+    });
+    renderForm();
+    expect(await screen.findByRole("heading", { name: t.upgrade.title })).toBeTruthy();
+    expect(screen.getByRole("link", { name: t.upgrade.cta }).getAttribute("href")).toBe("/pricing");
+    expect(screen.queryByRole("textbox", { name: new RegExp(t.target) })).toBeNull();
+    expect(created()).toEqual([]); // nothing is sent
+  });
+
   it("starts at the destination with the handed-over address, and names both steps", async () => {
     saveHandoff({ url: "https://example.com/promo", fg: "#112233", bg: "#ffffff" });
     serveCreate();

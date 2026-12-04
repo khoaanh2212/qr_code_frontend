@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { PlanLink } from "@/features/account/plan-link";
+import { isFreePlan, UpgradePrompt } from "@/features/account/upgrade-prompt";
 import { FormAlert, TextLink } from "@/components/form/form-bits";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
@@ -143,7 +144,7 @@ export function CodeForm({
   const [autoPending, setAutoPending] = useState(handoff?.auto === true);
   const createNow = useEffectEvent(() => void create(look));
   useEffect(() => {
-    if (!autoCreate.current || !token || !workspace) return;
+    if (!autoCreate.current || !token || !workspace || isFreePlan(workspace)) return;
     autoCreate.current = false;
     createNow();
     // create() is busy from here; its outcome (a redirect or an error) is shown as usual.
@@ -329,6 +330,16 @@ export function CodeForm({
     { id: "destination", label: w.stepDestination },
     { id: "design", label: w.stepDesign },
   ];
+
+  if (isFreePlan(workspace)) {
+    return (
+      <div className="flex flex-col gap-6">
+        <TextLink href={localizePath(locale, "/app")}>← {t.back}</TextLink>
+        <h1 className="text-2xl font-semibold">{t.newTitle}</h1>
+        <UpgradePrompt t={t.upgrade} locale={locale} />
+      </div>
+    );
+  }
 
   return (
     // Room below for the action bar, which is fixed to the bottom edge.

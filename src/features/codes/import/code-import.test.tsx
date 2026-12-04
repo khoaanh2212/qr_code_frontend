@@ -58,6 +58,17 @@ const submit = () => act(async () => void fireEvent.click(screen.getByRole("butt
 const posts = () => request.mock.calls.filter(([p, o]) => p === IMPORTS && o?.method === "POST").map(([, o]) => o?.body as FormData);
 
 describe("CodeImport", () => {
+  it("offers the plans instead of the import on the free plan", async () => {
+    request.mockImplementation(async (path) => {
+      if (path === "/v1/me") return { ...me, workspaces: [{ ...me.workspaces[0]!, plan: "free" }] };
+      throw new Error(`unexpected ${path}`);
+    });
+    show();
+    expect(await screen.findByRole("heading", { name: t.upgrade.title })).toBeTruthy();
+    expect(screen.getByRole("link", { name: t.upgrade.cta }).getAttribute("href")).toBe("/pricing");
+    expect(screen.queryByRole("button", { name: m.submit })).toBeNull();
+  });
+
   it("offers the template and says the column rules and limits", async () => {
     show();
     const link = await screen.findByRole("link", { name: m.template });
