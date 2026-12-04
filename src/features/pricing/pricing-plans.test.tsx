@@ -5,6 +5,7 @@ import { format } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { ApiError, publicApi } from "@/lib/api";
 import type { PlanOffer } from "@/lib/api/types";
+import { SIGNED_IN_KEY } from "@/lib/session-hint";
 import { PricingPlans } from "./pricing-plans";
 
 const t = en.pricing;
@@ -21,6 +22,7 @@ const plans: PlanOffer[] = [
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  localStorage.clear(); // the signed-in hint must not reach other tests
 });
 
 const card = (name: string) => screen.getByRole("article", { name });
@@ -45,6 +47,14 @@ describe("Pricing (USD, backend PLAN item 69)", () => {
     // Professional has no yearly price: no period to choose on its card.
     expect(within(card(t.names.professional)).queryByRole("radio")).toBeNull();
     expect(within(starter).getAllByRole("radio")).toHaveLength(2);
+  });
+
+  it("offers no sign-up in the free plan's section to a browser that is signed in", async () => {
+    localStorage.setItem(SIGNED_IN_KEY, "1");
+    vi.spyOn(publicApi, "request").mockResolvedValue({ plans });
+    render(<PricingPlans t={t} locale="en" />);
+    expect(await screen.findByRole("heading", { name: t.free.title })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: t.free.cta })).toBeNull();
   });
 
   it("leads each card to the plan page with the plan and the monthly period, and offers the free plan", async () => {

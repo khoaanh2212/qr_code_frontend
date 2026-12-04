@@ -19,13 +19,18 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener("storage", listener);
 }
 
+/** Whether this browser has the app's signed-in hint; false on the server and before hydration. */
+export function useSignedInHint(): boolean {
+  return useSyncExternalStore(subscribe, isSignedIn, () => false);
+}
+
 /**
  * The account links of the public pages' header: "Log in" and "Sign up", or the dashboard for a
  * browser where the app noted a session (src/lib/session-hint.ts). The page is prerendered, so
  * the server always renders the signed-out links and the hint swaps them after hydration.
  */
 export function AuthNav({ locale, login, signup, dashboard }: { locale: Locale; login: string; signup: string; dashboard: string }) {
-  const signedIn = useSyncExternalStore(subscribe, isSignedIn, () => false);
+  const signedIn = useSignedInHint();
   if (signedIn) {
     return (
       <Link href={localizePath(locale, "/app")} className={LINK}>
