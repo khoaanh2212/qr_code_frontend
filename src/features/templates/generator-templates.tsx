@@ -4,13 +4,14 @@ import { ChevronDown, Shapes } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { isFreePlan } from "@/features/account/upgrade-prompt";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { ApiError, sessionApi } from "@/lib/api";
 import type { CodeDesign, MeResponse } from "@/lib/api/types";
 import { TemplateBar } from "./template-bar";
 
-type State = { kind: "closed" } | { kind: "loading" } | { kind: "signedOut" } | { kind: "ready"; workspaceId: string } | { kind: "error" };
+type State = { kind: "closed" } | { kind: "loading" } | { kind: "signedOut" } | { kind: "ready"; workspaceId: string; canSave: boolean } | { kind: "error" };
 
 /**
  * Templates in the public generator. Nothing is requested until the person opens the section;
@@ -49,7 +50,7 @@ export function GeneratorTemplates({
       const me = await sessionApi.request<MeResponse>("/v1/me", { signal: abort.signal });
       if (abort.signal.aborted) return;
       const personal = me.workspaces?.find((w) => w.personal);
-      setState(personal ? { kind: "ready", workspaceId: personal.id } : { kind: "error" });
+      setState(personal ? { kind: "ready", workspaceId: personal.id, canSave: !isFreePlan(personal) } : { kind: "error" });
     } catch (err) {
       if (abort.signal.aborted) return;
       setState(err instanceof ApiError && err.status === 401 ? { kind: "signedOut" } : { kind: "error" });
@@ -87,6 +88,7 @@ export function GeneratorTemplates({
         <TemplateBar
           t={t}
           workspaceId={state.workspaceId}
+          canSave={state.canSave}
           currentDesign={currentDesign}
           onApply={onApply}
           onUnauthenticated={() => setState({ kind: "signedOut" })}

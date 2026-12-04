@@ -36,6 +36,7 @@ export function TemplateBar({
   currentDesign,
   onApply,
   onUnauthenticated,
+  canSave = true,
 }: {
   t: T;
   workspaceId: string;
@@ -44,6 +45,8 @@ export function TemplateBar({
   onApply: (design: CodeDesign) => void;
   /** The session ended (401). */
   onUnauthenticated?: () => void;
+  /** False on the free plan, which keeps no templates: applying stays, saving points to the plans. */
+  canSave?: boolean;
 }) {
   const ids = { select: useId(), name: useId() };
   const [templates, setTemplates] = useState<DesignTemplate[] | null>(null);
@@ -105,38 +108,41 @@ export function TemplateBar({
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <label htmlFor={ids.select} className="text-sm font-medium">
-            {t.apply}
-          </label>
-          <select
-            id={ids.select}
-            value=""
-            disabled={!templates || templates.length === 0}
-            onChange={(e) => {
-              const picked = templates?.find((x) => x.id === e.target.value);
-              if (!picked) return;
-              onApply(picked.design);
-              setStatus({ ok: true, text: t.applied });
-            }}
-            className="min-h-11 w-full rounded-md border border-control bg-surface px-3 disabled:opacity-60"
-          >
-            <option value="">{templates && templates.length === 0 ? t.none : t.choose}</option>
-            {templates?.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.name}
-              </option>
-            ))}
-          </select>
+      {/* Without saving (free) an empty picker would only invite a save that cannot happen. */}
+      {(canSave || (templates?.length ?? 0) > 0) && (
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <label htmlFor={ids.select} className="text-sm font-medium">
+              {t.apply}
+            </label>
+            <select
+              id={ids.select}
+              value=""
+              disabled={!templates || templates.length === 0}
+              onChange={(e) => {
+                const picked = templates?.find((x) => x.id === e.target.value);
+                if (!picked) return;
+                onApply(picked.design);
+                setStatus({ ok: true, text: t.applied });
+              }}
+              className="min-h-11 w-full rounded-md border border-control bg-surface px-3 disabled:opacity-60"
+            >
+              <option value="">{templates && templates.length === 0 ? t.none : t.choose}</option>
+              {templates?.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          {canSave && !saving && (
+            <Button ref={saveRef} variant="secondary" onClick={() => setSaving(true)}>
+              <BookmarkPlus aria-hidden="true" className="size-4" />
+              {t.save}
+            </Button>
+          )}
         </div>
-        {!saving && (
-          <Button ref={saveRef} variant="secondary" onClick={() => setSaving(true)}>
-            <BookmarkPlus aria-hidden="true" className="size-4" />
-            {t.save}
-          </Button>
-        )}
-      </div>
+      )}
       {saving && (
         <form onSubmit={save} className="flex flex-wrap items-end gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -177,6 +183,12 @@ export function TemplateBar({
         {status && !status.ok ? status.text : loadFailed ? t.errors.generic : ""}
       </p>
       {status?.limit && <PlanLink label={t.errors.limitLink} />}
+      {!canSave && (
+        <div className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+          <p>{t.paidOnly}</p>
+          <PlanLink label={t.seePlans} path="/pricing" />
+        </div>
+      )}
     </div>
   );
 }

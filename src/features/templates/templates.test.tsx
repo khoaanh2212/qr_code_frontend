@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
+import { localizePath } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { ApiError, publicApi, sessionApi } from "@/lib/api";
 import type { DesignTemplate } from "@/lib/api/types";
@@ -104,6 +105,21 @@ describe("TemplateBar", () => {
 });
 
 describe("GeneratorTemplates", () => {
+  it("offers the plans instead of saving templates on the free plan", async () => {
+    request.mockImplementation(async (path) => {
+      if (path === "/v1/me") return { workspaces: [{ id: "w1", name: "Personal", personal: true, role: "owner", plan: "free" }] };
+      if (path === "/v1/workspaces/w1/design-templates") return { templates: [] };
+      throw new Error(`unexpected ${path}`);
+    });
+    render(<GeneratorTemplates t={t} locale="vi" currentDesign={() => ({})} onApply={vi.fn()} />);
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: t.open })));
+    expect(await screen.findByText(t.paidOnly)).toBeTruthy();
+    // Nothing to apply and no way to save one: no empty picker inviting a save.
+    expect(screen.queryByLabelText(t.apply)).toBeNull();
+    expect(screen.queryByRole("button", { name: t.save })).toBeNull();
+    expect(screen.getByRole("link", { name: t.seePlans }).getAttribute("href")).toBe(localizePath("vi", "/pricing"));
+  });
+
   it("asks for nothing until opened, then offers sign-in when signed out", async () => {
     request.mockRejectedValue(new ApiError(401, "unauthenticated", "Please log in."));
     render(<GeneratorTemplates t={t} locale="vi" currentDesign={() => ({})} onApply={vi.fn()} />);

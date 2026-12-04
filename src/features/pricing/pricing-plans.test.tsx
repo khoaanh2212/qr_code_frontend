@@ -58,7 +58,9 @@ describe("Pricing (USD, backend PLAN item 69)", () => {
       "/vi/app/account/plan?buy=professional&period=month",
     ]);
     expect(screen.getAllByText(t.paymentNote)).toHaveLength(1);
-    expect(screen.getByText(format(t.free.text, { codes: "1" }))).toBeTruthy();
+    // Free stores nothing: the text promises no dynamic code, so it has no count to fill in.
+    expect(screen.getByText(t.free.text)).toBeTruthy();
+    expect(t.free.text).not.toContain("{codes}");
   });
 
   it("switches a card to the yearly price, its saving and a yearly link", () => {

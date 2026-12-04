@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { localizePath } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { CtaBand, HomeHero, QrBasics, UseCases } from "./home-sections";
 
@@ -33,8 +34,8 @@ describe("home sections", () => {
     expect(screen.getByText(t.basics.a3)).toBeTruthy();
   });
 
-  it("sends the call to action to sign-up", () => {
+  it("sends the call to action to the plans (dynamic codes are paid)", () => {
     render(<CtaBand t={t} locale="de" />);
-    expect(screen.getByRole("link", { name: t.cta.button }).getAttribute("href")).toBe("/de/register");
+    expect(screen.getByRole("link", { name: t.cta.button }).getAttribute("href")).toBe(localizePath("de", "/pricing"));
   });
 });

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { FormAlert, Notice, TextLink } from "@/components/form/form-bits";
 import { Button } from "@/components/ui/button";
 import { PlanLink } from "@/features/account/plan-link";
+import { isFreePlan, UpgradePrompt } from "@/features/account/upgrade-prompt";
 import { Captcha, type CaptchaConfig } from "@/features/auth/captcha";
 import type { AuthMessages } from "@/features/auth/form-rules";
 import { redirectToLogin, useWorkspace } from "@/features/auth/require-session";
@@ -124,6 +125,15 @@ export function CodeImport({ t, auth, locale, captcha }: { t: T; auth: AuthMessa
   }
 
   const listHref = localizePath(locale, "/app");
+  if (isFreePlan(workspace)) {
+    return (
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 lg:px-8">
+        <TextLink href={listHref}>← {t.back}</TextLink>
+        <h1 className="text-2xl font-semibold text-balance">{m.title}</h1>
+        <UpgradePrompt t={t.upgrade} locale={locale} />
+      </div>
+    );
+  }
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-6 lg:px-8">
       <div className="flex flex-col gap-3">
