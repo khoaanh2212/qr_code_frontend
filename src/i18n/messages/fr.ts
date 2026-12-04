@@ -1037,6 +1037,7 @@ export const fr = {
       },
       margin: "Marge (modules)",
       lowContrast: "Utilisez une couleur foncée sur un fond clair avec un contraste d’au moins 3:1, sinon les lecteurs risquent de ne pas lire le code.",
+      colorContrast: "Trop clair pour ce fond : contraste {ratio}:1, les lecteurs ont besoin d’au moins 3:1.",
       fill: "Remplissage",
       fillSolid: "Uni",
       fillLinear: "Dégradé linéaire",

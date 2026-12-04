@@ -105,6 +105,8 @@ export function PreviewPanel({
   const refused = preview.error?.code === "validation_error";
   const printable = blocker === null && !refused;
   const showImage = printable && preview.src !== null;
+  // Colors too close: the last good code stays, faded, so the preview does not seem broken.
+  const showStale = blocker === "lowContrast" && preview.src !== null;
 
   let message = "";
   if (blocker === "incomplete") message = t.preview.empty;
@@ -135,6 +137,9 @@ export function PreviewPanel({
               alt={t.preview.alt}
               className={`size-full object-contain transition-opacity duration-200 ${preview.pending ? "opacity-50" : "opacity-100"}`}
             />
+          ) : showStale ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={preview.src ?? undefined} alt="" className="size-full object-contain opacity-30 grayscale" />
           ) : linear ? (
             <Barcode aria-hidden="true" className="size-3/4 text-stone-200" strokeWidth={0.9} />
           ) : (
@@ -152,7 +157,9 @@ export function PreviewPanel({
 
       <p
         role="status"
-        className={`min-h-5 text-center text-sm text-pretty ${preview.error && blocker === null ? "font-medium text-danger" : "text-muted"}`}
+        className={`min-h-5 text-center text-sm text-pretty ${
+          preview.error && blocker === null ? "font-medium text-danger" : blocker === "lowContrast" ? "font-medium text-warning" : "text-muted"
+        }`}
       >
         {message}
       </p>

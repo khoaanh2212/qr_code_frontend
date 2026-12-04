@@ -1037,6 +1037,7 @@ export const vi = {
       },
       margin: "Lề (ô)",
       lowContrast: "Dùng màu mã tối trên nền sáng, độ tương phản tối thiểu 3:1, nếu không máy quét có thể không đọc được.",
+      colorContrast: "Quá sáng so với nền: độ tương phản {ratio}:1, máy quét cần tối thiểu 3:1.",
       fill: "Kiểu tô",
       fillSolid: "Một màu",
       fillLinear: "Chuyển màu thẳng",

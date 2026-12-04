@@ -27,7 +27,9 @@ export function useLookPreview(look: CodeLook, text: string, active = true): { p
         : null,
     [active, blocked, look, text],
   );
-  return { preview: useRenderPreview(request, request ? requestKey(request) : null), blocked };
+  const preview = useRenderPreview(request, request ? requestKey(request) : null);
+  // Callers show src as the current look (the phone thumbnail too): no stale drawing without a request.
+  return { preview: request ? preview : { ...preview, src: null }, blocked };
 }
 
 /**

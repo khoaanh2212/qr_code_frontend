@@ -79,6 +79,15 @@ describe("useRenderPreview", () => {
     expect(revoked).toContain("blob:1");
   });
 
+  it("keeps the last image while the design is blocked (no request)", async () => {
+    const { rerender } = rtlRender(<Probe path="/a" />);
+    await tick(500);
+    rerender(<Probe path={null} />);
+    expect(box.latest.src).toBe("blob:1");
+    expect(box.latest.pending).toBe(false);
+    expect(revoked).not.toContain("blob:1");
+  });
+
   it("never shows another type's image", async () => {
     const { rerender } = rtlRender(<Probe path="/a" scope="url" />);
     await tick(500);
