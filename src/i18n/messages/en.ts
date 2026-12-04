@@ -1050,6 +1050,7 @@ export const en = {
       },
       margin: "Margin (modules)",
       lowContrast: "Use a dark color on a light background with a contrast of at least 3:1, or scanners may not read the code.",
+      colorContrast: "Too light for this background: contrast {ratio}:1, scanners need at least 3:1.",
       fill: "Fill",
       fillSolid: "Solid",
       fillLinear: "Linear gradient",

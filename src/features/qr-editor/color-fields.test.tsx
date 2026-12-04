@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
+import { format } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
 import { DEFAULT_DESIGN, type QrDesign } from "@/lib/qr/types";
 import { ColorFields } from "./color-fields";
@@ -30,6 +31,30 @@ function Harness({ start = DEFAULT_DESIGN }: { start?: QrDesign }) {
 afterEach(cleanup);
 
 describe("ColorFields", () => {
+  it("says at the color itself when it is too light for the background, with the contrast it has", () => {
+    render(<Harness start={{ ...DEFAULT_DESIGN, fg: "#000000", gradient: "radial", fg2: "#14d9b0", bg: "#ffffff" }} />);
+    const end = screen.getByLabelText(d.fg2);
+    const warning = format(d.colorContrast, { ratio: "1.8" });
+    expect(screen.getByText(warning).id).toBe(end.getAttribute("aria-describedby"));
+    // The start color is dark enough: no warning there.
+    expect(screen.getByLabelText(d.fgStart).getAttribute("aria-describedby")).toBeNull();
+    // A darker end color clears it.
+    fireEvent.change(end, { target: { value: "#0b5d4c" } });
+    expect(screen.queryByText(/:1/)).toBeNull();
+  });
+
+  it("asks for a darker code color, not a ratio, when a light code sits on a dark background", () => {
+    render(<Harness start={{ ...DEFAULT_DESIGN, fg: "#ffffff", bg: "#000000" }} />);
+    const fg = screen.getByLabelText(d.fg);
+    expect(document.getElementById(fg.getAttribute("aria-describedby") ?? "")?.textContent).toBe(d.lowContrast);
+    expect(screen.queryByText(/21\.0:1/)).toBeNull();
+  });
+
+  it("checks a transparent code against white paper", () => {
+    render(<Harness start={{ ...DEFAULT_DESIGN, fg: "#eeeeee", bg: "#000000", transparent: true }} />);
+    expect(screen.getByText(format(d.colorContrast, { ratio: "1.2" }))).toBeTruthy();
+  });
+
   it("starts solid, with no second color or angle", () => {
     render(<Harness />);
     expect(screen.getByRole("radio", { name: d.fillSolid })).toHaveProperty("checked", true);

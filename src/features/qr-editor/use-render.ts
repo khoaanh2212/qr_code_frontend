@@ -77,7 +77,8 @@ export function useRenderPreview(
 
   const src = useObjectUrl(result?.scope === scope ? result.blob : null);
 
-  if (key === null) return { src: null, pending: false, error: null };
+  // No request (a blocked design): the last image stays for the caller to show as stale, or not.
+  if (key === null) return { src, pending: false, error: null };
   const settled = result?.key === key;
   return { src, pending: !settled, error: settled ? result.error : null };
 }

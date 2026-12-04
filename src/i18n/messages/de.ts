@@ -1037,6 +1037,7 @@ export const de = {
       },
       margin: "Rand (Module)",
       lowContrast: "Verwende eine dunkle Farbe auf hellem Hintergrund mit einem Kontrast von mindestens 3:1, sonst können Scanner den Code eventuell nicht lesen.",
+      colorContrast: "Zu hell für diesen Hintergrund: Kontrast {ratio}:1, Scanner brauchen mindestens 3:1.",
       fill: "Füllung",
       fillSolid: "Einfarbig",
       fillLinear: "Linearer Verlauf",

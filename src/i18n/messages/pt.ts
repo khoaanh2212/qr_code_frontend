@@ -1037,6 +1037,7 @@ export const pt = {
       },
       margin: "Margem (módulos)",
       lowContrast: "Use uma cor escura sobre um fundo claro com contraste de pelo menos 3:1, ou os leitores podem não ler o código.",
+      colorContrast: "Claro demais para este fundo: contraste {ratio}:1; os leitores precisam de pelo menos 3:1.",
       fill: "Preenchimento",
       fillSolid: "Sólido",
       fillLinear: "Degradê linear",

@@ -5,6 +5,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { format } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
+import { contrastRatio, isScannable } from "@/lib/qr/color";
 import { GRADIENT_ANGLE_MAX, type QrDesign } from "@/lib/qr/types";
 import { ColorInput } from "./color-input";
 
@@ -48,6 +49,14 @@ export function ColorFields({
   // Stored stops are shown as their first and last colors; editing either replaces them.
   const start = stops ? stops[0].color : value.fg;
   const end = stops ? stops[stops.length - 1].color : value.fg2;
+  // Checked like the API: against white paper when the background is transparent.
+  const paper = value.transparent ? "#ffffff" : value.bg;
+  const contrast = (color: string) => {
+    if (isScannable(color, paper)) return undefined;
+    const ratio = contrastRatio(color, paper);
+    // Enough contrast but lighter than the background (light on dark): the ratio is not the problem.
+    return ratio >= 3 ? d.lowContrast : format(d.colorContrast, { ratio: ratio.toFixed(1) });
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -74,6 +83,7 @@ export function ColorFields({
           t={t}
           label={value.gradient ? d.fgStart : (labels?.fg ?? d.fg)}
           value={start}
+          warning={contrast(start)}
           onChange={(fg) => onChange(() => ({ fg, gradientStops: null }))}
         />
         {value.gradient && (
@@ -81,6 +91,7 @@ export function ColorFields({
             t={t}
             label={d.fg2}
             value={end}
+            warning={contrast(end)}
             // Editing the end color keeps the start color shown, not the hidden stored fg.
             onChange={(fg2) =>
               onChange(() => ({ fg: start, fg2, gradientStops: null }))

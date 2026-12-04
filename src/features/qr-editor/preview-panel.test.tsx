@@ -26,6 +26,28 @@ const button = (format: string) => screen.getByRole("button", { name: t.download
 
 afterEach(cleanup);
 
+describe("PreviewPanel low contrast", () => {
+  it("keeps the last good code, faded, and says why in a warning instead of going blank", () => {
+    const { container } = render(
+      <PreviewPanel
+        t={t}
+        preview={{ src: "blob:last", pending: false, error: null }}
+        blocker="lowContrast"
+        contentKey="k"
+        filename="qr-code"
+        design={DEFAULT_DESIGN}
+        buildDownload={() => ({ method: "GET", path: "/v1/qr/render" })}
+      />,
+    );
+    const img = container.querySelector("img");
+    expect(img?.getAttribute("src")).toBe("blob:last");
+    expect(img?.className).toContain("opacity-30");
+    expect(img?.getAttribute("alt")).toBe(""); // not the current design: the message says so
+    expect(screen.getByText(t.design.lowContrast).className).toContain("text-warning");
+    expect(button("PNG")).toHaveProperty("disabled", true);
+  });
+});
+
 describe("PreviewPanel formats", () => {
   it("offers EPS, with a note on what it is for", () => {
     panel(DEFAULT_DESIGN);
