@@ -3,6 +3,7 @@
 import { RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { useSignedInHint } from "@/components/auth-nav";
 import { formatBytes } from "@/features/account/plan-usage";
 import { format, localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -38,6 +39,8 @@ function isPlanList(v: unknown): v is PlanOffer[] {
 }
 
 export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale; initialPlans?: PlanOffer[] | null }) {
+  // A signed-in visitor already has the free account: no sign-up to offer.
+  const signedIn = useSignedInHint();
   const uid = useId();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<State>(() => (initialPlans ? { kind: "ready", plans: initialPlans } : { kind: "loading" }));
@@ -115,12 +118,14 @@ export function PricingPlans({ t, locale, initialPlans }: { t: T; locale: Locale
           <p className="max-w-prose text-pretty text-muted">
             {t.free.text}
           </p>
-          <Link
-            href={localizePath(locale, "/register")}
-            className="inline-flex min-h-11 w-fit items-center font-medium text-accent underline-offset-4 hover:underline"
-          >
-            {t.free.cta}
-          </Link>
+          {!signedIn && (
+            <Link
+              href={localizePath(locale, "/register")}
+              className="inline-flex min-h-11 w-fit items-center font-medium text-accent underline-offset-4 hover:underline"
+            >
+              {t.free.cta}
+            </Link>
+          )}
         </section>
       )}
     </div>
