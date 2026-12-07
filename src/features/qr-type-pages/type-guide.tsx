@@ -8,7 +8,11 @@ import { config } from "@/lib/config";
 import { SITE_NAME } from "@/lib/site";
 
 /** The guide's words: a QR type's (typePages) or a hosted page type's (hostedPages). */
-export type GuideText = Omit<Messages["typePages"]["pages"]["url"], "linkLabel" | "title" | "description" | "intro">;
+export type GuideText = Omit<Messages["typePages"]["pages"]["url"], "linkLabel" | "title" | "description" | "intro"> & {
+  /** A fifth question, on the pages that need one (the PDF page's free way). */
+  q5?: string;
+  a5?: string;
+};
 
 // "[anchor](/path)" in an answer: a link to another page of the site (catalog text only; no
 // nested brackets in the anchor).
@@ -69,12 +73,13 @@ export function faqJsonLd(items: readonly (readonly [string, string])[]) {
  */
 export function TypeGuide({ page, faqTitle, locale }: { page: GuideText; faqTitle: string; locale: Locale }) {
   const steps = [page.step1, page.step2, page.step3];
-  const faq = [
+  const faq: (readonly [string, string])[] = [
     [page.q1, page.a1],
     [page.q2, page.a2],
     [page.q3, page.a3],
     [page.q4, page.a4],
-  ] as const;
+    ...(page.q5 && page.a5 ? [[page.q5, page.a5] as const] : []),
+  ];
   return (
     <div className="grid gap-10 border-t border-border pt-8 lg:grid-cols-2 lg:gap-12">
       <div className="flex flex-col gap-10">

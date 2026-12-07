@@ -586,6 +586,8 @@ export const es = {
         a3: "No. La página se abre en el navegador del móvil y el PDF en su visor integrado.",
         q4: "¿Puedo ver cuántas personas lo abrieron?",
         a4: "Sí. Cada escaneo se cuenta por día, país y dispositivo en las estadísticas del código.",
+        q5: "¿Hay una forma gratis de crear un código QR para un PDF?",
+        a5: "Sí, sin una página alojada por nosotros: sube el PDF a Google Drive o Dropbox, compártelo para que lo abra cualquiera con el enlace y pon ese enlace en un [código QR de sitio web](/url-qr-code) gratis. Funciona mientras el archivo siga compartido, pero no podrás cambiar el archivo tras imprimir ni contar escaneos.",
       },
       menu: {
         linkLabel: "Código QR para menú",

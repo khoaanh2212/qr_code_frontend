@@ -586,6 +586,8 @@ export const de = {
         a3: "Nein. Die Seite öffnet sich im Browser des Handys und das PDF im eingebauten Viewer.",
         q4: "Kann ich sehen, wie viele es geöffnet haben?",
         a4: "Ja. Jeder Scan wird in den Statistiken des Codes nach Tag, Land und Gerät gezählt.",
+        q5: "Gibt es einen kostenlosen Weg zu einem PDF-QR-Code?",
+        a5: "Ja, ohne eine von uns gehostete Seite: Laden Sie das PDF in Google Drive oder Dropbox hoch, geben Sie es für alle mit dem Link frei und setzen Sie diesen Link in einen kostenlosen [QR-Code für eine Website](/url-qr-code). Er funktioniert, solange die Datei freigegeben bleibt, aber die Datei lässt sich nach dem Druck nicht tauschen und Scans werden nicht gezählt.",
       },
       menu: {
         linkLabel: "Speisekarten-QR-Code",
