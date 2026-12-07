@@ -4,12 +4,11 @@ import { ChevronUp, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { clearHandoff, saveHandoff } from "@/features/codes/handoff";
+import { saveHandoff } from "@/features/codes/handoff";
 import { Switch } from "@/components/ui/switch";
 import { applyTemplate, templateFromDesign } from "@/features/templates/convert";
 import { GeneratorTemplates } from "@/features/templates/generator-templates";
 import { localizePath, splitLocale, type Locale } from "@/i18n/config";
-import { isSignedIn } from "@/lib/session-hint";
 import type { Messages } from "@/i18n/messages";
 import { buildRenderRequest, missingRequired, requestKey } from "@/lib/qr/render-request";
 import { isSocialNetwork, socialUrl } from "@/lib/qr/social";
@@ -21,7 +20,7 @@ import { errorText } from "./error-text";
 import { ContentFields, fieldText, initialData } from "./fields";
 import { MobilePreviewBar } from "./mobile-preview-bar";
 import { DEFAULT_CHOICE, PreviewPanel, type Blocker } from "./preview-panel";
-import { SignupPrompt } from "./signup-prompt";
+import { DynamicGate, useDynamicLock, type DynamicLock } from "./dynamic-gate";
 import { carry, clearCarried, peekCarried } from "./tab-carry";
 import { TypePicker } from "./type-picker";
 import { useQrTypes } from "./use-qr-types";
@@ -306,49 +305,34 @@ function Editor({
     [templates, locale, currentTemplateDesign, applyTemplateDesign],
   );
 
-  // Download with "Track scans" on makes the dynamic code, after qr-code-generator.com: signed in,
-  // straight to "New code", which creates it from the hand-off; otherwise sign up first.
-  const [asking, setAsking] = useState(false);
-  // Back from the prompt: focus returns to the Download button that opened it.
-  const backFromPrompt = useRef(false);
-  useEffect(() => {
-    if (asking || !backFromPrompt.current) return;
-    backFromPrompt.current = false;
-    document.querySelector<HTMLButtonElement>("[data-qr-download]")?.focus();
-  }, [asking]);
+  // "Track scans" is for those who can make a dynamic code (signed in, codes left); for anyone
+  // else it is locked and a click explains how to get it (DynamicGate).
+  const lock = useDynamicLock();
+  const [gate, setGate] = useState<DynamicLock | null>(null);
+  const trackSwitch = useRef<HTMLButtonElement>(null);
+  const closeGate = useCallback(() => {
+    setGate(null);
+    trackSwitch.current?.focus();
+  }, []);
+  // Download with "Track scans" on makes the dynamic code, after qr-code-generator.com: straight to
+  // "New code", which creates it from the hand-off.
   const startTracked = useCallback(() => {
     saveHandoff({ ...handoffOf(qrType.type, data, design), auto: true });
-    if (isSignedIn()) window.location.assign(localizePath(locale, "/app/codes/new"));
-    else setAsking(true);
+    window.location.assign(localizePath(locale, "/app/codes/new"));
   }, [qrType.type, data, design, locale]);
   // The generator in a blue frame with the type tabs on it, the work on a white card below, as on
-  // qr-code-generator.com. The sign-up prompt takes the card (and hides the tabs) after Download.
+  // qr-code-generator.com.
   return (
     <GeneratorFrame
       strip={
-        asking ? undefined : (
-          <div ref={strip}>
-            <TypePickerMemo t={t} types={types} value={qrType.type} hrefs={hrefs} onPick={pickType} />
-          </div>
-        )
+        <div ref={strip}>
+          <TypePickerMemo t={t} types={types} value={qrType.type} hrefs={hrefs} onPick={pickType} />
+        </div>
       }
     >
-      {asking ? (
-        <SignupPrompt
-          t={t.signupPrompt}
-          locale={locale}
-          src={preview.src}
-          destination={handoffOf(qrType.type, data, design).url}
-          onBack={() => {
-            // Not now: the next "New code" in this tab must not make this code by itself.
-            clearHandoff();
-            backFromPrompt.current = true;
-            setAsking(false);
-          }}
-        />
-      ) : (
-        // After qr-code-generator.com's home: a Content card and a Design card
-        // (each collapses) beside the preview. Siblings, not cards inside a card.
+      <DynamicGate lock={gate} t={t.dynamicGate} locale={locale} onClose={closeGate} />
+      {/* After qr-code-generator.com's home: a Content card and a Design card (each collapses)
+          beside the preview. Siblings, not cards inside a card. */}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
           <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
             <ContentFields
@@ -376,7 +360,16 @@ function Editor({
                 {t.barcodeLink}
               </Link>
             )}
-            {trackable && <Switch label={t.trackScans} help={t.trackScansHelp} checked={track} onChange={setTrack} />}
+            {trackable && (
+              <Switch
+                ref={trackSwitch}
+                label={t.trackScans}
+                help={t.trackScansHelp}
+                checked={track && !lock}
+                onChange={setTrack}
+                onLocked={lock ? () => setGate(lock) : undefined}
+              />
+            )}
           </Collapsible>
 
           <Collapsible
@@ -411,7 +404,7 @@ function Editor({
               buildDownload={(format, size) =>
                 buildRenderRequest({ type: qrType.type, data, design, format, size }, { post: true })
               }
-              onTrackedDownload={trackable && track ? startTracked : undefined}
+              onTrackedDownload={trackable && track && !lock ? startTracked : undefined}
               choice={download}
               onChoice={setDownload}
             />
@@ -419,7 +412,6 @@ function Editor({
 
           <MobilePreviewBar t={t} src={blocker === null && !preview.error ? preview.src : null} targetId={PREVIEW_ID} />
         </div>
-      )}
     </GeneratorFrame>
   );
 }

@@ -975,13 +975,15 @@ export const vi = {
     urlExamples: ["https://www.ten-mien-cua-ban.vn/", "https://www.ten-mien-cua-ban.vn/thuc-don", "https://www.ten-mien-cua-ban.vn/su-kien", "https://www.ten-mien-cua-ban.vn/danh-gia", "https://www.ten-mien-cua-ban.vn/lien-he"],
     trackScans: "Theo dõi lượt quét",
     trackScansHelp: "Đếm mọi lượt quét và đổi nơi mã dẫn tới sau khi in. Có trong gói trả phí.",
-    signupPrompt: {
-      title: "Đăng ký để tải mã QR của bạn",
-      text: "Mã có theo dõi lượt quét có trong gói trả phí. Đăng ký hoặc đăng nhập, rồi chọn một gói để tạo mã với đúng nội dung và thiết kế này.",
+    dynamicGate: {
+      guestTitle: "Đăng ký để dùng mã QR động",
+      guestText: "Mã động cho phép đổi nơi mã đã in dẫn tới và đếm mọi lượt quét. Mã động có trong gói trả phí: hãy đăng ký hoặc đăng nhập, rồi chọn một gói.",
       signup: "Đăng ký miễn phí",
-      login: "Tôi đã có tài khoản",
-      back: "Quay lại trình tạo mã",
-      yourCode: "Mã của bạn",
+      login: "Đăng nhập",
+      upgradeTitle: "Nâng cấp để dùng mã QR động",
+      upgradeText: "Gói của bạn không còn mã động nào. Chọn một gói có mã động để đổi nơi mã đã in dẫn tới và đếm lượt quét.",
+      plans: "Xem các gói",
+      later: "Để sau",
     },
     pagePromo: {
       intro: "Một trang di động do chúng tôi lưu trữ cho bạn. Sửa bất cứ lúc nào, kể cả sau khi đã in mã.",

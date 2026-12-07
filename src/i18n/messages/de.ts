@@ -975,13 +975,15 @@ export const de = {
     urlExamples: ["https://www.meine-webseite.de/", "https://www.meine-webseite.de/speisekarte", "https://www.meine-webseite.de/veranstaltung", "https://www.meine-webseite.de/bewertungen", "https://www.meine-webseite.de/kontakt"],
     trackScans: "Scans verfolgen",
     trackScansHelp: "Zähle jeden Scan und ändere nach dem Drucken, wohin der Code führt. In den bezahlten Tarifen enthalten.",
-    signupPrompt: {
-      title: "Registriere dich, um deinen QR-Code herunterzuladen",
-      text: "Codes mit Scan-Zählung sind in den bezahlten Tarifen enthalten. Registriere dich oder melde dich an und wähle dann einen Tarif, um ihn mit diesem Inhalt und Design zu erstellen.",
+    dynamicGate: {
+      guestTitle: "Registrieren für dynamische QR-Codes",
+      guestText: "Mit einem dynamischen Code ändern Sie das Ziel eines gedruckten Codes und zählen jeden Scan. Er ist in bezahlten Tarifen enthalten: Registrieren oder anmelden, dann einen Tarif wählen.",
       signup: "Kostenlos registrieren",
-      login: "Ich habe ein Konto",
-      back: "Zurück zum Generator",
-      yourCode: "Dein Code",
+      login: "Anmelden",
+      upgradeTitle: "Upgraden für dynamische QR-Codes",
+      upgradeText: "Ihr Tarif hat keine dynamischen Codes mehr frei. Wählen Sie einen Tarif mit dynamischen Codes, um Ziele nach dem Druck zu ändern und Scans zu zählen.",
+      plans: "Tarife ansehen",
+      later: "Später",
     },
     pagePromo: {
       intro: "Eine mobile Seite, die wir für dich hosten. Jederzeit bearbeitbar, auch nachdem der Code gedruckt ist.",

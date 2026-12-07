@@ -975,13 +975,15 @@ export const fr = {
     urlExamples: ["https://www.mon-site-web.fr/", "https://www.mon-site-web.fr/menu", "https://www.mon-site-web.fr/evenement", "https://www.mon-site-web.fr/avis", "https://www.mon-site-web.fr/contact"],
     trackScans: "Suivre les scans",
     trackScansHelp: "Comptez chaque scan et changez la destination du code après l’impression. Inclus dans les offres payantes.",
-    signupPrompt: {
-      title: "Inscrivez-vous pour télécharger votre QR code",
-      text: "Les codes suivis sont inclus dans les offres payantes. Inscrivez-vous ou connectez-vous, puis choisissez une offre pour le créer avec ce contenu et ce design.",
-      signup: "Inscription gratuite",
-      login: "J’ai déjà un compte",
-      back: "Retour au générateur",
-      yourCode: "Votre code",
+    dynamicGate: {
+      guestTitle: "Inscrivez-vous pour utiliser les QR codes dynamiques",
+      guestText: "Un code dynamique permet de changer la destination d’un code imprimé et compte chaque scan. Il est inclus dans les offres payantes : inscrivez-vous ou connectez-vous, puis choisissez une offre.",
+      signup: "S’inscrire gratuitement",
+      login: "Se connecter",
+      upgradeTitle: "Changez d’offre pour utiliser les QR codes dynamiques",
+      upgradeText: "Votre offre n’a plus de code dynamique disponible. Choisissez une offre avec des codes dynamiques pour changer la destination d’un code imprimé et compter ses scans.",
+      plans: "Voir les offres",
+      later: "Plus tard",
     },
     pagePromo: {
       intro: "Une page mobile que nous hébergeons pour vous. Modifiable à tout moment, même après l’impression du code.",

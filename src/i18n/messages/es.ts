@@ -975,13 +975,15 @@ export const es = {
     urlExamples: ["https://www.mi-sitio-web.com/", "https://www.mi-sitio-web.com/menu", "https://www.mi-sitio-web.com/evento", "https://www.mi-sitio-web.com/opiniones", "https://www.mi-sitio-web.com/contacto"],
     trackScans: "Seguir los escaneos",
     trackScansHelp: "Cuenta cada escaneo y cambia adónde lleva el código después de imprimirlo. Incluido en los planes de pago.",
-    signupPrompt: {
-      title: "Regístrate para descargar tu código QR",
-      text: "Los códigos con seguimiento están incluidos en los planes de pago. Regístrate o inicia sesión y elige un plan para crearlo con este contenido y diseño.",
+    dynamicGate: {
+      guestTitle: "Regístrate para usar códigos QR dinámicos",
+      guestText: "Un código dinámico te permite cambiar adónde lleva un código impreso y cuenta cada escaneo. Viene con un plan de pago: regístrate o inicia sesión y elige un plan.",
       signup: "Regístrate gratis",
-      login: "Ya tengo una cuenta",
-      back: "Volver al generador",
-      yourCode: "Tu código",
+      login: "Iniciar sesión",
+      upgradeTitle: "Mejora tu plan para usar códigos QR dinámicos",
+      upgradeText: "A tu plan no le quedan códigos dinámicos. Elige un plan con códigos dinámicos para cambiar adónde lleva un código impreso y contar sus escaneos.",
+      plans: "Ver planes",
+      later: "Ahora no",
     },
     pagePromo: {
       intro: "Una página móvil que alojamos por ti. Edítala cuando quieras, incluso después de imprimir el código.",
