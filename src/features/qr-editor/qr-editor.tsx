@@ -292,8 +292,6 @@ function Editor({
   );
 
   // The website field cycles through examples while it is empty, like the reference generator.
-  const urlExample = useRotatingExample(t.urlExamples, qrType.type === "url" && !data.url, "qr-url-url");
-  const placeholders = useMemo(() => (qrType.type === "url" ? { url: urlExample } : undefined), [qrType.type, urlExample]);
 
   const setField = (name: string, value: string) =>
     setDataByType((prev) => ({
@@ -358,7 +356,7 @@ function Editor({
               qrType={qrType}
               data={data}
               errors={fieldErrors}
-              placeholders={placeholders}
+              urlExamples={t.urlExamples}
               onChange={setField}
               onBlur={(name) => {
                 if (URL_FIELDS.has(name)) {
@@ -473,27 +471,6 @@ function Collapsible({
   );
 }
 
-/**
- * One of the examples, moving to the next every 3 s while `active` (the field is empty), like
- * the reference's website field; back to the first when it stops. It holds still while the field
- * `fieldId` has focus (WCAG 2.2.2: no moving text where someone is typing) and under
- * prefers-reduced-motion.
- */
-function useRotatingExample(examples: readonly string[], active: boolean, fieldId: string): string {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (!active || examples.length < 2) return;
-    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (document.activeElement?.id !== fieldId) setI((n) => (n + 1) % examples.length);
-    }, 3000);
-    return () => {
-      window.clearInterval(id);
-      setI(0);
-    };
-  }, [active, examples.length, fieldId]);
-  return examples[i % examples.length] ?? "";
-}
 
 /** What "New code" starts from: the destination (a website, or a social profile's link) and the look. */
 function handoffOf(type: string, data: QrData, design: QrDesign) {

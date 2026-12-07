@@ -4,8 +4,10 @@ import type { Messages } from "@/i18n/messages";
 import { isOpenWifi } from "@/lib/qr/render-request";
 import { isSocialNetwork, socialProblem, socialUrl } from "@/lib/qr/social";
 import { isToggle, type QrData, type QrField, type QrType } from "@/lib/qr/types";
+import { useTypedExample } from "./typed-example";
 
 type T = Messages["generator"];
+const NO_EXAMPLES: readonly string[] = [];
 type FieldText = { label: string; help: string; placeholder?: string };
 
 /** Own-property lookup: names come from the API and must not reach Object.prototype. */
@@ -46,18 +48,20 @@ export function ContentFields({
   errors,
   onChange,
   onBlur,
-  placeholders,
+  urlExamples,
 }: {
   t: T;
   qrType: QrType;
   data: QrData;
   /** Error message per field name. */
   errors: Record<string, string>;
-  /** Examples that replace a field's own (the rotating website example). */
-  placeholders?: Record<string, string>;
+  /** Website examples typed one after another in the empty website field (typed-example.ts). */
+  urlExamples?: readonly string[];
   onChange: (name: string, value: string) => void;
   onBlur: (name: string) => void;
 }) {
+  // Here, not in the editor: only these fields re-render while the example is being typed.
+  const urlExample = useTypedExample(urlExamples ?? NO_EXAMPLES, qrType.type === "url" && !data.url, "qr-url-url");
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {qrType.fields.map((field) => {
@@ -71,7 +75,7 @@ export function ContentFields({
         const error = errors[field.name];
         const describedBy = [text.help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
         const value = data[field.name] ?? "";
-        const placeholder = placeholders?.[field.name] ?? examplePlaceholder(t, qrType, field, network);
+        const placeholder = urlExamples && qrType.type === "url" && field.name === "url" ? urlExample : examplePlaceholder(t, qrType, field, network);
         const wide = field.multiline || qrType.fields.length === 1 || field.name === "url" || field.name === "website";
 
         if (isToggle(field)) {
