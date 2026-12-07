@@ -988,13 +988,15 @@ export const en = {
     urlExamples: ["https://www.my-website.com/", "https://www.my-website.com/menu", "https://www.my-website.com/event", "https://www.my-website.com/reviews", "https://www.my-website.com/contact"],
     trackScans: "Track scans",
     trackScansHelp: "Count every scan and change where the code leads after printing. Comes with a paid plan.",
-    signupPrompt: {
-      title: "Sign up to download your QR code",
-      text: "Tracked codes come with a paid plan. Sign up or log in, then choose a plan to create it with this content and design.",
+    dynamicGate: {
+      guestTitle: "Sign up to use dynamic QR codes",
+      guestText: "A dynamic code lets you change where a printed code leads and counts every scan. It comes with a paid plan: sign up or log in, then choose a plan.",
       signup: "Sign up for free",
-      login: "I have an account",
-      back: "Back to the generator",
-      yourCode: "Your code",
+      login: "Log in",
+      upgradeTitle: "Upgrade to use dynamic QR codes",
+      upgradeText: "Your plan has no dynamic codes left. Choose a plan with dynamic codes to change where a printed code leads and count its scans.",
+      plans: "See plans",
+      later: "Not now",
     },
     pagePromo: {
       intro: "A mobile page we host for you. Edit it any time, even after the code is printed.",

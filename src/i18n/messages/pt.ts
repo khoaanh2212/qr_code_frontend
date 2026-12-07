@@ -975,13 +975,15 @@ export const pt = {
     urlExamples: ["https://www.meu-site.com.br/", "https://www.meu-site.com.br/cardapio", "https://www.meu-site.com.br/evento", "https://www.meu-site.com.br/avaliacoes", "https://www.meu-site.com.br/contato"],
     trackScans: "Acompanhar leituras",
     trackScansHelp: "Conte cada leitura e mude para onde o código leva depois de imprimir. Incluído nos planos pagos.",
-    signupPrompt: {
-      title: "Cadastre-se para baixar seu QR Code",
-      text: "Códigos rastreados estão incluídos nos planos pagos. Cadastre-se ou entre e depois escolha um plano para criá-lo com este conteúdo e design.",
+    dynamicGate: {
+      guestTitle: "Cadastre-se para usar QR codes dinâmicos",
+      guestText: "Um código dinâmico permite mudar para onde um código impresso leva e conta cada leitura. Ele vem com um plano pago: cadastre-se ou entre e escolha um plano.",
       signup: "Cadastre-se grátis",
-      login: "Já tenho uma conta",
-      back: "Voltar ao gerador",
-      yourCode: "Seu código",
+      login: "Entrar",
+      upgradeTitle: "Faça upgrade para usar QR codes dinâmicos",
+      upgradeText: "Seu plano não tem mais códigos dinâmicos disponíveis. Escolha um plano com códigos dinâmicos para mudar o destino de um código impresso e contar as leituras.",
+      plans: "Ver planos",
+      later: "Agora não",
     },
     pagePromo: {
       intro: "Uma página móvel que hospedamos para você. Edite quando quiser, mesmo depois de imprimir o código.",

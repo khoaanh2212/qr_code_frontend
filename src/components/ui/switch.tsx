@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type Ref } from "react";
 
 /**
  * An on/off setting that takes effect at once (WAI-ARIA switch): one `<button role="switch">`
@@ -14,26 +14,36 @@ export function Switch({
   help,
   checked,
   onChange,
+  onLocked,
+  ref,
 }: {
   label: string;
   help?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /**
+   * Set while the setting is not available: the switch reads as disabled (aria-disabled, dimmed)
+   * but stays focusable, and a click runs this instead (to say why, and how to get it).
+   */
+  onLocked?: () => void;
+  ref?: Ref<HTMLButtonElement>;
 }) {
   const helpId = useId();
   return (
     <div className="flex flex-col gap-0.5">
       <button
+        ref={ref}
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-disabled={onLocked ? true : undefined}
         aria-describedby={help ? helpId : undefined}
-        onClick={() => onChange(!checked)}
+        onClick={() => (onLocked ? onLocked() : onChange(!checked))}
         className="group flex min-h-11 cursor-pointer items-center gap-3 text-left focus-visible:outline-none"
       >
         <span
           aria-hidden="true"
-          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent ${
+          className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent ${onLocked ? "opacity-50" : ""} ${
             checked ? "border-accent bg-accent" : "border-control bg-foreground/10"
           }`}
         >

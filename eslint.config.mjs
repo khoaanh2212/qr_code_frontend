@@ -50,6 +50,13 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // "Track scans" is locked for an account with no dynamic code left (dynamic-gate.tsx): after
+    // hydration, and only when the signed-in hint is set, it reads /v1/me and the chosen workspace
+    // (the switcher's choice, hence features/auth/workspaces). The page's HTML stays session-free.
+    files: ["src/features/qr-editor/dynamic-gate.tsx"],
+    rules: { "no-restricted-imports": ["error", { patterns: [routeImports] }] },
+  },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
 

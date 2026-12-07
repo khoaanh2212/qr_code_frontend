@@ -71,7 +71,24 @@ const stayInJsdom = (e: Event) => {
   if ((e.target as Element).closest?.("a[href]")) e.preventDefault();
 };
 
+/** A signed-in visitor whose chosen workspace has `codes` of `limit` dynamic codes (null: unlimited). */
+function signIn(used: number, limit: number | null, role = "owner") {
+  localStorage.setItem("proofqr:signed-in", "1");
+  vi.spyOn(sessionApi, "request").mockImplementation(async (path: string) => {
+    if (path === "/v1/me") return { user: { id: "u1" }, workspaces: [{ id: "w1", name: "", personal: true, role }] };
+    if (path === "/v1/workspaces/w1") return { workspace: { id: "w1", plan: limit === 0 ? "free" : "starter", role, limits: { codes: limit }, usage: { codes: used } } };
+    throw new Error(`unexpected ${path}`);
+  });
+}
+
 beforeEach(() => {
+  // jsdom has no modal dialogs.
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.open = false;
+  };
   window.addEventListener("click", stayInJsdom);
   vi.useFakeTimers({ shouldAdvanceTime: true });
   vi.spyOn(publicApi, "request").mockResolvedValue(catalog);
@@ -82,6 +99,8 @@ beforeEach(() => {
 afterEach(() => {
   window.removeEventListener("click", stayInJsdom);
   cleanup();
+  localStorage.clear();
+  sessionStorage.clear();
   clearCarried();
   nav.pathname = "/vi/url-qr-code";
   vi.useRealTimers();
@@ -230,75 +249,83 @@ describe("QrEditor", () => {
     expect(await screen.findByAltText(t.preview.alt)).toBeTruthy();
   });
 
-  it("tracks a website's scans like the reference: Download stays, and a visitor is asked to sign up with the code in view", async () => {
+  it("locks scan tracking for a visitor who is not signed in, and asks them to sign up", async () => {
     render(<QrEditor t={t} locale="vi" />);
-    const input = await screen.findByLabelText(/Website address/);
-    fireEvent.change(input, { target: { value: "https://example.com/menu" } });
-    await settle();
+    await screen.findByLabelText(/Website address/);
     const track = screen.getByRole("switch", { name: t.trackScans });
-    expect(track.getAttribute("aria-checked")).toBe("false");
-
+    await vi.waitFor(() => expect(track.getAttribute("aria-disabled")).toBe("true"));
     fireEvent.click(track);
-    expect(track.getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(screen.getByRole("button", { name: /Download/ }));
-    // The generator gives way to the sign-up prompt, the code still in view.
-    expect(screen.getByRole("heading", { name: t.signupPrompt.title })).toBeTruthy();
-    expect(screen.queryByLabelText(/Website address/)).toBeNull();
-    expect(screen.getByText("https://example.com/menu")).toBeTruthy();
-    const back = encodeURIComponent("/vi/app/codes/new");
-    expect(screen.getByRole("link", { name: t.signupPrompt.signup }).getAttribute("href")).toBe(`/vi/register?return_to=${back}`);
-    expect(screen.getByRole("link", { name: t.signupPrompt.login }).getAttribute("href")).toBe(`/vi/login?return_to=${back}`);
-    expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}")).toEqual({
-      auto: true,
-      url: "https://example.com/menu",
-      fg: "#000000",
-      bg: "#ffffff",
-      style: {
-        module: "square",
-        eyeFrames: ["square", "square", "square"],
-        eyeBalls: ["square", "square", "square"],
-        eyeColor: "",
-        eyeBallColor: "",
-        frame: "none",
-        frameText: "",
-        frameColor: "",
-        gradient: "",
-        fg2: "#0b72d9",
-        gradientAngle: 0,
-        transparent: false,
-        logoIcon: "",
-      },
-    });
-
-    // Back to the generator, as it was, and no hand-off left to create a code later.
-    fireEvent.click(screen.getByRole("button", { name: t.signupPrompt.back }));
-    expect(sessionStorage.getItem("proofqr:dynamic-handoff")).toBeNull();
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /Download/ }));
-    expect((screen.getByLabelText(/Website address/) as HTMLInputElement).value).toBe("https://example.com/menu");
-    expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-checked")).toBe("true");
+    expect(track.getAttribute("aria-checked")).toBe("false");
+    const g = t.dynamicGate;
+    const dialog = screen.getByRole("dialog", { name: g.guestTitle });
+    const plan = encodeURIComponent("/vi/app/account/plan");
+    expect(within(dialog).getByRole("link", { name: g.signup }).getAttribute("href")).toBe(`/vi/register?return_to=${plan}`);
+    expect(within(dialog).getByRole("link", { name: g.login }).getAttribute("href")).toBe(`/vi/login?return_to=${plan}`);
+    fireEvent.click(within(dialog).getByRole("button", { name: g.later }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(track); // back where it opened
   });
 
-  it("makes a signed-in visitor's tracked code straight away, in the dashboard", async () => {
-    localStorage.setItem("proofqr:signed-in", "1");
+  it("locks scan tracking for an account with no dynamic code left, and asks it to upgrade", async () => {
+    signIn(0, 0); // the free plan has none
+    render(<QrEditor t={t} locale="en" />);
+    await screen.findByLabelText(/Website address/);
+    const track = screen.getByRole("switch", { name: t.trackScans });
+    await vi.waitFor(() => expect(track.getAttribute("aria-disabled")).toBe("true"));
+    fireEvent.click(track);
+    expect(track.getAttribute("aria-checked")).toBe("false");
+    const dialog = screen.getByRole("dialog", { name: t.dynamicGate.upgradeTitle });
+    expect(within(dialog).getByRole("link", { name: t.dynamicGate.plans }).getAttribute("href")).toBe("/app/account/plan");
+  });
+
+  it("turns tracking back off when the lock arrives after a quick click, so Download stays static", async () => {
+    signIn(0, 0);
     const assign = vi.fn();
     vi.stubGlobal("location", { ...window.location, assign });
-    try {
-      render(<QrEditor t={t} locale="en" />);
-      fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "https://example.com/menu" } });
-      await settle();
-      fireEvent.click(screen.getByRole("switch", { name: t.trackScans }));
-      fireEvent.click(screen.getByRole("button", { name: /Download/ }));
-      expect(assign).toHaveBeenCalledWith("/app/codes/new");
-      expect(screen.queryByRole("heading", { name: t.signupPrompt.title })).toBeNull();
-      expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}")).toMatchObject({ auto: true, url: "https://example.com/menu" });
-    } finally {
-      vi.unstubAllGlobals();
-      localStorage.clear();
-      sessionStorage.clear();
-    }
+    render(<QrEditor t={t} locale="en" />);
+    fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "https://example.com/menu" } });
+    const track = screen.getByRole("switch", { name: t.trackScans });
+    fireEvent.click(track); // before /v1/me answered
+    await vi.waitFor(() => expect(track.getAttribute("aria-disabled")).toBe("true"));
+    expect(track.getAttribute("aria-checked")).toBe("false");
+    await settle();
+    fireEvent.click(screen.getByRole("button", { name: /Download/ }));
+    expect(assign).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("proofqr:dynamic-handoff")).toBeNull();
+  });
+
+  it("locks it too when the paid plan's codes are all in use, or the account only views the workspace", async () => {
+    signIn(2, 2);
+    render(<QrEditor t={t} locale="en" />);
+    await screen.findByLabelText(/Website address/);
+    await vi.waitFor(() => expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-disabled")).toBe("true"));
+    cleanup();
+    vi.restoreAllMocks();
+    vi.spyOn(publicApi, "request").mockResolvedValue(catalog);
+    signIn(0, 50, "viewer");
+    render(<QrEditor t={t} locale="en" />);
+    await screen.findByLabelText(/Website address/);
+    await vi.waitFor(() => expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-disabled")).toBe("true"));
+  });
+
+  it("makes a signed-in visitor's tracked code straight away, in the dashboard, while codes are left", async () => {
+    signIn(1, 50);
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+    render(<QrEditor t={t} locale="en" />);
+    fireEvent.change(await screen.findByLabelText(/Website address/), { target: { value: "https://example.com/menu" } });
+    await settle();
+    const track = screen.getByRole("switch", { name: t.trackScans });
+    await vi.waitFor(() => expect(track.getAttribute("aria-disabled")).toBeNull());
+    fireEvent.click(track);
+    fireEvent.click(screen.getByRole("button", { name: /Download/ }));
+    expect(assign).toHaveBeenCalledWith("/app/codes/new");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(JSON.parse(sessionStorage.getItem("proofqr:dynamic-handoff") ?? "{}")).toMatchObject({ auto: true, url: "https://example.com/menu" });
   });
 
   it("starts every type with scan tracking off, and toggles from its label too", async () => {
+    signIn(0, null);
     render(<QrEditor t={t} locale="en" />);
     await screen.findByLabelText(/Website address/);
     fireEvent.click(screen.getByText(t.trackScans));
@@ -332,8 +359,11 @@ describe("QrEditor", () => {
         },
       ],
     });
+    signIn(0, null);
+    vi.stubGlobal("location", { ...window.location, assign: vi.fn() });
     render(<QrEditor t={t} locale="en" initialType="social" />);
     fireEvent.change(await screen.findByLabelText(new RegExp(t.fields.social.username.label)), { target: { value: "@proofqr" } });
+    await vi.waitFor(() => expect(screen.getByRole("switch", { name: t.trackScans }).getAttribute("aria-disabled")).toBeNull());
     fireEvent.click(screen.getByRole("switch", { name: t.trackScans }));
     await settle();
     fireEvent.click(screen.getByRole("button", { name: /Download/ }));
