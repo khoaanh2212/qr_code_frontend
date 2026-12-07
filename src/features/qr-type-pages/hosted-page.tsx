@@ -38,38 +38,28 @@ export async function HostedPage({ page }: { page: HostedPageType }) {
       <PagePromo t={t.generator} type={page} name={words.name} help={words.help} locale={locale} heading={text.linkLabel} />
     </div>
   );
-  // A free static code exists for one social profile: its generator leads the social media page on
-  // the type pages' Navy band, and the paid page of channels follows (the social tab comes here).
-  if (page === "social") {
-    const catalog = await loadQrCatalog();
-    return (
-      <div className="flex flex-col gap-12">
-        <JsonLd data={breadcrumbJsonLd(locale, hostedPagePath(page), text.linkLabel)} />
-        <HeroBand labelledBy="type-title">
-          <header className="flex flex-col items-center gap-3 text-center">
-            <h1 id="type-title" className="text-3xl font-semibold tracking-tight text-balance">
-              {text.title}
-            </h1>
-            <p className="max-w-2xl text-lg text-pretty text-white/85">{text.intro}</p>
-          </header>
-          <QrEditor t={t.generator} templates={t.templates} initialType="social" initialCatalog={catalog} locale={locale} />
-        </HeroBand>
-        {promo}
-        <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
-        <TypeLinks locale={locale} t={t} current={hostedPagePath(page)} />
-      </div>
-    );
-  }
+  // A free static code exists for one social profile: its generator leads the social media page,
+  // and the paid page of channels follows below the band (the social tab comes here). Every other
+  // page type puts its sample on the band, on a Paper card like the generator's.
+  const social = page === "social";
+  const catalog = social ? await loadQrCatalog() : undefined;
   return (
     <div className="flex flex-col gap-12">
       <JsonLd data={breadcrumbJsonLd(locale, hostedPagePath(page), text.linkLabel)} />
-      <div className="flex flex-col gap-8">
-        <header className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance">{text.title}</h1>
-          <p className="max-w-prose text-pretty text-muted">{text.intro}</p>
+      <HeroBand labelledBy="type-title">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <h1 id="type-title" className="text-3xl font-semibold tracking-tight text-balance">
+            {text.title}
+          </h1>
+          <p className="max-w-2xl text-lg text-pretty text-white/85">{text.intro}</p>
         </header>
-        {promo}
-      </div>
+        {social ? (
+          <QrEditor t={t.generator} templates={t.templates} initialType="social" initialCatalog={catalog} locale={locale} />
+        ) : (
+          <div className="rounded-xl bg-background p-5 text-foreground shadow-lg sm:p-8">{promo}</div>
+        )}
+      </HeroBand>
+      {social && promo}
       <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
       <TypeLinks locale={locale} t={t} current={hostedPagePath(page)} />
     </div>
