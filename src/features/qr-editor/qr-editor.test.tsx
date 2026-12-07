@@ -8,12 +8,45 @@ import { ApiError, publicApi, sessionApi } from "@/lib/api";
 import type { MockInstance } from "vitest";
 import type { QrCatalog } from "@/lib/qr/types";
 import { QrEditor } from "./qr-editor";
+import { typewriterFrames } from "./typed-example";
 import { clearCarried } from "./tab-carry";
 
 const nav = vi.hoisted(() => ({ pathname: "/vi/url-qr-code" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 const t = en.generator;
+
+/** Milliseconds from the first website example until example `n` is fully typed. */
+function untilExample(n: number): number {
+  const frames = typewriterFrames(t.urlExamples);
+  const at = frames.findIndex(([text], i) => i > 0 && text === t.urlExamples[n]);
+  return frames.slice(0, at).reduce((ms, [, wait]) => ms + wait, 0);
+}
+
+describe("typewriterFrames", () => {
+  const examples = ["https://a.test/", "https://a.test/menu", "https://a.test/ev"];
+  const frames = typewriterFrames(examples);
+
+  it("keeps the shared start, deletes the old path, then types the new one a letter at a time", () => {
+    const texts = frames.map(([text]) => text);
+    expect(texts.slice(0, 5)).toEqual(["https://a.test/", "https://a.test/m", "https://a.test/me", "https://a.test/men", "https://a.test/menu"]);
+    expect(texts.slice(5, 10)).toEqual(["https://a.test/men", "https://a.test/me", "https://a.test/m", "https://a.test/", "https://a.test/e"]);
+    expect(texts.every((x) => x.startsWith("https://a.test/"))).toBe(true);
+  });
+
+  it("holds a whole example, deletes faster than it types, and pauses empty in between", () => {
+    const wait = (text: string, from = 0) => frames[frames.findIndex(([x], i) => i >= from && x === text)][1];
+    expect(wait("https://a.test/menu")).toBe(1500);
+    expect(wait("https://a.test/me")).toBe(100); // typing
+    expect(wait("https://a.test/me", 5)).toBe(50); // deleting
+    expect(wait("https://a.test/", 1)).toBe(450);
+  });
+
+  it("comes back to the first example, so it loops", () => {
+    expect(frames.at(-1)![0]).toBe("https://a.test/e");
+    expect(typewriterFrames(["only"])).toEqual([["only", 1500]]);
+  });
+});
 
 const catalog: QrCatalog = {
   formats: ["png", "svg"],
@@ -105,7 +138,7 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
     render(<QrEditor t={t} locale="en" />);
     const url = await screen.findByLabelText(/Website address/);
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(3100);
+      await vi.advanceTimersByTimeAsync(untilExample(1) + 10);
     });
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[1]);
     fireEvent.change(url, { target: { value: "h" } });
@@ -118,12 +151,20 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
   });
 
-  it("shows an example in every field, and cycles the website examples while the field is empty", async () => {
+  it("shows an example in every field, and types the next website example letter by letter", async () => {
     render(<QrEditor t={t} locale="en" />);
     const url = await screen.findByLabelText(/Website address/);
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+    // Halfway through typing the second example: the shared start stays, part of the path shows.
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(3100);
+      await vi.advanceTimersByTimeAsync(untilExample(1) - 150);
+    });
+    const partial = url.getAttribute("placeholder")!;
+    expect(t.urlExamples[1].startsWith(partial)).toBe(true);
+    expect(partial.length).toBeLessThan(t.urlExamples[1].length);
+    expect(partial.length).toBeGreaterThan(t.urlExamples[0].length);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(160);
     });
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[1]);
     cleanup();
@@ -140,6 +181,20 @@ describe("QrEditor layout after qr-code-generator.com's home", () => {
     const url = await screen.findByLabelText(/Website address/);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(9000);
+    });
+    expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
+  });
+
+  it("shows a whole example, never a half-typed one, once the field has focus", async () => {
+    render(<QrEditor t={t} locale="en" />);
+    const url = await screen.findByLabelText(/Website address/);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(untilExample(1) - 150);
+    });
+    expect(t.urlExamples).not.toContain(url.getAttribute("placeholder"));
+    url.focus();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(200);
     });
     expect(url.getAttribute("placeholder")).toBe(t.urlExamples[0]);
   });
