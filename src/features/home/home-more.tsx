@@ -1,10 +1,17 @@
 import {
   Barcode,
+  BadgeCheck,
+  Check,
   ChevronDown,
   Download,
   FileText,
+  Infinity as InfinityIcon,
   MousePointerClick,
+  Palette,
   PenLine,
+  Printer,
+  Stamp,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -13,11 +20,140 @@ import { JsonLd } from "@/components/json-ld";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { HOSTED_PAGES, TYPE_PAGES } from "@/lib/qr/type-pages";
+import { SITE_NAME } from "@/lib/site";
 import { faqJsonLd } from "@/features/qr-type-pages/type-guide";
 
 type T = Messages["home"];
 
 /** Part 2 of the home page after qr-code-generator.com's home (DESIGN.md "The Home Exception"). */
+
+/**
+ * The home page's structured data: the brand, the site, and the generator as a free web
+ * application (searches for a "free QR code generator"). No rating: there is none to show.
+ */
+export function homeJsonLd(site: string, locale: Locale, name: string) {
+  const url = `${site}${localizePath(locale, "/")}`;
+  const graph: Record<string, unknown>[] = [
+    { "@type": "Organization", "@id": `${site}/#organization`, name: SITE_NAME, url: `${site}/`, logo: `${site}/apple-icon` },
+    { "@type": "WebSite", "@id": `${site}/#website`, name: SITE_NAME, url, inLanguage: locale, publisher: { "@id": `${site}/#organization` } },
+    {
+      "@type": "WebApplication",
+      "@id": `${url}#generator`,
+      name,
+      url,
+      inLanguage: locale,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${site}/#organization` },
+    },
+  ];
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+function SectionHeader({ id, title, intro }: { id: string; title: string; intro: string }) {
+  return (
+    <header className="flex flex-col items-center gap-2 text-center">
+      <h2 id={id} className="text-3xl font-semibold tracking-tight text-balance">
+        {title}
+      </h2>
+      <p className="max-w-prose text-pretty text-muted">{intro}</p>
+    </header>
+  );
+}
+
+/** What the free generator gives, each point true of the product as it ships. */
+export function WhyProofQR({ t }: { t: T }) {
+  const w = t.why;
+  const items: [LucideIcon, { title: string; text: string }][] = [
+    [InfinityIcon, w.forever],
+    [UserRound, w.noSignUp],
+    [Stamp, w.noWatermark],
+    [Printer, w.formats],
+    [Palette, w.design],
+    [BadgeCheck, w.checked],
+  ];
+  return (
+    <section aria-labelledby="why-heading" className="flex flex-col gap-8">
+      <SectionHeader id="why-heading" title={w.title} intro={w.intro} />
+      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(([Icon, item]) => (
+          <li key={item.title} className="flex gap-4">
+            <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-md bg-accent-soft">
+              <Icon className="size-5 text-accent" />
+            </span>
+            <div className="flex flex-col gap-1">
+              <h3 className="font-semibold">{item.title}</h3>
+              <p className="text-sm text-pretty text-muted">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Static against dynamic codes, row by row, every cell in words. */
+export function StaticVsDynamic({ t }: { t: T }) {
+  const c = t.compare;
+  const rows = [c.price, c.account, c.edit, c.stats, c.content];
+  return (
+    <section aria-labelledby="compare-heading" className="mx-auto flex w-full max-w-4xl flex-col gap-8">
+      <SectionHeader id="compare-heading" title={c.title} intro={c.intro} />
+      {/* Scrolls on its own on narrow phones rather than squeezing the cells. */}
+      <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+        <table aria-labelledby="compare-heading" className="w-full min-w-[32rem] text-left text-sm">
+          <thead>
+            <tr className="border-b border-border">
+              <td className="px-4 py-3" />
+              <th scope="col" className="px-4 py-3 font-semibold">
+                {c.staticHead}
+              </th>
+              <th scope="col" className="bg-accent-soft px-4 py-3 font-semibold">
+                {c.dynamicHead}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((r) => (
+              <tr key={r.label}>
+                <th scope="row" className="px-4 py-3 font-medium">
+                  {r.label}
+                </th>
+                <td className="px-4 py-3 text-muted">{r.static}</td>
+                <td className="bg-accent-soft/50 px-4 py-3">{r.dynamic}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Checks before printing, the ones that decide whether a code scans. */
+export function PrintTips({ t }: { t: T }) {
+  const p = t.tips;
+  const tips = [p.size, p.margin, p.contrast, p.vector, p.test];
+  return (
+    <section aria-labelledby="tips-heading" className="mx-auto flex w-full max-w-4xl flex-col gap-8">
+      <SectionHeader id="tips-heading" title={p.title} intro={p.intro} />
+      <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        {tips.map((tip) => (
+          <li key={tip.title} className="flex gap-3">
+            <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+            <div className="flex flex-col gap-1">
+              <h3 className="font-semibold">{tip.title}</h3>
+              <p className="text-sm text-pretty text-muted">{tip.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** The three steps, each with its picture of the generator's part it names. */
 export function HowItWorks({ t }: { t: T }) {
@@ -113,9 +249,9 @@ export function TypesGrid({ t, locale }: { t: Pick<Messages, "home" | "typePages
 export function HomeFaq({ t }: { t: T }) {
   const f = t.faq;
   const groups: [string, [string, string][]][] = [
-    [f.basics, [[f.q1, f.a1], [f.q2, f.a2], [f.q3, f.a3], [f.q4, f.a4]]],
-    [f.design, [[f.q5, f.a5], [f.q6, f.a6], [f.q7, f.a7], [f.q8, f.a8]]],
-    [f.printing, [[f.q9, f.a9], [f.q10, f.a10], [f.q11, f.a11], [f.q12, f.a12]]],
+    [f.basics, [[f.q1, f.a1], [f.q2, f.a2], [f.q13, f.a13], [f.q14, f.a14], [f.q15, f.a15], [f.q3, f.a3], [f.q4, f.a4]]],
+    [f.design, [[f.q5, f.a5], [f.q6, f.a6], [f.q19, f.a19], [f.q7, f.a7], [f.q8, f.a8]]],
+    [f.printing, [[f.q9, f.a9], [f.q10, f.a10], [f.q18, f.a18], [f.q11, f.a11], [f.q16, f.a16], [f.q17, f.a17], [f.q12, f.a12]]],
   ];
   return (
     <section aria-labelledby="home-faq-heading" className="mx-auto flex w-full max-w-3xl flex-col gap-6">

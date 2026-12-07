@@ -558,3 +558,8 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     (`/gs1-qr-code`, vi `/ma-qr-gs1`) like the other static types; the single-profile social tab
     opens the social media page, which leads with the generator on the Navy band above the paid
     page of channels. Only FAQ answers turn "[anchor](/path)" into links (a test enforces it).
+45. ~~Home SEO for "free QR code generator"~~ Done (user's request 2026-12-07, after a look at
+    QRCG, QRCode Monkey, QR Chimp and TQRCG): title without the paid "scan tracking" in six
+    languages, a WebApplication (free Offer, no ratings: there are none) in the home JSON-LD, three
+    sections (why ProofQR, static vs dynamic table, printing tips) and the FAQ from 12 to 19
+    questions; about 1,830 words (was 1,260). Blog still waits for the deploy and Search Console.

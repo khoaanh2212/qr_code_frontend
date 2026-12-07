@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { HomeFaq, HowItWorks, TypesGrid } from "@/features/home/home-more";
+import { HomeFaq, homeJsonLd, HowItWorks, PrintTips, StaticVsDynamic, TypesGrid, WhyProofQR } from "@/features/home/home-more";
 import { CtaBand, HomeHero, QrBasics, UseCases } from "@/features/home/home-sections";
 import { loadQrCatalog } from "@/features/qr-editor/load-qr-types";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
-import { localizePath } from "@/i18n/config";
 import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
 import { config } from "@/lib/config";
@@ -23,35 +22,22 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const t = await getMessages();
   const locale = await getLocale();
-  const site = config.siteUrl;
   const catalog = await loadQrCatalog();
   return (
     <div className="flex flex-col gap-16">
-      {/* Organization and WebSite: the brand and site name Google shows in results. */}
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            { "@type": "Organization", "@id": `${site}/#organization`, name: SITE_NAME, url: `${site}/`, logo: `${site}/apple-icon` },
-            {
-              "@type": "WebSite",
-              "@id": `${site}/#website`,
-              name: SITE_NAME,
-              url: `${site}${localizePath(locale, "/")}`,
-              inLanguage: locale,
-              publisher: { "@id": `${site}/#organization` },
-            },
-          ],
-        }}
-      />
+      {/* The brand, the site name Google shows in results, and the free generator itself. */}
+      <JsonLd data={homeJsonLd(config.siteUrl, locale, t.home.title)} />
       <HomeHero t={t.home}>
         <QrEditor t={t.generator} templates={t.templates} initialCatalog={catalog} locale={locale} />
       </HomeHero>
       <UseCases t={t.home} locale={locale} />
+      <WhyProofQR t={t.home} />
       <QrBasics t={t.home} />
       <HowItWorks t={t.home} />
+      <StaticVsDynamic t={t.home} />
       <CtaBand t={t.home} locale={locale} />
       <TypesGrid t={t} locale={locale} />
+      <PrintTips t={t.home} />
       <HomeFaq t={t.home} />
     </div>
   );
