@@ -39,6 +39,15 @@ describe("HostedPage", () => {
     expect(band.contains(screen.getByRole("heading", { name: text.howToTitle }))).toBe(false);
   });
 
+  it("tells the PDF page's visitors the free way: a shared file behind a free website code", async () => {
+    render(await HostedPage({ page: "pdf" }));
+    const text = en.hostedPages.pages.pdf;
+    expect(screen.getByText(text.q5)).toBeTruthy();
+    expect(screen.getByRole("link", { name: /website QR code/i }).getAttribute("href")).toBe("/url-qr-code");
+    const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent ?? "").join("");
+    expect(ld).toContain(text.q5);
+  });
+
   it("opens the free social profile generator on the band above the social media page's promo", async () => {
     render(await HostedPage({ page: "social" }));
     const text = en.hostedPages.pages.social;

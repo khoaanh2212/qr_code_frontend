@@ -586,6 +586,8 @@ export const vi = {
         a3: "Không. Trang mở trong trình duyệt của điện thoại và PDF mở bằng trình xem có sẵn.",
         q4: "Tôi có xem được bao nhiêu người đã mở không?",
         a4: "Có. Mỗi lượt quét được thống kê theo ngày, quốc gia và thiết bị trong phần thống kê của mã.",
+        q5: "Có cách nào tạo mã QR PDF miễn phí không?",
+        a5: "Có, nếu không dùng trang do chúng tôi lưu trữ: tải PDF lên Google Drive hoặc Dropbox, bật chia sẻ cho bất kỳ ai có link, rồi dán link đó vào [mã QR cho website](/url-qr-code) miễn phí. Mã chạy chừng nào file còn được chia sẻ, nhưng không đổi được file sau khi in và không đếm lượt quét.",
       },
       menu: {
         linkLabel: "Mã QR menu",

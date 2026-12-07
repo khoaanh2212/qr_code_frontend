@@ -586,6 +586,8 @@ export const fr = {
         a3: "Non. La page s’ouvre dans le navigateur du téléphone et le PDF dans sa visionneuse intégrée.",
         q4: "Puis-je voir combien de personnes l’ont ouvert ?",
         a4: "Oui. Chaque scan est compté par jour, pays et appareil dans les statistiques du code.",
+        q5: "Existe-t-il un moyen gratuit de créer un QR code PDF ?",
+        a5: "Oui, sans page hébergée par nous : déposez le PDF sur Google Drive ou Dropbox, partagez-le avec toute personne disposant du lien, puis mettez ce lien dans un [QR code de site web](/url-qr-code) gratuit. Il fonctionne tant que le fichier reste partagé, mais vous ne pourrez pas changer le fichier après impression et les scans ne sont pas comptés.",
       },
       menu: {
         linkLabel: "QR code menu",

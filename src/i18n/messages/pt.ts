@@ -586,6 +586,8 @@ export const pt = {
         a3: "Não. A página abre no navegador do celular e o PDF no visualizador integrado.",
         q4: "Posso ver quantas pessoas abriram?",
         a4: "Sim. Cada leitura é contada por dia, país e dispositivo nas estatísticas do código.",
+        q5: "Existe um jeito grátis de criar um QR code de PDF?",
+        a5: "Sim, sem uma página hospedada por nós: envie o PDF ao Google Drive ou ao Dropbox, compartilhe com qualquer pessoa que tenha o link e coloque esse link num [QR code de site](/url-qr-code) grátis. Funciona enquanto o arquivo continuar compartilhado, mas não dá para trocar o arquivo depois de imprimir nem contar leituras.",
       },
       menu: {
         linkLabel: "QR Code para cardápio",

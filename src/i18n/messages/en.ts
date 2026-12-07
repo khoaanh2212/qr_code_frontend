@@ -599,6 +599,8 @@ export const en = {
         a3: "No. The page opens in the phone's browser and the PDF in its built-in viewer.",
         q4: "Can I see how many people opened it?",
         a4: "Yes. Every scan is counted by day, country and device in your code's statistics.",
+        q5: "Is there a free way to make a PDF QR code?",
+        a5: "Yes, without a page we host: upload the PDF to Google Drive or Dropbox, share it so anyone with the link can open it, and put that link in a free [website QR code](/url-qr-code). It keeps working as long as the file stays shared, but you cannot swap the file after printing and scans are not counted.",
       },
       menu: {
         linkLabel: "Menu QR code",
