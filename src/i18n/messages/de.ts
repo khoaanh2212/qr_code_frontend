@@ -1696,6 +1696,7 @@ export const de = {
         codes: "Dynamische QR-Codes",
         scans: "Scans diesen Monat",
         of: "{used} von {limit}",
+        paidOnly: "Nur in bezahlten Tarifen",
         unlimited: "Unbegrenzt",
         renews: "Bis zur Verlängerung",
         ends: "Bis zum Ende",

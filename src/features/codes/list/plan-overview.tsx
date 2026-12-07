@@ -88,14 +88,16 @@ export function PlanOverview({ t, names, locale, snapshot }: { t: T; names: Name
         {t.title}
       </h2>
       {meters.map((m) => {
-        const value = m.limit === null ? t.unlimited : format(t.of, { used: n.format(m.used), limit: n.format(m.limit) });
+        // A limit of 0 (the free plan's codes) means the plan has none: say so rather than "1 of 0".
+        const none = m.limit === 0;
+        const value = m.limit === null ? t.unlimited : none ? t.paidOnly : format(t.of, { used: n.format(m.used), limit: n.format(m.limit) });
         return (
           <div key={m.key} className="flex flex-col gap-1">
             <div className="flex justify-between gap-2">
               <span>{m.label}</span>
               <span className="font-medium whitespace-nowrap tabular-nums">{value}</span>
             </div>
-            {m.limit !== null && (
+            {m.limit !== null && !none && (
               <div
                 role="meter"
                 aria-label={m.label}

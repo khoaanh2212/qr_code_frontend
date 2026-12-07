@@ -39,14 +39,27 @@ afterEach(() => {
 });
 
 describe("PlanOverview", () => {
-  it("shows the free plan's codes and scans and offers an upgrade", async () => {
-    vi.spyOn(sessionApi, "request").mockResolvedValue(detail());
+  it("tells a free plan that dynamic codes are paid, even with codes from an earlier plan, and offers an upgrade", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(
+      detail({ limits: { codes: 0, scans_per_month: 10000, members: 1, storage_bytes: 0, templates: 0, scan_retention_months: 13, api_requests_per_month: 0 } }),
+    );
     render(<Overview workspaceId="w1" locale="vi" />);
+    const box = await screen.findByRole("region", { name: t.title });
+    expect(within(box).getByText(t.paidOnly)).toBeTruthy();
+    expect(within(box).queryByRole("meter", { name: t.codes })).toBeNull();
+    expect(within(box).queryByText(format(t.of, { used: "1", limit: "0" }))).toBeNull();
+    expect(within(box).getByRole("meter", { name: t.scans }).getAttribute("aria-valuenow")).toBe("120");
+    expect(within(box).getByText(names.free)).toBeTruthy();
+    expect(within(box).getByRole("link", { name: t.upgrade }).getAttribute("href")).toBe("/vi/pricing");
+  });
+
+  it("draws a meter for a plan that includes codes", async () => {
+    vi.spyOn(sessionApi, "request").mockResolvedValue(detail({ plan: "starter" }));
+    render(<Overview workspaceId="w1" />);
     const box = await screen.findByRole("region", { name: t.title });
     expect(within(box).getByRole("meter", { name: t.codes }).getAttribute("aria-valuenow")).toBe("1");
     expect(within(box).getByText(format(t.of, { used: "1", limit: "1" }))).toBeTruthy();
-    expect(within(box).getByText(names.free)).toBeTruthy();
-    expect(within(box).getByRole("link", { name: t.upgrade }).getAttribute("href")).toBe("/vi/pricing");
+    expect(within(box).queryByText(t.paidOnly)).toBeNull();
   });
 
   it("shows when a paid plan renews, unlimited scans as text, and links to the plan page", async () => {
