@@ -202,6 +202,7 @@ describe("CodesList card shortcuts", () => {
       expect(screen.getByRole("link", { name: t.upgrade.static }).getAttribute("href")).toBe("/vi");
       expect(screen.queryByRole("link", { name: t.newCode })).toBeNull();
       expect(screen.queryByRole("link", { name: t.imports.entry })).toBeNull();
+      expect(screen.queryByRole("navigation", { name: t.folders.nav })).toBeNull(); // no folders on free
     });
 
     it("keeps codes from an earlier plan but offers no new code, import or folder", async () => {
