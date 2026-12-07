@@ -13,7 +13,7 @@ import { isSignedIn } from "@/lib/session-hint";
 import type { Messages } from "@/i18n/messages";
 import { buildRenderRequest, missingRequired, requestKey } from "@/lib/qr/render-request";
 import { isSocialNetwork, socialUrl } from "@/lib/qr/social";
-import { TYPE_PAGES } from "@/lib/qr/type-pages";
+import { hostedPagePath, TYPE_PAGES } from "@/lib/qr/type-pages";
 import { downloadName, normalizeUrlInput, validateFields, type FieldProblem } from "@/lib/qr/validate";
 import { DEFAULT_DESIGN, designScannable, type QrCatalog, type QrData, type QrDesign, type QrType } from "@/lib/qr/types";
 import { DesignPanel } from "./design-panel";
@@ -61,8 +61,12 @@ const PREVIEW_ID = "qr-preview";
 const DesignPanelMemo = memo(DesignPanel);
 const TypePickerMemo = memo(TypePicker);
 
-/** The route path of a type's page; the home page for a type without one. */
+/**
+ * The route path of a type's page; the home page for a type without one. A single social profile
+ * shares the social media page, which opens the generator on it above the paid page of channels.
+ */
 function typeRoute(type: string): string {
+  if (type === "social") return hostedPagePath("social");
   const slug = TYPE_PAGES.find((p) => p.type === type)?.slug;
   return slug ? `/${slug}` : "/";
 }

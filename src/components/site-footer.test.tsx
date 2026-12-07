@@ -30,10 +30,10 @@ describe("SiteFooter", () => {
   it("keeps every type link, the promise and the trademark notice", () => {
     render(<SiteFooter locale="en" t={en} />);
     const types = screen.getByRole("navigation", { name: en.typePages.allTypes });
-    expect(within(types).getAllByRole("link")).toHaveLength(21);
+    expect(within(types).getAllByRole("link")).toHaveLength(22);
     // Split in two short lists after the reference footer, static codes first.
     const lists = within(types).getAllByRole("list");
-    expect(lists.map((l) => within(l).getAllByRole("link").length)).toEqual([7, 14]);
+    expect(lists.map((l) => within(l).getAllByRole("link").length)).toEqual([8, 14]);
     expect(within(lists[0]).getByRole("link", { name: en.typePages.pages.url.linkLabel })).toBeTruthy();
     expect(within(lists[1]).getByRole("link", { name: en.hostedPages.pages.pdf.linkLabel })).toBeTruthy();
     expect(screen.getByText(en.footer.staticForever)).toBeTruthy();

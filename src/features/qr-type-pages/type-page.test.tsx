@@ -14,6 +14,16 @@ const { hostedPageMetadata } = await import("./hosted-page");
 
 const MARKETING = join(process.cwd(), "src/app/[lang]/(marketing)");
 
+describe("per-type page words", () => {
+  // Only answers turn "[anchor](/path)" into a link (TypeGuide); anywhere else it shows as typed.
+  it.each(["en", "vi", "de", "es", "fr", "pt"])("%s keeps link syntax to the answers", async (lang) => {
+    const words = (await import(`@/i18n/messages/${lang}.ts`))[lang] as typeof en;
+    const pages = [...Object.values(words.typePages.pages), ...Object.values(words.hostedPages.pages)];
+    for (const page of pages)
+      for (const [key, value] of Object.entries(page)) if (!/^a\d$/.test(key)) expect(value, key).not.toMatch(/\]\(\//);
+  });
+});
+
 describe("per-type routes", () => {
   // Static folders rather than a [slug] segment: an unknown slug then matches no route and gets
   // a real 404 (a [slug] page calling notFound() answers 200 under Cache Components).

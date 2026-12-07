@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { HeroBand } from "@/features/home/home-sections";
+import { loadQrCatalog } from "@/features/qr-editor/load-qr-types";
 import { PagePromo } from "@/features/qr-editor/page-promo";
+import { QrEditor } from "@/features/qr-editor/qr-editor";
 import { alternatesFor } from "@/i18n/metadata";
 import { getLocale, getMessages } from "@/i18n/server";
 import { hostedPagePath, type HostedPageType } from "@/lib/qr/type-pages";
@@ -30,6 +33,33 @@ export async function HostedPage({ page }: { page: HostedPageType }) {
   const t = await getMessages();
   const text = t.hostedPages.pages[page];
   const words = t.pages.types[page];
+  const promo = (
+    <div className="grid gap-8 lg:grid-cols-2">
+      <PagePromo t={t.generator} type={page} name={words.name} help={words.help} locale={locale} heading={text.linkLabel} />
+    </div>
+  );
+  // A free static code exists for one social profile: its generator leads the social media page on
+  // the type pages' Navy band, and the paid page of channels follows (the social tab comes here).
+  if (page === "social") {
+    const catalog = await loadQrCatalog();
+    return (
+      <div className="flex flex-col gap-12">
+        <JsonLd data={breadcrumbJsonLd(locale, hostedPagePath(page), text.linkLabel)} />
+        <HeroBand labelledBy="type-title">
+          <header className="flex flex-col items-center gap-3 text-center">
+            <h1 id="type-title" className="text-3xl font-semibold tracking-tight text-balance">
+              {text.title}
+            </h1>
+            <p className="max-w-2xl text-lg text-pretty text-white/85">{text.intro}</p>
+          </header>
+          <QrEditor t={t.generator} templates={t.templates} initialType="social" initialCatalog={catalog} locale={locale} />
+        </HeroBand>
+        {promo}
+        <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
+        <TypeLinks locale={locale} t={t} current={hostedPagePath(page)} />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-12">
       <JsonLd data={breadcrumbJsonLd(locale, hostedPagePath(page), text.linkLabel)} />
@@ -38,9 +68,7 @@ export async function HostedPage({ page }: { page: HostedPageType }) {
           <h1 className="text-3xl font-semibold tracking-tight text-balance">{text.title}</h1>
           <p className="max-w-prose text-pretty text-muted">{text.intro}</p>
         </header>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <PagePromo t={t.generator} type={page} name={words.name} help={words.help} locale={locale} heading={text.linkLabel} />
-        </div>
+        {promo}
       </div>
       <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
       <TypeLinks locale={locale} t={t} current={hostedPagePath(page)} />

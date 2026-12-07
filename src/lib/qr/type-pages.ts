@@ -14,6 +14,7 @@ export const TYPE_PAGES = [
   { slug: "email-qr-code", type: "email" },
   { slug: "sms-qr-code", type: "sms" },
   { slug: "phone-qr-code", type: "phone" },
+  { slug: "gs1-qr-code", type: "gs1" },
 ] as const;
 
 export type TypePage = (typeof TYPE_PAGES)[number];

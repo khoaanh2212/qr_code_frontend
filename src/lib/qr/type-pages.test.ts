@@ -5,7 +5,7 @@ describe("type pages", () => {
   it("gives every QR type exactly one slug", () => {
     const types = TYPE_PAGES.map((p) => p.type);
     expect(new Set(types).size).toBe(types.length);
-    expect([...types].sort()).toEqual(["email", "phone", "sms", "text", "url", "vcard", "wifi"]);
+    expect([...types].sort()).toEqual(["email", "gs1", "phone", "sms", "text", "url", "vcard", "wifi"]);
     expect(new Set(TYPE_PAGES.map((p) => p.slug)).size).toBe(TYPE_PAGES.length);
   });
 
