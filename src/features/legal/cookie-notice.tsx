@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
@@ -11,9 +11,9 @@ import { COOKIE_NOTICE_KEY } from "./cookie-notice-seen";
 /**
  * The first-visit notice of which cookies the site sets (backend PLAN item 59, asked for like
  * qr-code-generator.com's). Every cookie is strictly necessary, so there is nothing to refuse:
- * "OK" only hides it, remembered in this browser. Not modal, and in the page's flow above the
- * header: it pushes the page down instead of covering fixed bars (the generator's preview bar,
- * the app's action bars), and keyboard users meet it first. It is in the server HTML, the same
+ * "Got it" only hides it, remembered in this browser. Not modal: a bar fixed to the bottom of the
+ * window like QRCode Monkey's (user's request, 2026-12-07), above the app's own bottom bars until
+ * it is dismissed. First in the document, so keyboard users still meet it first. It is in the server HTML, the same
  * for everyone (cached public pages); COOKIE_NOTICE_SEEN_SCRIPT hides it before the first paint
  * for a visitor who already understood it, so it never appears or vanishes after load.
  */
@@ -31,6 +31,22 @@ export function CookieNotice({ t, locale }: { t: Messages["legal"]["cookies"]; l
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (seen) setOpen(false);
   }, []);
+  // While it shows, its height is --cookie-bar-h (globals.css): the page and its focus keep clear
+  // of it, and the app's own bottom bars sit on top of it.
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = bar.current;
+    if (!open || !el) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--cookie-bar-h", `${el.offsetHeight}px`);
+    measure();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--cookie-bar-h");
+    };
+  }, [open]);
   if (!open) return null;
   function accept() {
     try {
@@ -42,25 +58,28 @@ export function CookieNotice({ t, locale }: { t: Messages["legal"]["cookies"]; l
   }
   return (
     <section
+      ref={bar}
       data-cookie-notice
       aria-labelledby={titleId}
-      className="border-b border-border bg-surface px-4 py-3"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgb(0_0_0/0.08)]"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 md:flex-row md:items-center md:gap-8">
         <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
           <h2 id={titleId} className="font-semibold">
             {t.title}
           </h2>
-          <p className="text-pretty text-muted">
-            {t.text}{" "}
-            <Link href={`${localizePath(locale, "/privacy")}#cookies`} className="font-medium text-accent underline-offset-4 hover:underline">
-              {t.more}
-            </Link>
-          </p>
+          <p className="text-pretty text-muted">{t.text}</p>
         </div>
-        <Button onClick={accept} className="sm:shrink-0">
-          {t.accept}
-        </Button>
+        {/* Only strictly necessary cookies: nothing to accept or set, so no "accept all" or settings. */}
+        <div className="flex flex-wrap items-center gap-3 md:shrink-0">
+          <Link
+            href={`${localizePath(locale, "/privacy")}#cookies`}
+            className="inline-flex min-h-11 items-center rounded-md border border-control bg-surface px-4 text-sm font-semibold text-accent hover:bg-accent-soft"
+          >
+            {t.more}
+          </Link>
+          <Button onClick={accept}>{t.accept}</Button>
+        </div>
       </div>
     </section>
   );

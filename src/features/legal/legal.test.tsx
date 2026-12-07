@@ -54,9 +54,16 @@ describe("CookieNotice", () => {
     const { unmount } = render(<CookieNotice t={en.legal.cookies} locale="vi" />);
     const notice = await screen.findByRole("region", { name: en.legal.cookies.title });
     expect(notice.textContent).toContain(en.legal.cookies.text);
+    // A bar fixed to the bottom of the window, after QRCode Monkey's, above the app's own bars.
+    expect(notice.className).toMatch(/(^|\s)fixed(\s|$)/);
+    expect(notice.className).toMatch(/(^|\s)bottom-0(\s|$)/);
+    expect(en.legal.cookies.accept).toBe("Got it");
     expect(screen.getByRole("link", { name: en.legal.cookies.more }).getAttribute("href")).toBe("/vi/privacy#cookies");
+    // Its height is reserved while it shows (jsdom measures 0), and given back once understood.
+    expect(document.documentElement.style.getPropertyValue("--cookie-bar-h")).toBe("0px");
     await act(async () => void fireEvent.click(screen.getByRole("button", { name: en.legal.cookies.accept })));
     expect(screen.queryByRole("region", { name: en.legal.cookies.title })).toBeNull();
+    expect(document.documentElement.style.getPropertyValue("--cookie-bar-h")).toBe("");
     unmount();
     render(<CookieNotice t={en.legal.cookies} locale="vi" />);
     await act(async () => {});
