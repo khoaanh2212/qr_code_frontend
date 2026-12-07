@@ -350,6 +350,29 @@ describe("managing folders", () => {
     expect(buttons.filter((b) => /^(Brunch|Catering|Events)\d/.test(b ?? ""))).toEqual(["Brunch2", "Catering0", "Events0"].sort());
   });
 
+  it("lets a workspace without codes make its first folder", async () => {
+    let created = false;
+    const fresh = folder("f9", "Catering", 0);
+    routes({
+      [`GET ${FOLDERS}`]: () => folderList(...(created ? [fresh] : [])),
+      [`GET ${LIST}`]: page([]),
+      [`POST ${FOLDERS}`]: () => {
+        created = true;
+        return { folder: fresh };
+      },
+    });
+    show();
+    expect(await screen.findByRole("heading", { name: t.empty })).toBeTruthy();
+    await click(within(nav()).getByRole("button", { name: f.newFolder }));
+    typeName("Catering");
+    await click(screen.getByRole("button", { name: f.create }));
+    expect(sent("POST", FOLDERS)).toEqual([{ name: "Catering" }]);
+    expect(await within(nav()).findByRole("button", { name: /^Catering/ })).toBeTruthy();
+    // Phones have no column: the empty state opens the folders panel.
+    await click(screen.getByRole("button", { name: f.nav }));
+    expect(panel().getByRole("button", { name: f.newFolder })).toBeTruthy();
+  });
+
   it("does not send a blank name", async () => {
     standard();
     show();

@@ -195,6 +195,7 @@ export function CodesList({
   // After a delete the cards (and the button that opened the dialog) are gone: continue from
   // the list's heading rather than from the top of the page.
   const heading = useRef<HTMLHeadingElement>(null);
+  const pageTitle = useRef<HTMLHeadingElement>(null);
   const searchBox = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (actions.deletions > 0) heading.current?.focus();
@@ -202,7 +203,8 @@ export function CodesList({
   // The menu button that opened a deleted folder's dialog is gone too.
   const [folderDeletions, setFolderDeletions] = useState(0);
   useEffect(() => {
-    if (folderDeletions > 0) heading.current?.focus();
+    // A workspace without codes has no list heading: the page's title takes the focus.
+    if (folderDeletions > 0) (heading.current ?? pageTitle.current)?.focus();
   }, [folderDeletions]);
 
   const { setStatus, askDelete } = actions;
@@ -236,8 +238,9 @@ export function CodesList({
   const folderLoadFailed = folders.state.kind === "error";
 
   // The folder column is there from the first paint of a workspace (so the list does not jump when
-  // its codes arrive) and goes only when the workspace turns out to have no codes.
-  const withColumn = Boolean(ws) && (state.kind === "loading" || hasCodes);
+  // its codes arrive). A paid workspace keeps it with no codes yet (folders can come first); a free
+  // one, which has no folders, loses it.
+  const withColumn = Boolean(ws) && (state.kind === "loading" || hasCodes || (state.kind === "ready" && !free));
   const selecting = selection.state !== "none";
   const folderNav = (className?: string) => (
     <FolderNav t={t} folders={folders.folders} selected={query.folder} onSelect={chooseFolder} actions={folderActions} className={className} />
@@ -252,7 +255,9 @@ export function CodesList({
       >
         <header className="flex items-end justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-balance">{t.title}</h1>
+            <h1 ref={pageTitle} tabIndex={-1} className="text-2xl font-semibold text-balance focus:outline-none">
+              {t.title}
+            </h1>
             <p className="max-w-prose text-sm text-pretty text-muted max-sm:hidden">{t.intro}</p>
           </div>
           {/* On phones both shrink to their icon (the name stays for screen readers and as a tooltip). */}
@@ -335,9 +340,43 @@ export function CodesList({
         )}
         {state.kind === "ready" && !hasCodes && free && <UpgradePrompt t={t.upgrade} locale={locale} />}
         {state.kind === "ready" && !hasCodes && !free && (
-          <EmptyState icon={QrCode} title={t.empty} action={<ButtonLink href={newHref}>{t.newCode}</ButtonLink>}>
+          <EmptyState
+            icon={QrCode}
+            title={t.empty}
+            action={
+              <div className="flex flex-wrap items-center gap-3">
+                <ButtonLink href={newHref}>{t.newCode}</ButtonLink>
+                {/* Phones have no folder column: the folders open in the panel. */}
+                <Button variant="secondary" className="lg:hidden" onClick={() => setPanelOpen(true)}>
+                  <FolderOpen aria-hidden="true" className="size-4" />
+                  {f.nav}
+                </Button>
+              </div>
+            }
+          >
             {t.emptyIntro}
           </EmptyState>
+        )}
+
+        {/* Outside the list: a workspace's first folder can come before its first code. */}
+        {withColumn && state.kind === "ready" && folderLoadFailed && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <FormAlert message={f.loadFailed} />
+            <Button variant="secondary" onClick={() => folders.reload()}>
+              {f.reload}
+            </Button>
+          </div>
+        )}
+        {editing.form && (
+          <FolderForm
+            key={editing.form.kind === "rename" ? editing.form.folder.id : "new"}
+            t={t}
+            label={editing.form.kind === "rename" ? f.rename : f.newFolder}
+            submitLabel={editing.form.kind === "rename" ? f.save : f.create}
+            initialName={editing.form.kind === "rename" ? editing.form.folder.name : ""}
+            onSubmit={editing.submit}
+            onClose={editing.closeForm}
+          />
         )}
 
         {hasCodes && ws && (
@@ -355,25 +394,6 @@ export function CodesList({
               onOpenFilters={() => setPanelOpen(true)}
               activeFilters={(query.folder === ALL_FOLDERS ? 0 : 1) + (query.status === "all" ? 0 : 1)}
             />
-            {folderLoadFailed && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <FormAlert message={f.loadFailed} />
-                <Button variant="secondary" onClick={() => folders.reload()}>
-                  {f.reload}
-                </Button>
-              </div>
-            )}
-            {editing.form && (
-              <FolderForm
-                key={editing.form.kind === "rename" ? editing.form.folder.id : "new"}
-                t={t}
-                label={editing.form.kind === "rename" ? f.rename : f.newFolder}
-                submitLabel={editing.form.kind === "rename" ? f.save : f.create}
-                initialName={editing.form.kind === "rename" ? editing.form.folder.name : ""}
-                onSubmit={editing.submit}
-                onClose={editing.closeForm}
-              />
-            )}
             {refreshFailed && (
               <div className="flex flex-col items-start gap-2">
                 <FormAlert message={t.loadFailed} />
@@ -479,7 +499,7 @@ export function CodesList({
       )}
 
       {/* Below `lg`: the folder column as a panel, with the status filter phones have no room for. */}
-      <Drawer open={panelOpen && Boolean(hasCodes && ws)} title={l.filtersTitle} closeLabel={l.closePanel} onClose={() => setPanelOpen(false)}>
+      <Drawer open={panelOpen && withColumn} title={l.filtersTitle} closeLabel={l.closePanel} onClose={() => setPanelOpen(false)}>
         {plan && (
           <div className="px-3">
             <WeeklyScans t={l.weekly} locale={locale} snapshot={plan} />
