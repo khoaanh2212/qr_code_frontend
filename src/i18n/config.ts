@@ -63,6 +63,7 @@ export const LOCALIZED_SLUGS: Partial<Record<Locale, Readonly<Record<string, str
     "email-qr-code": "ma-qr-email",
     "sms-qr-code": "ma-qr-sms",
     "phone-qr-code": "ma-qr-so-dien-thoai",
+    "gs1-qr-code": "ma-qr-gs1",
     "pdf-qr-code": "ma-qr-pdf",
     "menu-qr-code": "ma-qr-menu",
     "app-qr-code": "ma-qr-tai-ung-dung",

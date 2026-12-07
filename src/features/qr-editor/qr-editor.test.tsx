@@ -391,14 +391,19 @@ describe("QrEditor", () => {
     expect((await typeTab("url")).getAttribute("href")).toBe("/url-qr-code");
   });
 
-  it("links each type to its page in the visitor's language, and a page-less type to the home page", async () => {
+  it("links each type to its page in the visitor's language, the social profile to the social media page", async () => {
     vi.mocked(publicApi.request).mockResolvedValue({
       ...catalog,
-      types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
+      types: [
+        ...catalog.types,
+        { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] },
+        { type: "social", fields: [{ name: "username", required: true, max_length: 100 }] },
+      ],
     });
     render(<QrEditor t={t} locale="vi" initialType="url" />);
     expect((await wifiType()).getAttribute("href")).toBe("/vi/ma-qr-wifi");
-    expect((await typeTab("gs1")).getAttribute("href")).toBe("/vi");
+    expect((await typeTab("gs1")).getAttribute("href")).toBe("/vi/ma-qr-gs1");
+    expect((await typeTab("social")).getAttribute("href")).toBe("/vi/ma-qr-mang-xa-hoi");
     expect(current(await typeTab("url"))).toBe(true);
   });
 
@@ -407,8 +412,8 @@ describe("QrEditor", () => {
       ...catalog,
       types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
     });
-    nav.pathname = "/vi"; // the home page
-    render(<QrEditor t={t} locale="vi" />);
+    nav.pathname = "/vi/ma-qr-gs1"; // the GS1 page, opened on another type
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
     const gs1 = await typeTab("gs1");
     fireEvent.click(gs1);
     expect(current(gs1)).toBe(true);
@@ -553,8 +558,8 @@ describe("QrEditor and linear barcodes", () => {
       ...catalog,
       types: [...catalog.types, { type: "gs1", fields: [{ name: "gtin", required: true, max_length: 14 }] }],
     });
-    nav.pathname = "/vi"; // the home page: GS1 has no page of its own and opens in place
-    render(<QrEditor t={t} locale="vi" />);
+    nav.pathname = "/vi/ma-qr-gs1"; // the GS1 page, opened on another type: GS1 opens in place
+    render(<QrEditor t={t} locale="vi" initialType="url" />);
     expect(screen.queryByRole("link", { name: t.barcodeLink })).toBeNull();
     fireEvent.click(await typeTab("gs1"));
     expect(screen.getByRole("link", { name: t.barcodeLink }).getAttribute("href")).toBe("/vi/tao-ma-vach");

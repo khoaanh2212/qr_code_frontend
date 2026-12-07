@@ -1,11 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { en } from "@/i18n/messages/en";
 
 vi.mock("@/i18n/server", () => ({
   getLocale: async () => "en",
   getMessages: async () => en,
+}));
+// The generator itself is tested on its own; here only where it opens.
+vi.mock("@/features/qr-editor/load-qr-types", () => ({ loadQrCatalog: async () => undefined }));
+vi.mock("@/features/qr-editor/qr-editor", () => ({
+  QrEditor: ({ initialType }: { initialType: string }) => <div data-testid="generator">{initialType}</div>,
 }));
 
 const { HostedPage } = await import("./hosted-page");
@@ -26,5 +31,17 @@ describe("HostedPage", () => {
     // The page links to its siblings but not to itself.
     expect(screen.queryByRole("link", { name: text.linkLabel })).toBeNull();
     expect(screen.getByRole("link", { name: en.hostedPages.pages.pdf.linkLabel }).getAttribute("href")).toBe("/pdf-qr-code");
+    expect(screen.queryByTestId("generator")).toBeNull(); // a menu has no free static code
+  });
+
+  it("opens the free social profile generator on the band above the social media page's promo", async () => {
+    render(await HostedPage({ page: "social" }));
+    const text = en.hostedPages.pages.social;
+    const band = screen.getByRole("region", { name: text.title });
+    expect(band.classList.contains("hero-band")).toBe(true);
+    expect(within(band).getByTestId("generator").textContent).toBe("social");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    // The paid page with all channels is still offered, below the band.
+    expect(band.contains(screen.getByRole("link", { name: en.generator.pagePromo.create }))).toBe(false);
   });
 });

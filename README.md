@@ -554,3 +554,7 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     1:110m projected once by `scripts/world-paths.mjs` into `world-paths.ts` (no map library at
     runtime, loaded only when a code has scans). Very small countries (Singapore, Hong Kong) are
     not on a 1:110m map and appear in the list only.
+44. ~~GS1 page and the social tab~~ Done (user's request 2026-12-07): the GS1 tab has its own page
+    (`/gs1-qr-code`, vi `/ma-qr-gs1`) like the other static types; the single-profile social tab
+    opens the social media page, which leads with the generator on the Navy band above the paid
+    page of channels. Only FAQ answers turn "[anchor](/path)" into links (a test enforces it).
