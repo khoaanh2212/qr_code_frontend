@@ -1696,6 +1696,7 @@ export const pt = {
         codes: "QR codes dinâmicos",
         scans: "Leituras este mês",
         of: "{used} de {limit}",
+        paidOnly: "Só nos planos pagos",
         unlimited: "Ilimitadas",
         renews: "Renova em",
         ends: "Termina em",

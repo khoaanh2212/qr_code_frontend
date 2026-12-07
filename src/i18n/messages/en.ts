@@ -1753,6 +1753,7 @@ export const en = {
         codes: "Dynamic QR codes",
         scans: "Scans this month",
         of: "{used} of {limit}",
+        paidOnly: "Paid plans only",
         unlimited: "Unlimited",
         renews: "Renews in",
         ends: "Ends in",

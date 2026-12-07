@@ -1696,6 +1696,7 @@ export const vi = {
         codes: "Mã QR động",
         scans: "Lượt quét tháng này",
         of: "{used} / {limit}",
+        paidOnly: "Chỉ có ở gói trả phí",
         unlimited: "Không giới hạn",
         renews: "Gia hạn sau",
         ends: "Kết thúc sau",
