@@ -25,6 +25,11 @@ describe("per-type routes", () => {
     expect(source).toContain(`<TypePage type="${type}" />`);
   });
 
+  it("puts each type page's title and generator on the home page's Navy band", () => {
+    const source = readFileSync(join(process.cwd(), "src/features/qr-type-pages/type-page.tsx"), "utf8");
+    expect(source).toMatch(/<HeroBand[^>]*>[\s\S]*<h1[\s\S]*<QrEditor[\s\S]*<\/HeroBand>/);
+  });
+
   it.each(HOSTED_PAGES)("$slug has its own route that renders page type $page", ({ slug, page }) => {
     const source = readFileSync(join(MARKETING, slug, "page.tsx"), "utf8");
     expect(source).toContain(`hostedPageMetadata("${page}")`);

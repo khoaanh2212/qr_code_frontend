@@ -14,9 +14,19 @@ type T = Messages["home"];
  */
 
 /**
- * The generator on the Navy band over its cover art, the page's title above it, three promises
- * under it. The site header sits on the same band until the page scrolls (globals.css, #home-hero).
+ * The full-width Navy band over its cover art that holds a page's title and generator (home and
+ * the per-type pages). The site header sits on it until the page scrolls (globals.css, .hero-band).
  */
+export function HeroBand({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={labelledBy} className="hero-band relative -mt-8 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white sm:-mt-10">
+      <HeroArt />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-14">{children}</div>
+    </section>
+  );
+}
+
+/** The home page's band: its title above the generator, three promises under it. */
 export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
   const promises: [LucideIcon, string][] = [
     [InfinityIcon, t.promises.forever],
@@ -24,9 +34,7 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
     [Download, t.promises.formats],
   ];
   return (
-    <section id="home-hero" aria-labelledby="home-title" className="relative -mt-8 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white sm:-mt-10">
-      <HeroArt />
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-14">
+    <HeroBand labelledBy="home-title">
         <header className="flex flex-col items-center gap-3 text-center">
           <h1 id="home-title" className="text-xl font-bold tracking-wide text-[#38bdf8] uppercase sm:text-2xl">
             {t.title}
@@ -43,8 +51,7 @@ export function HomeHero({ t, children }: { t: T; children: ReactNode }) {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+    </HeroBand>
   );
 }
 

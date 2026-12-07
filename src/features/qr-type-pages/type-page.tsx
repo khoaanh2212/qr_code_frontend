@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HeroBand } from "@/features/home/home-sections";
 import { loadQrCatalog } from "@/features/qr-editor/load-qr-types";
 import { QrEditor } from "@/features/qr-editor/qr-editor";
 import { alternatesFor } from "@/i18n/metadata";
@@ -35,13 +36,16 @@ export async function TypePage({ type }: { type: TypePageType }) {
   return (
     <div className="flex flex-col gap-12">
       <JsonLd data={breadcrumbJsonLd(locale, typePagePath(type), text.linkLabel)} />
-      <div className="flex flex-col gap-8">
-        <header className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-balance">{text.title}</h1>
-          <p className="max-w-prose text-pretty text-muted">{text.intro}</p>
+      {/* The generator on the home page's Navy band (DESIGN.md, "The Home Exception"). */}
+      <HeroBand labelledBy="type-title">
+        <header className="flex flex-col items-center gap-3 text-center">
+          <h1 id="type-title" className="text-3xl font-semibold tracking-tight text-balance">
+            {text.title}
+          </h1>
+          <p className="max-w-2xl text-lg text-pretty text-white/85">{text.intro}</p>
         </header>
         <QrEditor t={t.generator} templates={t.templates} initialType={type} initialCatalog={catalog} locale={locale} />
-      </div>
+      </HeroBand>
       <TypeGuide page={text} faqTitle={t.typePages.faq} locale={locale} />
       <TypeLinks locale={locale} t={t} current={typePagePath(type)} />
     </div>

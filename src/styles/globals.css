@@ -277,7 +277,7 @@ select:disabled {
 }
 
 @supports (animation-timeline: scroll()) {
-  :root:has(#home-hero) .site-header {
+  :root:has(.hero-band) .site-header {
     animation: header-settle linear both;
     animation-timeline: scroll(root);
     animation-range: 0 6rem;
@@ -310,7 +310,7 @@ select:disabled {
 
 /* Reduced motion: the light header throughout, no scroll-linked change. */
 @media (prefers-reduced-motion: reduce) {
-  :root:has(#home-hero) .site-header {
+  :root:has(.hero-band) .site-header {
     animation: none;
   }
 }
