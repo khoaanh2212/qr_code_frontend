@@ -32,6 +32,11 @@ describe("HostedPage", () => {
     expect(screen.queryByRole("link", { name: text.linkLabel })).toBeNull();
     expect(screen.getByRole("link", { name: en.hostedPages.pages.pdf.linkLabel }).getAttribute("href")).toBe("/pdf-qr-code");
     expect(screen.queryByTestId("generator")).toBeNull(); // a menu has no free static code
+    // The title and the sample sit on the type pages' Navy band, the guide below it.
+    const band = screen.getByRole("region", { name: text.title });
+    expect(band.classList.contains("hero-band")).toBe(true);
+    expect(band.contains(screen.getByRole("link", { name: en.generator.pagePromo.create }))).toBe(true);
+    expect(band.contains(screen.getByRole("heading", { name: text.howToTitle }))).toBe(false);
   });
 
   it("opens the free social profile generator on the band above the social media page's promo", async () => {
