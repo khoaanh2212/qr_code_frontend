@@ -323,6 +323,13 @@ html[data-cookie-notice-seen] [data-cookie-notice] {
 /* The header stays on top while scrolling: in-page links land below it. */
 html {
   scroll-padding-top: var(--header-h);
+  /* The cookie bar's height while it shows (cookie-notice.tsx): focus and anchors land above it. */
+  scroll-padding-bottom: var(--cookie-bar-h, 0px);
+}
+
+/* The page's end stays readable above the cookie bar. */
+body {
+  padding-bottom: var(--cookie-bar-h, 0px);
 }
 
 a {

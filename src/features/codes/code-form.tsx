@@ -544,7 +544,7 @@ export function CodeForm({
       <FormAlert message={alert} />
       {alert && error?.limit && <PlanLink label={t.errors.limitLink} />}
 
-      <div data-fixed-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div data-fixed-bar className="fixed inset-x-0 bottom-[var(--cookie-bar-h,0px)] z-20 border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-end gap-3">
           {step === "design" && preview.src && (
             <button
