@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../config";
+import { en as english } from "./en";
 import { loadMessages } from "./index";
 
 function leaves(obj: object, prefix = ""): [string, unknown][] {
@@ -37,5 +38,12 @@ describe("messages", async () => {
     const { metaTitle, title } = (await loadMessages(locale)).home;
     expect(`${metaTitle} | ProofQR`.length).toBeLessThanOrEqual(60);
     expect(metaTitle.length).toBeGreaterThan(title.length);
+  });
+
+  // The page is found for "free QR code generator": the title names only what is free (scan
+  // tracking is paid).
+  it("keeps paid features out of the English home title", () => {
+    expect(english.home.metaTitle).not.toMatch(/track|scan/i);
+    expect(english.home.metaTitle).toMatch(/^Free QR code generator/i);
   });
 });
