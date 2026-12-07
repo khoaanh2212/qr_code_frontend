@@ -548,3 +548,9 @@ deploy item (backend `docs/PLAN.md`, Phase 1 item 11).
     logos and JPG has no transparency, scans per plan come from `plan_limits`. The types' icons
     come from one map (`src/components/type-icons.ts`) for the generator, the opens picker and
     the home grid, one distinct icon per type.
+43. ~~Scan map by country~~ Done (user's request 2026-12-07, after QR TIGER's scan map): the
+    code insights show scans per country on a world map in four steps of Azure, with the country
+    and its scans on hover or tap; the numbers stay in the country list. Shapes are Natural Earth
+    1:110m projected once by `scripts/world-paths.mjs` into `world-paths.ts` (no map library at
+    runtime, loaded only when a code has scans). Very small countries (Singapore, Hong Kong) are
+    not on a 1:110m map and appear in the list only.

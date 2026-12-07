@@ -119,6 +119,8 @@ describe("CodeInsights", () => {
     expect(list(t.devices)).toEqual([`${t.deviceNames.mobile}10`]);
     expect(list(i.browsers)).toEqual(["Safari6", `${t.unknown}4`]);
     expect(screen.queryByRole("region", { name: i.linkClicks })).toBeNull(); // no clicks, no list
+    const map = await screen.findByRole("figure", { name: i.mapLabel });
+    expect(map.querySelector('path[data-country="VN"]')?.getAttribute("data-level")).toBe("4");
   });
 
   it("lists a page's link clicks without the scheme", async () => {

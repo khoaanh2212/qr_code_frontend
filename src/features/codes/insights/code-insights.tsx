@@ -1,6 +1,7 @@
 "use client";
 
 import { Download } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { FormAlert, TextLink } from "@/components/form/form-bits";
@@ -28,6 +29,13 @@ import { TopList, dayLabel } from "../scan-chart";
 import { BROWSER_NAMES, OS_NAMES, countryName, familyName, rankByLabel } from "./breakdown";
 import { PeriodChart } from "./period-chart";
 import { MAX_RANGE_DAYS, PRESET_DAYS, bucketize, presetRange, totalsOf, utcToday, validRange, type Bucket, type PresetDays, type Range } from "./range";
+
+// The map's country shapes (~26 KB gzipped) load only once a code has scans to draw.
+const ScanMap = dynamic(() => import("./scan-map").then((m) => m.ScanMap), {
+  ssr: false,
+  // Holds the map's place so the lists below do not jump when it arrives.
+  loading: () => <div className="aspect-[960/420] w-full" />,
+});
 
 type T = Messages["codes"];
 type Choice = `${PresetDays}` | "custom";
@@ -274,6 +282,9 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
           <div className="grid gap-4 lg:grid-cols-6">
             <Panel title={i.overTime} className="lg:col-span-6">
               <PeriodChart t={t} locale={locale} periods={periods} />
+            </Panel>
+            <Panel title={i.mapTitle} className="lg:col-span-6">
+              <ScanMap t={t} locale={locale} entries={stats.countries} />
             </Panel>
             <Panel className={wide}>
               <TopList title={t.countries} limit={8} entries={rankByLabel(stats.countries, scans, (v) => countryName(v, locale, t.unknown))} locale={locale} label={(name) => name} />
