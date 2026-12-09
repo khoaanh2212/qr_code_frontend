@@ -19,7 +19,7 @@ type T = Messages["home"];
  */
 export function HeroBand({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={labelledBy} className="hero-band relative -mt-8 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white sm:-mt-10">
+    <section aria-labelledby={labelledBy} className="hero-band relative -mt-8 mx-[calc(50%-50vw)] overflow-clip bg-navy text-white sm:-mt-10">
       <HeroArt />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-10 pb-12 sm:pt-14">{children}</div>
     </section>

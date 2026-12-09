@@ -30,6 +30,9 @@ describe("home sections", () => {
     // The site header sits on the band while the page is at its top (globals.css, .hero-band).
     expect(band.classList.contains("hero-band")).toBe(true);
     expect(band.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+    // overflow-hidden would make the band a scroll container and stop the sticky preview inside it.
+    expect(band.classList.contains("overflow-clip")).toBe(true);
+    expect(band.classList.contains("overflow-hidden")).toBe(false);
   });
 
   it("leads each use case to its page in the visitor's language", () => {
