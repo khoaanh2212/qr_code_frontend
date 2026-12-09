@@ -176,11 +176,11 @@ export function PreviewPanel({
         <div className="flex flex-wrap items-start gap-4">
           <fieldset className="flex flex-col" aria-describedby={formatHelp ? ids.formatHelp : undefined}>
             <legend className="mb-1.5 text-sm font-medium">{t.download.format}</legend>
-            <div className="flex overflow-hidden rounded-md border border-control">
+            <div className="flex flex-wrap overflow-hidden rounded-md border border-control">
               {formats.map((f) => (
                 <label
                   key={f}
-                  className="inline-flex min-h-11 cursor-pointer items-center px-4 font-mono text-sm uppercase has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"
+                  className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-2.5 font-mono text-sm uppercase has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent"
                 >
                   <input type="radio" name={ids.format} value={f} checked={fmt === f} onChange={() => setFmt(f)} className="sr-only" />
                   {f}

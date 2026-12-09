@@ -333,7 +333,7 @@ function Editor({
       <DynamicGate lock={gate} t={t.dynamicGate} locale={locale} onClose={closeGate} />
       {/* After qr-code-generator.com's home: a Content card and a Design card (each collapses)
           beside the preview. Siblings, not cards inside a card. */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
           <Collapsible id={headingIds.content} title={t.sections.content} className="min-w-0" forceOpen={Object.keys(fieldErrors).length > 0}>
             <ContentFields
               t={t}
@@ -389,9 +389,10 @@ function Editor({
             />
           </Collapsible>
 
+          {/* Capped to the viewport so Download stays reachable when the panel is taller than the screen. */}
           <aside
             id={PREVIEW_ID}
-            className="scroll-mt-6 rounded-lg border border-border bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            className="scroll-mt-6 rounded-lg border border-border bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:max-h-[calc(100dvh-var(--header-h)-3rem)] lg:overflow-y-auto lg:col-start-2 lg:row-span-2 lg:row-start-1"
           >
             <PreviewPanel
               t={t}
