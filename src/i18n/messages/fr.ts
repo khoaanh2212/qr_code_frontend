@@ -1735,6 +1735,7 @@ export const fr = {
       hostedPage: "Page hébergée",
       pausedOne: "Code mis en pause.",
       resumedOne: "Code réactivé.",
+      undo: "Annuler",
       deletedOne: "Code supprimé.",
       pausedMany: { one: "{count} code mis en pause.", other: "{count} codes mis en pause." },
       resumedMany: { one: "{count} code réactivé.", other: "{count} codes réactivés." },

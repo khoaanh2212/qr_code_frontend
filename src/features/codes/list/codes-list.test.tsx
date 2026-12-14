@@ -548,6 +548,14 @@ describe("CodesList row actions", () => {
     expect(request).toHaveBeenCalledWith("/v1/workspaces/w1/codes/c1", { method: "PATCH", body: { status: "paused" } });
     expect(within(card("Menu")).getByText(t.status.paused)).toBeTruthy();
     expect(screen.getByText(l.pausedOne)).toBeTruthy();
+
+    // Pausing breaks every printed copy at once, so it is one click to reverse.
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: l.undo })));
+    expect(request).toHaveBeenLastCalledWith("/v1/workspaces/w1/codes/c1", { method: "PATCH", body: { status: "active" } });
+    expect(within(card("Menu")).queryByText(t.status.paused)).toBeNull();
+    expect(screen.getByText(l.resumedOne)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: l.undo })).toBeNull();
+    expect(document.activeElement?.tagName).toBe("H2");
   });
 
   it("offers no pause for a locked code", async () => {
@@ -643,6 +651,13 @@ describe("CodesList bulk actions", () => {
     expect(screen.getByText(plural("en", l.pausedMany, 1))).toBeTruthy();
     expect(screen.getByText(plural("en", l.failed, 1))).toBeTruthy();
     // The code that did not change stays selected, so "try again" is one click.
+    expect(screen.getByText(format(l.selected, { count: 1 }))).toBeTruthy();
+
+    // Undo resumes only the codes that were paused.
+    await act(async () => void fireEvent.click(screen.getByRole("button", { name: l.undo })));
+    expect(bulkCalls().at(-1)).toEqual({ action: "resume", ids: ["c1"] });
+    expect(screen.getByText(plural("en", l.resumedMany, 1))).toBeTruthy();
+    // The code the pause could not change is still selected for a retry.
     expect(screen.getByText(format(l.selected, { count: 1 }))).toBeTruthy();
   });
 

@@ -1735,6 +1735,7 @@ export const de = {
       hostedPage: "Gehostete Seite",
       pausedOne: "Code pausiert.",
       resumedOne: "Code fortgesetzt.",
+      undo: "Rückgängig",
       deletedOne: "Code gelöscht.",
       pausedMany: { one: "{count} Code pausiert.", other: "{count} Codes pausiert." },
       resumedMany: { one: "{count} Code fortgesetzt.", other: "{count} Codes fortgesetzt." },
