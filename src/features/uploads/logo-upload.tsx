@@ -87,7 +87,8 @@ export function LogoUpload({
   t: T;
   workspaceId: string;
   value: LogoValue;
-  onChange: (next: LogoValue) => void;
+  /** `filled` is true when only the pixels of an already-chosen logo were loaded, not a user edit. */
+  onChange: (next: LogoValue, filled?: boolean) => void;
   disabled?: boolean;
 }) {
   const ids = { input: useId(), help: useId(), error: useId() };
@@ -125,7 +126,7 @@ export function LogoUpload({
       .then(async (u) => {
         const pixels = await pixelsOf(u, abort.signal);
         setThumb(u.url);
-        onChangeRef.current({ logoUploadId, logo: pixels });
+        onChangeRef.current({ logoUploadId, logo: pixels }, true);
       })
       .catch(() => {
         // The design keeps its id (the API draws the code without a file that is gone); say so.

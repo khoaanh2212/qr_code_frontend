@@ -405,11 +405,15 @@ export function CodeForm({
                 draft={draft}
                 onDraft={(update) => {
                   setDrafts((all) => ({ ...all, [pageType.name]: update(all[pageType.name] ?? initialContent(pageType)) }));
+                  guard.changed(); // list and upload buttons change the page without a change event
                   if (Object.keys(pageErrors).length > 0) setPageErrors({});
                   if (error) setError(null);
                 }}
                 theme={theme}
-                onTheme={setTheme}
+                onTheme={(update) => {
+                  setTheme(update);
+                  guard.changed();
+                }}
                 errors={pageErrors}
                 body={pageBody}
                 preview={false}
@@ -427,6 +431,7 @@ export function CodeForm({
                 hideKind
                 onChange={(update) => {
                   setDestination(update);
+                  guard.changed();
                   if (error?.field === "target_url" || error?.field?.startsWith("social.")) setError(null);
                 }}
               />
@@ -520,8 +525,9 @@ export function CodeForm({
               t={t}
               generator={generator}
               look={look}
-              onChange={(update) => {
+              onChange={(update, filled) => {
                 setLook(update);
+                if (!filled) guard.changed(); // templates and logo uploads change the look without a change event
                 if (error?.field === "colors" || error?.field === "frame_text") setError(null);
               }}
               error={error}

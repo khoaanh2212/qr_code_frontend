@@ -152,6 +152,7 @@ export function PageContentForm({
   }
 
   function edited() {
+    guard.changed(); // list and upload buttons change the page without a change event
     setSaved(false);
     if (error) setError(null);
     if (Object.keys(pageErrors).length > 0) setPageErrors({});
