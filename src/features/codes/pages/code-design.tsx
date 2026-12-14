@@ -20,6 +20,7 @@ import { LookFields } from "../look-fields";
 import { useCode } from "../use-code";
 import { ACTION_BAR_ROOM, ActionBar } from "./action-bar";
 import { CodePageState } from "./code-page-state";
+import { useUnsavedChanges } from "@/lib/browser/use-unsaved-changes";
 
 type T = Messages["codes"];
 
@@ -90,6 +91,7 @@ function DesignForm({
   const [look, setLook] = useState<CodeLook>(() => lookFromDesign(code.design));
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const guard = useUnsavedChanges(t.leaveUnsaved);
   const [error, setError] = useState<{ field?: CodeField; message: string } | null>(null);
   const { preview, blocked } = useLookPreview(look, code.short_url);
   const formId = "code-design";
@@ -106,6 +108,7 @@ function DesignForm({
     setError(null);
     try {
       onSaved(await updateCode(ws, code.id, { design: designFromLook(look, code.design) }));
+      guard.saved();
       setSaved(true);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) return redirectToLogin();
@@ -134,6 +137,7 @@ function DesignForm({
           resetLabel={t.wizard.resetDesign}
           onReset={() => {
             setLook(lookFromDesign(code.design));
+            guard.saved();
             setSaved(false);
             setError(null);
           }}
@@ -142,6 +146,7 @@ function DesignForm({
           id={formId}
           noValidate
           onSubmit={submit}
+          onChange={guard.changed}
           onKeyDown={(e) => {
             // Enter in a text field (a color, the frame's caption) must not save half a change.
             if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();

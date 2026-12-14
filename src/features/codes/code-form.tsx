@@ -44,6 +44,7 @@ import { codeFailure, type CodeField } from "./errors";
 import { clearHandoff, readHandoff } from "./handoff";
 import { LookFields } from "./look-fields";
 import { PREVIEW_ID, PreviewPane, useLookPreview } from "./design-preview";
+import { useUnsavedChanges } from "@/lib/browser/use-unsaved-changes";
 
 export const NAME_MAX = 100;
 
@@ -91,6 +92,7 @@ export function CodeForm({
 }) {
   const w = t.wizard;
   const router = useRouter();
+  const guard = useUnsavedChanges(t.leaveUnsaved);
   const workspace = useWorkspace();
   // The public generator ("Track scans") and the hosted page types' public pages hand over its destination and look. The form
   // renders only on the client (after the session check), so reading storage here is safe.
@@ -291,6 +293,7 @@ export function CodeForm({
         design: designFromLook(withLook),
         captcha_token: token,
       });
+      guard.saved();
       router.push(`${localizePath(locale, "/app")}?ready=${encodeURIComponent(code.id)}`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) return redirectToLogin();
@@ -379,6 +382,7 @@ export function CodeForm({
           id={formId}
           noValidate
           onSubmit={next}
+          onChange={guard.changed}
           className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start lg:gap-x-12"
         >
           <section aria-labelledby={chosenId} className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-surface p-5 sm:p-6">
@@ -502,6 +506,7 @@ export function CodeForm({
               e.preventDefault();
               void create(look);
             }}
+            onChange={guard.changed}
             onKeyDown={(e) => {
               // Enter in a text field (a color, the frame's caption) must not create the code.
               if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault();

@@ -1651,6 +1651,7 @@ export const es = {
     loadFailed: "No se pudieron cargar tus códigos.",
     retry: "Reintentar",
     untitled: "Código sin nombre",
+    leaveUnsaved: "Tienes cambios sin guardar. ¿Salir de esta página sin guardar?",
     status: { active: "Activo", paused: "En pausa", locked: "Bloqueado" },
     newTitle: "Nuevo código dinámico",
     newIntro: "El código impreso contiene un enlace corto. Puedes cambiar su destino cuando quieras.",

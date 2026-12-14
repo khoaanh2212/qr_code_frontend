@@ -20,6 +20,7 @@ import { useCode } from "../use-code";
 import { ACTION_BAR_ROOM, SaveActions } from "./action-bar";
 import { PageContentForm } from "./page-content-form";
 import { CodePageState } from "./code-page-state";
+import { useUnsavedChanges } from "@/lib/browser/use-unsaved-changes";
 
 type T = Messages["codes"];
 
@@ -106,6 +107,7 @@ function ContentForm({
   const [destination, setDestination] = useState<DestinationState>(() => initialDestination(code.target_url));
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const guard = useUnsavedChanges(t.leaveUnsaved);
   const [error, setError] = useState<{ field?: CodeField; message: string } | null>(null);
   const targetRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
@@ -137,13 +139,17 @@ function ContentForm({
     };
     setSaved(false);
     setError(null);
-    if (Object.keys(changes).length === 0) return setSaved(true);
+    if (Object.keys(changes).length === 0) {
+      guard.saved();
+      return setSaved(true);
+    }
     setBusy(true);
     try {
       const updated = await updateCode(ws, code.id, changes);
       onSaved(updated);
       setName(updated.name);
       setDestination(initialDestination(updated.target_url));
+      guard.saved();
       setSaved(true);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) return redirectToLogin();
@@ -157,7 +163,7 @@ function ContentForm({
 
   return (
     <>
-      <form id={formId} noValidate onSubmit={submit}>
+      <form id={formId} noValidate onSubmit={submit} onChange={guard.changed}>
         <fieldset disabled={readOnly} className="flex flex-col gap-5">
           <DestinationFields
             t={t}
