@@ -101,6 +101,9 @@ beforeEach(() => {
   vi.spyOn(sessionApi, "requestBlob").mockResolvedValue(new Blob(["png"], { type: "image/png" }));
   replace = vi.fn();
   vi.stubGlobal("location", { assign: vi.fn(), replace, pathname: "/app", search: "" });
+  // A tablet-width window: neither a phone nor `lg` (jsdom's own matchMedia answers for 1024px,
+  // which would close the narrow-screen panel as soon as it opens).
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   URL.createObjectURL = vi.fn(() => "blob:qr");
   URL.revokeObjectURL = vi.fn();
   localStorage.clear();
