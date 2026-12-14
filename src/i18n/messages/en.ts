@@ -1707,6 +1707,8 @@ export const en = {
     loadFailed: "Could not load your codes.",
     retry: "Try again",
     untitled: "Untitled code",
+    /** Asked before an edited code form is left without saving. */
+    leaveUnsaved: "You have unsaved changes. Leave this page without saving?",
     status: { active: "Active", paused: "Paused", locked: "Locked" },
     newTitle: "New dynamic code",
     newIntro: "The printed code holds a short link. You can change its destination whenever you like.",

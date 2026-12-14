@@ -1651,6 +1651,7 @@ export const de = {
     loadFailed: "Deine Codes konnten nicht geladen werden.",
     retry: "Erneut versuchen",
     untitled: "Unbenannter Code",
+    leaveUnsaved: "Du hast ungespeicherte Änderungen. Diese Seite verlassen, ohne zu speichern?",
     status: { active: "Aktiv", paused: "Pausiert", locked: "Gesperrt" },
     newTitle: "Neuer dynamischer QR-Code",
     newIntro: "Der gedruckte Code enthält einen Kurzlink. Sein Ziel kannst du jederzeit ändern.",

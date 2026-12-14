@@ -1651,6 +1651,7 @@ export const vi = {
     loadFailed: "Không tải được danh sách mã.",
     retry: "Thử lại",
     untitled: "Mã chưa đặt tên",
+    leaveUnsaved: "Bạn có thay đổi chưa lưu. Rời trang này mà không lưu?",
     status: { active: "Đang hoạt động", paused: "Tạm dừng", locked: "Bị khoá" },
     newTitle: "Tạo mã QR động",
     newIntro: "Mã in ra chứa một link rút gọn. Bạn có thể đổi đích đến bất cứ lúc nào.",

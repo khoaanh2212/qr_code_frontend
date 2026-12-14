@@ -1651,6 +1651,7 @@ export const pt = {
     loadFailed: "Não foi possível carregar seus códigos.",
     retry: "Tentar novamente",
     untitled: "Código sem nome",
+    leaveUnsaved: "Você tem alterações não salvas. Sair desta página sem salvar?",
     status: { active: "Ativo", paused: "Pausado", locked: "Bloqueado" },
     newTitle: "Novo QR Code dinâmico",
     newIntro: "O código impresso contém um link curto. Você pode mudar o destino quando quiser.",

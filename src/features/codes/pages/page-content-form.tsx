@@ -26,6 +26,7 @@ import { updateCode, type CodeChanges } from "../api";
 import { NAME_MAX } from "../code-form";
 import { codeFailure } from "../errors";
 import { SaveActions } from "./action-bar";
+import { useUnsavedChanges } from "@/lib/browser/use-unsaved-changes";
 
 type T = Messages["codes"];
 
@@ -72,6 +73,7 @@ export function PageContentForm({
   const [pageErrors, setPageErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const guard = useUnsavedChanges(t.leaveUnsaved);
   const [error, setError] = useState<string | null>(null);
   // A field refused by the API is focused once the save is over.
   const refocus = useRef<string | null>(null);
@@ -122,7 +124,10 @@ export function PageContentForm({
     };
     setSaved(false);
     setError(null);
-    if (Object.keys(changes).length === 0) return setSaved(true);
+    if (Object.keys(changes).length === 0) {
+      guard.saved();
+      return setSaved(true);
+    }
     setBusy(true);
     try {
       const updated = await updateCode(ws, code.id, changes);
@@ -131,6 +136,7 @@ export function PageContentForm({
       // The editor starts again from what the API saved.
       setDraft(null);
       if (updated.page) setTheme(updated.page.theme);
+      guard.saved();
       setSaved(true);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) return redirectToLogin();
@@ -153,7 +159,7 @@ export function PageContentForm({
 
   return (
     <>
-      <form id={formId} noValidate onSubmit={submit}>
+      <form id={formId} noValidate onSubmit={submit} onChange={guard.changed}>
         <fieldset disabled={readOnly} className="flex flex-col gap-6">
           {!types && !typesFailed && (
             <p role="status" className="text-sm text-muted">
