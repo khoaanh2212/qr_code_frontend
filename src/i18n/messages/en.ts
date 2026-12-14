@@ -1791,6 +1791,8 @@ export const en = {
       hostedPage: "Hosted page",
       pausedOne: "Code paused.",
       resumedOne: "Code resumed.",
+      /** Reverses the pause just done (shown next to the "paused" notice). */
+      undo: "Undo",
       deletedOne: "Code deleted.",
       pausedMany: { one: "{count} code paused.", other: "{count} codes paused." } as PluralForms,
       resumedMany: { one: "{count} code resumed.", other: "{count} codes resumed." } as PluralForms,

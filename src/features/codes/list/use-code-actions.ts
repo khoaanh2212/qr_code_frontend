@@ -17,6 +17,8 @@ import { isFolderGone } from "../folders/errors";
 export interface ActionNotice {
   done?: string;
   problems?: readonly string[];
+  /** After a pause: the codes it paused, so the list can offer to resume them at once. */
+  undo?: { codes: readonly DynamicCode[]; bulk: boolean };
 }
 
 export interface PendingDelete {
@@ -38,8 +40,11 @@ export interface CodeActions {
   /** Says something in the list's status area (or clears it). */
   announce: (message?: string) => void;
   download: (code: DynamicCode, format: QrFormat) => void;
-  /** `bulk`: started from the selection, which then keeps only the codes that were not changed. */
-  setStatus: (codes: readonly DynamicCode[], status: "active" | "paused", bulk: boolean) => void;
+  /**
+   * `bulk`: started from the selection, which then keeps only the codes that were not changed.
+   * `keepSelection`: an undo, which leaves the selection as the person left it.
+   */
+  setStatus: (codes: readonly DynamicCode[], status: "active" | "paused", bulk: boolean, keepSelection?: boolean) => void;
   /** `bulk`: started from the selection (bulk requests, selection kept for what is left). */
   askDelete: (codes: readonly DynamicCode[], bulk: boolean) => void;
   /** Moves codes into a folder (`id` null: out of any folder). `bulk`: as `setStatus`. */
@@ -203,14 +208,15 @@ export function useCodeActions({ workspaceId: ws, locale, t, update, remove, sel
   }, []);
 
   const setStatus = useCallback(
-    async (codes: readonly DynamicCode[], status: "active" | "paused", bulk: boolean) => {
+    async (codes: readonly DynamicCode[], status: "active" | "paused", bulk: boolean, keepSelection = false) => {
       if (!ws || codes.length === 0 || !start()) return;
       setNotice({});
       if (!bulk) {
         const [code] = codes;
         try {
-          update(await updateCode(ws, code!.id, { status }));
-          setNotice({ done: status === "paused" ? l.pausedOne : l.resumedOne });
+          const changed = await updateCode(ws, code!.id, { status });
+          update(changed);
+          setNotice(status === "paused" ? { done: l.pausedOne, undo: { codes: [changed], bulk: false } } : { done: l.resumedOne });
         } catch (err) {
           onAuthError(err);
           const verify = err instanceof ApiError && err.code === "email_not_verified";
@@ -228,8 +234,9 @@ export function useCodeActions({ workspaceId: ws, locale, t, update, remove, sel
       run.changed.forEach(update);
       if (run.gone.length > 0) remove(new Set(run.gone));
       const many = status === "paused" ? l.pausedMany : l.resumedMany;
-      setNotice({ done: run.done.length > 0 ? plural(locale, many, run.done.length) : undefined, problems: problemsOf(run) });
-      select([...run.unverified, ...run.failed, ...run.skipped]);
+      const undo = status === "paused" && run.changed.length > 0 ? { codes: run.changed, bulk: true } : undefined;
+      setNotice({ done: run.done.length > 0 ? plural(locale, many, run.done.length) : undefined, problems: problemsOf(run), undo });
+      if (!keepSelection) select([...run.unverified, ...run.failed, ...run.skipped]);
     },
     [ws, locale, l, t.errors.verifyFirst, update, remove, select, start, finish, problemsOf],
   );

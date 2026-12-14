@@ -1735,6 +1735,7 @@ export const vi = {
       hostedPage: "Trang lưu trữ",
       pausedOne: "Đã tạm dừng mã.",
       resumedOne: "Đã bật lại mã.",
+      undo: "Hoàn tác",
       deletedOne: "Đã xoá mã.",
       pausedMany: { one: "Đã tạm dừng {count} mã.", other: "Đã tạm dừng {count} mã." },
       resumedMany: { one: "Đã bật lại {count} mã.", other: "Đã bật lại {count} mã." },

@@ -208,6 +208,7 @@ export function CodesList({
   }, [folderDeletions]);
 
   const { setStatus, askDelete } = actions;
+  const { undo } = actions.notice;
   const toggleStatus = useCallback((c: DynamicCode) => setStatus([c], c.status === "paused" ? "active" : "paused", false), [setStatus]);
   const deleteOne = useCallback((c: DynamicCode) => askDelete([c], false), [askDelete]);
   const moveOne = useCallback((c: DynamicCode) => setPendingMove({ codes: [c], bulk: false }), [setPendingMove]);
@@ -309,9 +310,22 @@ export function CodesList({
         </p>
         <div role="status" className="flex flex-col gap-1 text-sm font-medium empty:hidden">
           {actions.notice.done && (
-            <p className="flex items-center gap-2">
+            <p className="flex flex-wrap items-center gap-2">
               <CircleCheck aria-hidden="true" className="size-4 text-accent" />
               {actions.notice.done}
+              {undo && (
+                <Button
+                  variant="secondary"
+                  busy={actions.busy}
+                  onClick={() => {
+                    if (!undo) return;
+                    heading.current?.focus(); // the button goes away with the notice
+                    setStatus(undo.codes, "active", undo.bulk, true);
+                  }}
+                >
+                  {l.undo}
+                </Button>
+              )}
             </p>
           )}
           {folderGone && (
