@@ -176,6 +176,7 @@ function ContentForm({
             readOnly={busy}
             onChange={(update) => {
               setDestination(update);
+              guard.changed(); // buttons in the fields change it without a change event
               setSaved(false);
             }}
           />

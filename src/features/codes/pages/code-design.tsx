@@ -158,8 +158,9 @@ function DesignForm({
               t={t}
               generator={generator}
               look={look}
-              onChange={(update) => {
+              onChange={(update, filled) => {
                 setLook(update);
+                if (!filled) guard.changed(); // templates and logo uploads change the look without a change event
                 setSaved(false);
                 setError(null); // a field message describes the old value
               }}

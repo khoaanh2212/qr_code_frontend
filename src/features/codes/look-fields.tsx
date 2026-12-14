@@ -22,7 +22,8 @@ export function LookFields({
   t: Messages["codes"];
   generator: Messages["generator"];
   look: CodeLook;
-  onChange: (update: (l: CodeLook) => CodeLook) => void;
+  /** `filled`: see LogoUpload; editors do not count it as an unsaved change. */
+  onChange: (update: (l: CodeLook) => CodeLook, filled?: boolean) => void;
   error?: { field?: CodeField; message: string } | null;
   /** Offers the workspace's design templates above the fields. */
   templates?: { t: Messages["templates"]; workspaceId: string };
@@ -66,7 +67,7 @@ export function LookFields({
           workspaceId={uploads.workspaceId}
           value={{ logoUploadId: look.logoUploadId, logo: look.logo }}
           // An uploaded logo replaces a built-in icon.
-          onChange={(v) => onChange((l) => ({ ...l, ...v, logoIcon: v.logoUploadId ? "" : l.logoIcon }))}
+          onChange={(v, filled) => onChange((l) => ({ ...l, ...v, logoIcon: v.logoUploadId ? "" : l.logoIcon }), filled)}
         />
       )}
       {/* An icon replaces an uploaded logo. */}

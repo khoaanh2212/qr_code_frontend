@@ -7,8 +7,11 @@ import { useCallback, useEffect, useState } from "react";
  * tab, and a confirm on in-app links. Put `changed` on the form's `onChange` and call `saved` once
  * the changes are stored.
  *
- * shortcut: edits that fire no change event (buttons that add or reorder items) and the browser's
- * Back button (Next's client router cannot be held) are not caught; upgrade if people report lost work.
+ * Edits made with buttons fire no change event, so editors also call `changed` from their update
+ * callbacks.
+ *
+ * shortcut: the browser's Back button is not caught (Next's client router cannot be held); upgrade
+ * if people report lost work.
  */
 export function useUnsavedChanges(message: string) {
   const [dirty, setDirty] = useState(false);

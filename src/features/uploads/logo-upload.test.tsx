@@ -17,7 +17,7 @@ const upload = (over: Partial<{ width: number; height: number }> = {}) => ({
   id: "00000000-0000-4000-8000-000000000001", kind: "image", content_type: "image/png", size_bytes: 11,
   width: 256, height: 256, url: `${config.filesBaseUrl}/w/abc.png`, created_at: "2026-11-26T00:00:00Z", ...over,
 });
-const seen: { value: LogoValue } = { value: { logoUploadId: "" } };
+const seen: { value: LogoValue; filled?: boolean } = { value: { logoUploadId: "" } };
 
 function Harness({ start = { logoUploadId: "" } as LogoValue }) {
   const [value, setValue] = useState<LogoValue>(start);
@@ -26,8 +26,9 @@ function Harness({ start = { logoUploadId: "" } as LogoValue }) {
       t={t}
       workspaceId="w1"
       value={value}
-      onChange={(next) => {
+      onChange={(next, filled) => {
         seen.value = next;
+        seen.filled = filled;
         setValue(next);
       }}
     />
@@ -40,6 +41,7 @@ const choose = (bytes: Uint8Array, name = "logo.png") =>
 
 beforeEach(() => {
   seen.value = { logoUploadId: "" };
+  seen.filled = undefined;
   vi.stubGlobal("fetch", vi.fn(async () => new Response(png, { status: 200 })));
 });
 afterEach(() => {
@@ -87,8 +89,10 @@ describe("LogoUpload", () => {
     vi.spyOn(sessionApi, "request").mockResolvedValue({ upload: upload() });
     render(<Harness start={{ logoUploadId: "00000000-0000-4000-8000-000000000001" }} />);
     await waitFor(() => expect(seen.value.logo).toBeTruthy());
+    expect(seen.filled).toBe(true); // loading the saved logo is not an edit
     fireEvent.click(screen.getByRole("button", { name: t.remove }));
     expect(seen.value).toEqual({ logoUploadId: "", logo: undefined });
+    expect(seen.filled).toBeFalsy();
   });
 });
 

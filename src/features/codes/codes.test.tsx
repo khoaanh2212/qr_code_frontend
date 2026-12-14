@@ -754,6 +754,16 @@ describe("code pages", () => {
       expect(screen.getByText(t.saved)).toBeTruthy();
     });
 
+    it("does not count leaving the address field unchanged as an unsaved edit", async () => {
+      detailApi();
+      await showContent();
+      fireEvent.focus(field(new RegExp(t.target)));
+      fireEvent.blur(field(new RegExp(t.target)));
+      const leave = new Event("beforeunload", { cancelable: true });
+      window.dispatchEvent(leave);
+      expect(leave.defaultPrevented).toBe(false);
+    });
+
     it("saves nothing when nothing changed, and keeps what is not a web address on its field", async () => {
       detailApi();
       await showContent();
@@ -852,6 +862,16 @@ describe("code pages", () => {
         await click(t.pages.saveChanges);
         expect(patches()).toEqual([{ page: { ...saved, content: { ...saved.content, title: "Café Lan" } } }]);
         expect(screen.getByText(t.saved)).toBeTruthy();
+      });
+
+      it("guards an edit made only with a button (adding a link) against leaving unsaved", async () => {
+        detailApi(pageCode);
+        await showContent();
+        await screen.findByRole("textbox", { name: new RegExp(p.fields.title) });
+        await click(`${p.add}: ${p.fields.links}`);
+        const leave = new Event("beforeunload", { cancelable: true });
+        window.dispatchEvent(leave);
+        expect(leave.defaultPrevented).toBe(true);
       });
 
       it("saves a new name alone", async () => {

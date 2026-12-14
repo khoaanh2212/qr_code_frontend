@@ -82,7 +82,10 @@ export function DestinationFields({
             const url = e.target.value;
             onChange((d) => ({ ...d, url }));
           }}
-          onBlur={() => onChange((d) => ({ ...d, url: normalizeUrlInput(d.url) }))}
+          onBlur={() => {
+            const url = normalizeUrlInput(value.url);
+            if (url !== value.url) onChange((d) => ({ ...d, url }));
+          }}
         />
       ) : (
         <>
