@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { PasswordField } from "@/components/ui/text-field";
 import { en } from "@/i18n/messages/en";
 import { ApiError, sessionApi } from "@/lib/api";
@@ -20,12 +20,16 @@ afterEach(() => {
 
 describe("Captcha", () => {
   let options: Record<string, (token?: string) => void>;
-  let turnstile: { render: ReturnType<typeof vi.fn>; reset: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn> };
+  let turnstile: {
+    render: Mock<(el: HTMLElement, options: Record<string, unknown>) => string>;
+    reset: Mock<(id: string) => void>;
+    remove: Mock<(id: string) => void>;
+  };
 
   beforeEach(() => {
     turnstile = {
       render: vi.fn((_el, o) => {
-        options = o;
+        options = o as typeof options; // the widget's callbacks
         return "w1";
       }),
       reset: vi.fn(),
