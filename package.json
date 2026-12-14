@@ -28,7 +28,7 @@
     "eslint-config-next": "16.5.1",
     "jsdom": "^26.1.0",
     "tailwindcss": "4.3.5",
-    "typescript": "^5",
+    "typescript": "^6",
     "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@12.21.0"
