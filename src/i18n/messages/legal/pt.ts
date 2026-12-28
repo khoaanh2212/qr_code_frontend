@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "Quando um código dinâmico é lido, registramos a hora (ao minuto), o país e a cidade que nosso provedor de rede deduz da conexão, e o tipo de dispositivo, sistema operacional e navegador, lidos de um user agent encurtado.",
           "Nunca guardamos seu endereço IP, sua localização exata nem a página de onde você veio. Para contar leituras únicas, guardamos um hash com chave do seu endereço de rede; a chave muda todo dia e é apagada após dois dias, então depois disso o hash não pode ser ligado a você.",
-          "Se você enviar um formulário em uma página hospedada (comentário ou avaliação), guardamos o que você escreve para o dono do código e um hash com chave do seu endereço de rede por 30 dias, para limitar abusos.",
+          "Se você enviar um formulário em uma página hospedada (comentário ou avaliação), guardamos o que você escreve, com seu nome e e-mail se você decidir informá-los, para o dono do código e um hash com chave do seu endereço de rede por 30 dias, para limitar abusos.",
         ],
       },
       {

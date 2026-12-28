@@ -75,6 +75,15 @@ describe("PageFields", () => {
     expect(seen.draft.links).toEqual([{ label: "", url: "" }]);
   });
 
+  it("offers a choice's options by name", () => {
+    render(<Harness type={{ name: "rating", fields: [{ name: "style", kind: "choice", options: ["stars", "thumbs", "new_one"] }] }} />);
+    fireEvent.change(screen.getByRole("combobox", { name: t.fields.style }), { target: { value: "thumbs" } });
+    expect(seen.draft.style).toBe("thumbs");
+    expect(screen.getByRole("option", { name: t.choices.style.stars })).toBeTruthy();
+    // An option the messages do not know yet reads as its name.
+    expect(screen.getByRole("option", { name: "new one" })).toBeTruthy();
+  });
+
   it("offers weekdays by name and keeps times as typed", () => {
     render(<Harness type={business} />);
     fireEvent.click(screen.getByRole("button", { name: `${t.add}: ${t.fields.hours}` }));

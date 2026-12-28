@@ -10,7 +10,7 @@ import { SubmissionsSection, without } from "./submissions-section";
 const t = en.codes.submissions;
 const BASE = "/v1/workspaces/w1/codes/c1/submissions";
 
-const sub = (id: number, rating: number, comment = ""): Submission => ({ id, rating, comment, created_at: new Date().toISOString() });
+const sub = (id: number, rating: number, comment = ""): Submission => ({ id, rating, comment, category: "", name: "", email: "", created_at: new Date().toISOString() });
 
 let requestVoid: MockInstance<typeof sessionApi.requestVoid>;
 
@@ -23,7 +23,7 @@ function api(pages: Record<string, SubmissionsPage>) {
   requestVoid = vi.spyOn(sessionApi, "requestVoid").mockResolvedValue(undefined);
 }
 
-const show = (canEdit = true) => render(<SubmissionsSection t={t} locale="en" ws="w1" codeId="c1" canEdit={canEdit} />);
+const show = (canEdit = true, thumbs = false) => render(<SubmissionsSection t={t} locale="en" ws="w1" codeId="c1" canEdit={canEdit} thumbs={thumbs} />);
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
@@ -58,6 +58,36 @@ describe("SubmissionsSection (backend PLAN item 26b)", () => {
     expect(list.querySelector("b")).toBeNull();
     expect(within(list).getByText(t.noComment)).toBeTruthy();
     expect(screen.queryByRole("button", { name: t.loadMore })).toBeNull();
+  });
+
+  it("shows an answer's category and contact details, as text", async () => {
+    api({
+      [`${BASE}?limit=50`]: {
+        summary: { count: 1, average: 4, ratings: [0, 0, 0, 1, 0] },
+        submissions: [{ ...sub(1, 4), category: "Drinks", name: "<i>Lan</i>", email: "lan@example.com" }],
+        next_cursor: null,
+      },
+    });
+    show();
+    expect(await screen.findByText("Drinks")).toBeTruthy();
+    expect(screen.getByText("<i>Lan</i>")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "lan@example.com" }).getAttribute("href")).toBe("mailto:lan@example.com");
+  });
+
+  it("shows the share of likes on a thumbs page, and the average while older 1-5 ratings remain", async () => {
+    api({ [`${BASE}?limit=50`]: { summary: { count: 4, average: 4, ratings: [1, 0, 0, 0, 3] }, submissions: [sub(2, 5), sub(1, 1)], next_cursor: null } });
+    show(true, true);
+    expect(await screen.findByText("75%")).toBeTruthy();
+    const list = screen.getByRole("list", { name: t.listTitle });
+    expect(within(list).getByText(t.like)).toBeTruthy();
+    expect(within(list).getByText(t.dislike)).toBeTruthy();
+    expect(within(list).getByRole("button", { name: /^Delete the Like answer from/ })).toBeTruthy();
+    expect(within(screen.getByRole("list", { name: t.spread })).getAllByRole("listitem")).toHaveLength(2);
+    cleanup();
+    api({ [`${BASE}?limit=50`]: { summary: { count: 2, average: 4, ratings: [0, 0, 1, 0, 1] }, submissions: [sub(2, 5), sub(1, 3)], next_cursor: null } });
+    show(true, true);
+    expect(await screen.findByText("4.0")).toBeTruthy();
+    expect(within(screen.getByRole("list", { name: t.spread })).getAllByRole("listitem")).toHaveLength(5);
   });
 
   it("loads the next page after the last answer and keeps the summary", async () => {

@@ -18,6 +18,7 @@ export type PageFieldKind =
   | "time"
   | "weekday"
   | "timezone"
+  | "choice"
   | "social_network"
   | "video_url"
   | "list"
@@ -32,6 +33,8 @@ export interface PageField {
   /** Characters, or items for a list. */
   max?: number;
   items?: PageField[];
+  /** A choice's values; the first is what a page saved without one means. */
+  options?: string[];
 }
 
 export interface PageTypeInfo {
@@ -61,6 +64,7 @@ export const editableFields = (fields: PageField[]) => fields;
 /** A choice field starts on a sensible value; everything else starts empty. */
 export function defaultValue(field: PageField): string {
   if (field.kind === "weekday") return "mon";
+  if (field.kind === "choice") return field.options?.[0] ?? "";
   if (field.kind === "social_network") return "instagram";
   if (field.kind === "timezone") return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   return "";
@@ -90,7 +94,7 @@ export function editableTypes(types: PageTypeInfo[]): PageTypeInfo[] {
 }
 
 /** Choice fields hold a value from the start, so they alone never make an item worth sending. */
-const isChoice = (f: PageField) => f.kind === "weekday" || f.kind === "social_network" || f.kind === "timezone";
+const isChoice = (f: PageField) => f.kind === "weekday" || f.kind === "choice" || f.kind === "social_network" || f.kind === "timezone";
 
 function clean(field: PageField, raw: string): string {
   const value = raw.trim();
