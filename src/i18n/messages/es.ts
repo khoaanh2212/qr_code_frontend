@@ -1863,6 +1863,8 @@ export const es = {
       deleteBody: "Se elimina para siempre y deja de contar en la media.",
       deleteConfirm: "Eliminar respuesta",
       cancel: "Cancelar",
+      /** Shown when a code has more answers than a CSV file takes. */
+      exportNewest: "El archivo contiene las {count} respuestas más recientes.",
       loadMore: "Mostrar más",
       loadFailed: "No pudimos cargar las respuestas.",
       retry: "Reintentar",

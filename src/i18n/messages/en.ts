@@ -1925,6 +1925,8 @@ export const en = {
       deleteBody: "It is removed for good and no longer counts in the average.",
       deleteConfirm: "Delete answer",
       cancel: "Cancel",
+      /** Shown when a code has more answers than a CSV file takes. */
+      exportNewest: "The file holds the newest {count} answers.",
       loadMore: "Show more",
       loadFailed: "We could not load the answers.",
       retry: "Try again",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Download, Star, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FormAlert } from "@/components/form/form-bits";
 import { SavedNote } from "@/features/account/section";
@@ -9,18 +9,21 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { redirectToLogin } from "@/features/auth/require-session";
 import { format, type Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
-import { ApiError } from "@/lib/api";
+import { ApiError, commonErrorMessage, toApiError } from "@/lib/api";
 import type { Submission, SubmissionsPage } from "@/lib/api/types";
+import { saveBlob } from "@/lib/browser/download";
 import { formatRelative } from "@/lib/format/time";
-import { codeSubmissions, deleteSubmission } from "../api";
+import { codeSubmissions, deleteSubmission, exportSubmissions } from "../api";
 
-type T = Messages["codes"]["submissions"];
 type Summary = SubmissionsPage["summary"];
 
 type State =
   | { kind: "loading" }
   | { kind: "error" }
   | { kind: "ready"; summary: Summary; items: Submission[]; next: string | null };
+
+/** How many answers the API puts in a CSV file, the newest (backend PLAN item 73c). */
+const EXPORT_MAX = 10_000;
 
 /** The page types whose visitors answer (backend PLAN item 26). */
 export const ANSWERED_PAGES = new Set(["feedback", "rating"]);
@@ -33,20 +36,23 @@ export const ANSWERED_PAGES = new Set(["feedback", "rating"]);
  * unless it still holds ratings in between from an earlier style.
  */
 export function SubmissionsSection({
-  t,
+  codes,
   locale,
   ws,
   codeId,
+  shortCode,
   canEdit,
   thumbs = false,
 }: {
-  t: T;
+  codes: Messages["codes"];
   locale: Locale;
   ws: string;
   codeId: string;
+  shortCode: string;
   canEdit: boolean;
   thumbs?: boolean;
 }) {
+  const t = codes.submissions;
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [more, setMore] = useState(false);
@@ -55,6 +61,8 @@ export function SubmissionsSection({
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState<string>();
   const [notice, setNotice] = useState<string>();
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string>();
   // Stays rendered whatever shows below it: focus lands here after a delete.
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moreAbort = useRef<AbortController | null>(null);
@@ -105,6 +113,23 @@ export function SubmissionsSection({
     }
   }
 
+  async function download() {
+    if (exporting) return;
+    setExporting(true);
+    setExportError(undefined);
+    try {
+      const file = await exportSubmissions(ws, codeId);
+      // Always saved as CSV, whatever type the answer claimed.
+      saveBlob(new Blob([file], { type: "text/csv;charset=utf-8" }), `submissions-${shortCode.replace(/[^\w-]/g, "")}.csv`);
+    } catch (err) {
+      const e = toApiError(err);
+      if (e.status === 401) return redirectToLogin();
+      setExportError(commonErrorMessage(e, codes.folders.errors) ?? codes.list.downloadFailed);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   async function confirmDelete() {
     if (!deleting || busy) return;
     const target = deleting;
@@ -131,9 +156,21 @@ export function SubmissionsSection({
 
   return (
     <section aria-labelledby="answers-heading" className="flex flex-col gap-4">
-      <h2 ref={headingRef} tabIndex={-1} id="answers-heading" className="text-xl font-semibold outline-none">
-        {t.title}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 ref={headingRef} tabIndex={-1} id="answers-heading" className="text-xl font-semibold outline-none">
+          {t.title}
+        </h2>
+        {state.kind === "ready" && state.summary.count > 0 && (
+          <Button variant="secondary" busy={exporting} onClick={() => void download()}>
+            <Download aria-hidden="true" className="size-4" />
+            {codes.insights.downloadCsv}
+          </Button>
+        )}
+      </div>
+      {state.kind === "ready" && state.summary.count > EXPORT_MAX && (
+        <p className="text-sm text-muted">{format(t.exportNewest, { count: count.format(EXPORT_MAX) })}</p>
+      )}
+      <FormAlert message={exportError} />
       {state.kind === "loading" && <div role="status" aria-busy="true" aria-label={t.title} className="h-24 animate-pulse rounded-lg bg-foreground/5" />}
       {state.kind === "error" && (
         <div role="alert" className="flex flex-col items-start gap-2">

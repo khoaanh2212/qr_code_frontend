@@ -150,6 +150,11 @@ export function codeSubmissions(workspaceId: string, id: string, cursor?: string
   return sessionApi.request<SubmissionsPage>(`${one(workspaceId, id)}/submissions?${q}`, { signal });
 }
 
+/** A code's newest submissions as a CSV file (viewer); under the same download limit as the statistics. */
+export function exportSubmissions(workspaceId: string, id: string): Promise<Blob> {
+  return sessionApi.requestBlob(`${one(workspaceId, id)}/submissions.csv`, {}, "text/csv");
+}
+
 /** Deletes one submission for good (editor). */
 export function deleteSubmission(workspaceId: string, id: string, submissionId: number): Promise<void> {
   return sessionApi.requestVoid(`${one(workspaceId, id)}/submissions/${submissionId}`, { method: "DELETE" });
