@@ -1863,6 +1863,10 @@ export const de = {
       deleteBody: "Sie wird endgültig gelöscht und zählt nicht mehr zum Durchschnitt.",
       deleteConfirm: "Antwort löschen",
       cancel: "Abbrechen",
+      /** The switch of the daily email about new answers. */
+      digest: "Tägliche Zusammenfassung per E-Mail",
+      digestHelp: "Einmal am Tag wird die Anzahl der neuen Antworten an die E-Mail-Adresse des Arbeitsbereich-Inhabers geschickt. Was Besucher geschrieben haben, steht nicht darin.",
+      digestFailed: "Die Einstellung konnte nicht gespeichert werden. Versuche es erneut.",
       /** Shown when a code has more answers than a CSV file takes. */
       exportNewest: "Die Datei enthält die neuesten {count} Antworten.",
       loadMore: "Mehr anzeigen",

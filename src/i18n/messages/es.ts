@@ -1863,6 +1863,10 @@ export const es = {
       deleteBody: "Se elimina para siempre y deja de contar en la media.",
       deleteConfirm: "Eliminar respuesta",
       cancel: "Cancelar",
+      /** The switch of the daily email about new answers. */
+      digest: "Resumen diario por correo",
+      digestHelp: "Una vez al día, el propietario del espacio de trabajo recibe un correo con el número de respuestas nuevas. No incluye lo que escribieron los visitantes.",
+      digestFailed: "No se pudo guardar el ajuste. Inténtalo de nuevo.",
       /** Shown when a code has more answers than a CSV file takes. */
       exportNewest: "El archivo contiene las {count} respuestas más recientes.",
       loadMore: "Mostrar más",

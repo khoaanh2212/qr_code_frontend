@@ -1925,6 +1925,10 @@ export const en = {
       deleteBody: "It is removed for good and no longer counts in the average.",
       deleteConfirm: "Delete answer",
       cancel: "Cancel",
+      /** The switch of the daily email about new answers. */
+      digest: "Daily email summary",
+      digestHelp: "Once a day, the workspace owner gets an email with the number of new answers. What visitors wrote is not in it.",
+      digestFailed: "The setting could not be saved. Try again.",
       /** Shown when a code has more answers than a CSV file takes. */
       exportNewest: "The file holds the newest {count} answers.",
       loadMore: "Show more",

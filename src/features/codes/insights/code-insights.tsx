@@ -20,6 +20,7 @@ import type { CodeStats, StatsDataset } from "@/lib/api/types";
 import { codeStats, exportCodeStats } from "../api";
 import { CampaignSection } from "../campaign/campaign-section";
 import { CodePageState } from "../pages/code-page-state";
+import { DigestSwitch } from "../submissions/digest-switch";
 import { ANSWERED_PAGES, SubmissionsSection } from "../submissions/submissions-section";
 import { useCode } from "../use-code";
 import { CodeHeader } from "./code-header";
@@ -320,7 +321,9 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
       </section>
 
       {code.kind === "page" && code.page && ANSWERED_PAGES.has(code.page.type) && (
-        <SubmissionsSection codes={t} locale={locale} ws={ws} codeId={code.id} shortCode={code.short_code} canEdit={canEdit} thumbs={code.page.content.style === "thumbs"} />
+        <SubmissionsSection codes={t} locale={locale} ws={ws} codeId={code.id} shortCode={code.short_code} canEdit={canEdit} thumbs={code.page.content.style === "thumbs"}>
+          {canEdit && code.status !== "locked" && code.submission_digest !== undefined && <DigestSwitch codes={t} ws={ws} code={code} onSaved={setCode} />}
+        </SubmissionsSection>
       )}
     </div>
   );
