@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "Lorsqu’un code dynamique est scanné, nous enregistrons l’heure (à la minute), le pays et la ville que notre fournisseur réseau déduit de la connexion, ainsi que le type d’appareil, le système d’exploitation et le navigateur, lus dans un user agent raccourci.",
           "Nous ne conservons jamais votre adresse IP, votre position précise ni la page d’où vous venez. Pour compter les scans uniques, nous gardons un hachage à clé de votre adresse réseau ; la clé change chaque jour et est supprimée au bout de deux jours, si bien que le hachage ne peut ensuite plus être rattaché à vous.",
-          "Si vous envoyez un formulaire sur une page hébergée (avis ou note), nous conservons ce que vous écrivez pour le propriétaire du code, et un hachage à clé de votre adresse réseau pendant 30 jours pour limiter les abus.",
+          "Si vous envoyez un formulaire sur une page hébergée (avis ou note), nous conservons ce que vous écrivez, avec votre nom et votre e-mail si vous choisissez de les laisser, pour le propriétaire du code, et un hachage à clé de votre adresse réseau pendant 30 jours pour limiter les abus.",
         ],
       },
       {

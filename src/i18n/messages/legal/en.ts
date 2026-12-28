@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "When a dynamic code is scanned we record the time (to the minute), the country and city our network provider infers from the connection, and the type of device, operating system and browser, read from a shortened user agent.",
           "We never store your IP address, your precise location or the page you came from. To count unique scans we keep a keyed hash of your network address; the key changes every day and is deleted after two days, so the hash cannot be traced back to you afterwards.",
-          "If you send a form on a hosted page (feedback or a rating), we keep what you write for the code's owner, and a keyed hash of your network address for 30 days to limit abuse.",
+          "If you send a form on a hosted page (feedback or a rating), we keep what you write, with your name and email if you choose to leave them, for the code's owner, and a keyed hash of your network address for 30 days to limit abuse.",
         ],
       },
       {

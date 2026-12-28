@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "Cuando se escanea un código dinámico registramos la hora (al minuto), el país y la ciudad que nuestro proveedor de red deduce de la conexión, y el tipo de dispositivo, sistema operativo y navegador, leídos de un user agent acortado.",
           "Nunca guardamos tu dirección IP, tu ubicación precisa ni la página de la que vienes. Para contar escaneos únicos guardamos un hash con clave de tu dirección de red; la clave cambia cada día y se borra a los dos días, de modo que después el hash no puede vincularse contigo.",
-          "Si envías un formulario en una página alojada (opinión o valoración), guardamos lo que escribes para el propietario del código y un hash con clave de tu dirección de red durante 30 días para limitar abusos.",
+          "Si envías un formulario en una página alojada (opinión o valoración), guardamos lo que escribes, con tu nombre y tu correo si decides dejarlos, para el propietario del código y un hash con clave de tu dirección de red durante 30 días para limitar abusos.",
         ],
       },
       {

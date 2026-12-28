@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "Beim Scan eines dynamischen Codes erfassen wir die Uhrzeit (auf die Minute), Land und Stadt, die unser Netzwerkanbieter aus der Verbindung ableitet, sowie Gerätetyp, Betriebssystem und Browser aus einem gekürzten User-Agent.",
           "Wir speichern nie deine IP-Adresse, deinen genauen Standort oder die Seite, von der du kommst. Um eindeutige Scans zu zählen, speichern wir einen schlüsselbasierten Hash deiner Netzwerkadresse; der Schlüssel wechselt täglich und wird nach zwei Tagen gelöscht, danach lässt sich der Hash nicht mehr auf dich zurückführen.",
-          "Wenn du auf einer gehosteten Seite ein Formular absendest (Feedback oder Bewertung), speichern wir deinen Text für den Inhaber des Codes und 30 Tage lang einen schlüsselbasierten Hash deiner Netzwerkadresse, um Missbrauch zu begrenzen.",
+          "Wenn du auf einer gehosteten Seite ein Formular absendest (Feedback oder Bewertung), speichern wir deinen Text, mit deinem Namen und deiner E-Mail, falls du sie angibst, für den Inhaber des Codes und 30 Tage lang einen schlüsselbasierten Hash deiner Netzwerkadresse, um Missbrauch zu begrenzen.",
         ],
       },
       {

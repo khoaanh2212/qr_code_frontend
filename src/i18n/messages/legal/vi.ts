@@ -22,7 +22,7 @@ export const legal: LegalContent = {
         paragraphs: [
           "Khi một mã động được quét, chúng tôi ghi lại thời điểm (đến phút), quốc gia và thành phố mà nhà cung cấp mạng của chúng tôi suy ra từ kết nối, cùng loại thiết bị, hệ điều hành và trình duyệt, đọc từ chuỗi user agent đã được rút gọn.",
           "Chúng tôi không bao giờ lưu địa chỉ IP, vị trí chính xác hay trang bạn đến từ đó. Để đếm lượt quét duy nhất, chúng tôi giữ một giá trị băm có khóa của địa chỉ mạng; khóa đổi mỗi ngày và bị xóa sau hai ngày, nên sau đó giá trị băm không thể truy ngược về bạn.",
-          "Nếu bạn gửi biểu mẫu trên một trang lưu trữ (góp ý hoặc đánh giá), chúng tôi giữ nội dung bạn viết cho chủ mã, và giá trị băm có khóa của địa chỉ mạng trong 30 ngày để hạn chế lạm dụng.",
+          "Nếu bạn gửi biểu mẫu trên một trang lưu trữ (góp ý hoặc đánh giá), chúng tôi giữ nội dung bạn viết, cùng tên và email nếu bạn chọn để lại, cho chủ mã, và giá trị băm có khóa của địa chỉ mạng trong 30 ngày để hạn chế lạm dụng.",
         ],
       },
       {

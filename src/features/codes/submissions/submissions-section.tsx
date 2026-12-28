@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Star, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FormAlert } from "@/components/form/form-bits";
 import { SavedNote } from "@/features/account/section";
@@ -28,9 +28,25 @@ export const ANSWERED_PAGES = new Set(["feedback", "rating"]);
 /**
  * What visitors answered on a feedback or rating page (backend PLAN item 26b): the count, the
  * average and the spread of ratings, then the answers, newest first, a page at a time. Editors
- * may delete an answer for good. Comments are visitors' own words and are only ever text.
+ * may delete an answer for good. Comments, names and emails are visitors' own words and are only
+ * ever text. A page that asks for `thumbs` (kept as 5 and 1) shows the share of likes instead,
+ * unless it still holds ratings in between from an earlier style.
  */
-export function SubmissionsSection({ t, locale, ws, codeId, canEdit }: { t: T; locale: Locale; ws: string; codeId: string; canEdit: boolean }) {
+export function SubmissionsSection({
+  t,
+  locale,
+  ws,
+  codeId,
+  canEdit,
+  thumbs = false,
+}: {
+  t: T;
+  locale: Locale;
+  ws: string;
+  codeId: string;
+  canEdit: boolean;
+  thumbs?: boolean;
+}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [more, setMore] = useState(false);
@@ -60,6 +76,10 @@ export function SubmissionsSection({ t, locale, ws, codeId, canEdit }: { t: T; l
 
   const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
   const count = new Intl.NumberFormat(locale);
+  const percent = new Intl.NumberFormat(locale, { style: "percent" });
+  const likes = thumbs && state.kind === "ready" && state.summary.ratings.slice(1, 4).every((n) => n === 0);
+  const thumb = (rating: number) => (rating === 5 ? t.like : t.dislike);
+  const answer = (rating: number) => (likes ? thumb(rating) : format(t.rating, { rating }));
 
   async function loadMore() {
     if (state.kind !== "ready" || !state.next || more) return;
@@ -139,25 +159,34 @@ export function SubmissionsSection({ t, locale, ws, codeId, canEdit }: { t: T; l
         <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
           <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5">
             <p className="flex items-baseline gap-2">
-              <span className="text-3xl font-semibold tabular-nums">{nf.format(state.summary.average)}</span>
-              <span className="text-sm text-muted">/ 5</span>
+              <span className="text-3xl font-semibold tabular-nums">
+                {likes ? percent.format(state.summary.ratings[4] / state.summary.count) : nf.format(state.summary.average)}
+              </span>
+              <span className="text-sm text-muted">{likes ? t.liked : "/ 5"}</span>
             </p>
             <p className="text-sm text-muted">{format(t.count, { count: count.format(state.summary.count) })}</p>
             <ul aria-label={t.spread} className="flex flex-col gap-1.5">
-              {[5, 4, 3, 2, 1].map((r) => {
+              {(likes ? [5, 1] : [5, 4, 3, 2, 1]).map((r) => {
+                const Thumb = r === 5 ? ThumbsUp : ThumbsDown;
                 const n = state.summary.ratings[r - 1] ?? 0;
                 const pct = Math.round((n / state.summary.count) * 100);
                 return (
                   <li key={r} className="grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-2 text-sm tabular-nums">
                     <span aria-hidden="true" className="flex items-center gap-1">
-                      {r}
-                      <Star aria-hidden="true" className="size-3.5 text-muted" />
+                      {likes ? (
+                        <Thumb className="size-4 text-muted" />
+                      ) : (
+                        <>
+                          {r}
+                          <Star className="size-3.5 text-muted" />
+                        </>
+                      )}
                     </span>
                     <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-foreground/10">
                       <span className="block h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
                     </span>
                     <span className="text-right text-muted">
-                      <span className="sr-only">{format(t.ratingCount, { rating: r, count: count.format(n) })}</span>
+                      <span className="sr-only">{likes ? `${thumb(r)}: ${count.format(n)}` : format(t.ratingCount, { rating: r, count: count.format(n) })}</span>
                       <span aria-hidden="true">{count.format(n)}</span>
                     </span>
                   </li>
@@ -171,7 +200,8 @@ export function SubmissionsSection({ t, locale, ws, codeId, canEdit }: { t: T; l
                 <li key={s.id} className="flex flex-wrap items-start gap-x-3 gap-y-2 p-4">
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <p className="flex flex-wrap items-center gap-x-2 text-sm">
-                      <span className="font-medium tabular-nums">{format(t.rating, { rating: s.rating })}</span>
+                      <span className="font-medium tabular-nums">{answer(s.rating)}</span>
+                      {s.category && <span className="rounded-full bg-foreground/5 px-2 py-0.5 text-xs font-medium break-words">{s.category}</span>}
                       <span className="text-xs text-muted">{formatRelative(s.created_at, locale)}</span>
                     </p>
                     {s.comment ? (
@@ -179,11 +209,21 @@ export function SubmissionsSection({ t, locale, ws, codeId, canEdit }: { t: T; l
                     ) : (
                       <p className="text-sm text-muted">{t.noComment}</p>
                     )}
+                    {(s.name || s.email) && (
+                      <p className="flex flex-wrap gap-x-2 text-sm break-all text-muted">
+                        {s.name && <span>{s.name}</span>}
+                        {s.email && (
+                          <a href={`mailto:${s.email}`} className="text-accent underline-offset-4 hover:underline">
+                            {s.email}
+                          </a>
+                        )}
+                      </p>
+                    )}
                   </div>
                   {canEdit && (
                     <Button
                       variant="secondary"
-                      aria-label={format(t.deleteFor, { rating: s.rating, when: formatRelative(s.created_at, locale) })}
+                      aria-label={format(t.deleteFor, { rating: answer(s.rating), when: formatRelative(s.created_at, locale) })}
                       onClick={() => {
                         setDialogError(undefined);
                         setDeleting(s);

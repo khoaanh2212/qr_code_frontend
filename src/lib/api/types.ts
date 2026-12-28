@@ -191,11 +191,15 @@ export interface PageTheme {
  * A page code's page: its type, colors and content, and the frame every type shares (cover,
  * welcome screen, share, one button, social channels), which the web editor keeps as saved.
  */
-/** A visitor's answer on a feedback or rating page (backend PLAN item 26b). `comment` is the visitor's text: show it as text. */
+/** A visitor's answer on a feedback or rating page (backend PLAN item 26b). `comment`, `name` and `email` are the visitor's text: show them as text. */
 export interface Submission {
   id: number;
   rating: number;
   comment: string;
+  /** One of the page's categories, and the contact details the visitor left; "" when not given. */
+  category: string;
+  name: string;
+  email: string;
   created_at: string;
 }
 

@@ -27,7 +27,18 @@ const business: PageTypeInfo = {
   ],
 };
 
+const rating: PageTypeInfo = {
+  name: "rating",
+  fields: [{ name: "question", kind: "text", required: true }, { name: "style", kind: "choice", options: ["stars", "smileys", "thumbs"] }],
+};
+
 describe("page content", () => {
+  it("starts a choice on its first option, also for a page saved before it existed", () => {
+    expect(initialContent(rating)).toEqual({ question: "", style: "stars" });
+    expect(draftFromContent(rating, { question: "Clean?" })).toEqual({ question: "Clean?", style: "stars" });
+    expect(buildContent(rating, { question: "Clean?", style: "thumbs" })).toEqual({ ok: true, content: { question: "Clean?", style: "thumbs" }, places: {} });
+  });
+
   it("starts with empty fields and one item in a required list", () => {
     expect(initialContent(links)).toEqual({ title: "", description: "", avatar_upload_id: "", links: [{ label: "", url: "" }] });
     expect(initialContent(business)).toEqual({ name: "", hours: [] });

@@ -28,6 +28,11 @@ function labelOf(t: T, name: string): string {
   return (t.fields as Record<string, string>)[name] ?? name.replace(/_/g, " ");
 }
 
+/** A choice's option in words; one the messages do not know yet reads as its name. */
+function optionOf(t: T, field: string, value: string): string {
+  return (t.choices as Record<string, Record<string, string>>)[field]?.[value] ?? value.replace(/_/g, " ");
+}
+
 /**
  * The content fields of a page type, drawn from its schema (`GET /v1/page-types`): text, long
  * text, links, dates and times, weekdays, time zones, networks and lists of those. Upload fields
@@ -279,6 +284,18 @@ function Field({
         dataPath={path}
         value={value}
         options={WEEKDAYS.map((d) => ({ value: d, label: t.weekdays[d] }))}
+        onChange={onChange}
+      />
+    );
+  }
+  if (field.kind === "choice") {
+    return (
+      <Select
+        stacked
+        label={label}
+        dataPath={path}
+        value={value}
+        options={(field.options ?? []).map((o) => ({ value: o, label: optionOf(t, field.name, o) }))}
         onChange={onChange}
       />
     );
