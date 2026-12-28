@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi, type MockInstance } from "vitest";
 import { format } from "@/i18n/config";
 import { en } from "@/i18n/messages/en";
@@ -23,7 +23,7 @@ function api(pages: Record<string, SubmissionsPage>) {
   requestVoid = vi.spyOn(sessionApi, "requestVoid").mockResolvedValue(undefined);
 }
 
-const show = (canEdit = true, thumbs = false) => render(<SubmissionsSection t={t} locale="en" ws="w1" codeId="c1" canEdit={canEdit} thumbs={thumbs} />);
+const show = (canEdit = true, thumbs = false) => render(<SubmissionsSection codes={en.codes} locale="en" ws="w1" codeId="c1" shortCode="Ab_1" canEdit={canEdit} thumbs={thumbs} />);
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
@@ -58,6 +58,46 @@ describe("SubmissionsSection (backend PLAN item 26b)", () => {
     expect(list.querySelector("b")).toBeNull();
     expect(within(list).getByText(t.noComment)).toBeTruthy();
     expect(screen.queryByRole("button", { name: t.loadMore })).toBeNull();
+  });
+
+  describe("CSV download", () => {
+    const summary = { count: 1, average: 5, ratings: [0, 0, 0, 0, 1] as [number, number, number, number, number] };
+    const name = en.codes.insights.downloadCsv;
+
+    it("saves the file under the code's name, one request at a time", async () => {
+      api({ [`${BASE}?limit=50`]: { summary, submissions: [sub(1, 5)], next_cursor: null } });
+      let release: (b: Blob) => void = () => {};
+      const requestBlob = vi.spyOn(sessionApi, "requestBlob").mockImplementation(() => new Promise((resolve) => (release = resolve)));
+      URL.createObjectURL = vi.fn(() => "blob:csv");
+      const saved: string[] = [];
+      vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+        saved.push(this.download);
+      });
+      show(false);
+      const button = await screen.findByRole("button", { name });
+      fireEvent.click(button);
+      fireEvent.click(button);
+      expect(requestBlob.mock.calls).toEqual([[`${BASE}.csv`, {}, "text/csv"]]);
+      release(new Blob(["a"]));
+      await waitFor(() => expect(saved).toEqual(["submissions-Ab_1.csv"]));
+      expect(screen.queryByText(format(t.exportNewest, { count: "10,000" }))).toBeNull();
+    });
+
+    it("says why a download failed, and that a long list is cut", async () => {
+      api({ [`${BASE}?limit=50`]: { summary: { ...summary, count: 10_001 }, submissions: [sub(1, 5)], next_cursor: null } });
+      vi.spyOn(sessionApi, "requestBlob").mockRejectedValue(new ApiError(500, "internal_error", "boom"));
+      show();
+      fireEvent.click(await screen.findByRole("button", { name }));
+      expect((await screen.findByText(en.codes.list.downloadFailed)).getAttribute("role")).toBe("alert");
+      expect(screen.getByText(format(t.exportNewest, { count: "10,000" }))).toBeTruthy();
+    });
+
+    it("is not offered while there are no answers", async () => {
+      api({ [`${BASE}?limit=50`]: { summary: { count: 0, average: 0, ratings: [0, 0, 0, 0, 0] }, submissions: [], next_cursor: null } });
+      show();
+      await screen.findByText(t.emptyTitle);
+      expect(screen.queryByRole("button", { name })).toBeNull();
+    });
   });
 
   it("shows an answer's category and contact details, as text", async () => {

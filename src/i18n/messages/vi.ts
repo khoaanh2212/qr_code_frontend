@@ -1863,6 +1863,8 @@ export const vi = {
       deleteBody: "Phản hồi bị xoá vĩnh viễn và không còn tính vào điểm trung bình.",
       deleteConfirm: "Xoá phản hồi",
       cancel: "Huỷ",
+      /** Shown when a code has more answers than a CSV file takes. */
+      exportNewest: "Tệp chỉ gồm {count} phản hồi mới nhất.",
       loadMore: "Xem thêm",
       loadFailed: "Không tải được phản hồi.",
       retry: "Thử lại",

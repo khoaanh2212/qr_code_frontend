@@ -1863,6 +1863,8 @@ export const de = {
       deleteBody: "Sie wird endgültig gelöscht und zählt nicht mehr zum Durchschnitt.",
       deleteConfirm: "Antwort löschen",
       cancel: "Abbrechen",
+      /** Shown when a code has more answers than a CSV file takes. */
+      exportNewest: "Die Datei enthält die neuesten {count} Antworten.",
       loadMore: "Mehr anzeigen",
       loadFailed: "Die Antworten konnten nicht geladen werden.",
       retry: "Erneut versuchen",

@@ -320,7 +320,7 @@ function Insights({ id, t, auth, locale }: { id: string; t: T; auth: AuthMessage
       </section>
 
       {code.kind === "page" && code.page && ANSWERED_PAGES.has(code.page.type) && (
-        <SubmissionsSection t={t.submissions} locale={locale} ws={ws} codeId={code.id} canEdit={canEdit} thumbs={code.page.content.style === "thumbs"} />
+        <SubmissionsSection codes={t} locale={locale} ws={ws} codeId={code.id} shortCode={code.short_code} canEdit={canEdit} thumbs={code.page.content.style === "thumbs"} />
       )}
     </div>
   );
