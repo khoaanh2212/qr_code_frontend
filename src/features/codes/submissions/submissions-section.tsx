@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, Star, ThumbsDown, ThumbsUp } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FormAlert } from "@/components/form/form-bits";
 import { SavedNote } from "@/features/account/section";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,7 @@ export function SubmissionsSection({
   shortCode,
   canEdit,
   thumbs = false,
+  children,
 }: {
   codes: Messages["codes"];
   locale: Locale;
@@ -51,6 +52,8 @@ export function SubmissionsSection({
   shortCode: string;
   canEdit: boolean;
   thumbs?: boolean;
+  /** Settings of the answers, under the heading. */
+  children?: ReactNode;
 }) {
   const t = codes.submissions;
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -171,6 +174,7 @@ export function SubmissionsSection({
         <p className="text-sm text-muted">{format(t.exportNewest, { count: count.format(EXPORT_MAX) })}</p>
       )}
       <FormAlert message={exportError} />
+      {children}
       {state.kind === "loading" && <div role="status" aria-busy="true" aria-label={t.title} className="h-24 animate-pulse rounded-lg bg-foreground/5" />}
       {state.kind === "error" && (
         <div role="alert" className="flex flex-col items-start gap-2">

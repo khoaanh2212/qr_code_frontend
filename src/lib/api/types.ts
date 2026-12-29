@@ -239,6 +239,8 @@ export interface DynamicCode {
   folder_id: string | null;
   /** Campaign details (backend PLAN item 55); always present, every field null when not set. */
   campaign: Campaign;
+  /** The owner gets a daily email about new answers (backend PLAN item 73d); an older API sends none. */
+  submission_digest?: boolean;
   created_at: string;
   updated_at: string;
 }

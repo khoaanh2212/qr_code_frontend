@@ -1863,6 +1863,10 @@ export const vi = {
       deleteBody: "Phản hồi bị xoá vĩnh viễn và không còn tính vào điểm trung bình.",
       deleteConfirm: "Xoá phản hồi",
       cancel: "Huỷ",
+      /** The switch of the daily email about new answers. */
+      digest: "Email tóm tắt hằng ngày",
+      digestHelp: "Mỗi ngày một lần, chủ sở hữu workspace nhận email báo số phản hồi mới. Nội dung khách viết không có trong email.",
+      digestFailed: "Không lưu được cài đặt. Hãy thử lại.",
       /** Shown when a code has more answers than a CSV file takes. */
       exportNewest: "Tệp chỉ gồm {count} phản hồi mới nhất.",
       loadMore: "Xem thêm",

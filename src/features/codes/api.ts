@@ -88,6 +88,8 @@ export interface CodeChanges {
   folder_id?: string | null;
   /** Replaces all campaign details (a null field is cleared); null clears them all. */
   campaign?: Campaign | null;
+  /** The daily email to the workspace's owner about new answers. */
+  submission_digest?: boolean;
   /** Replaces a page code's page (the type stays). */
   page?: PageToSend;
 }
